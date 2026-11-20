@@ -1,0 +1,24 @@
+# Small development run: 3 families x 4 variants = 12 claim files, clean + phone capture.
+run_name: dev12
+seed: 2026
+families: 3
+variants: 4
+workers: 3
+
+packs:            # rule pack per family, chosen by seeded weighted draw
+  - {id: tpa_std, weight: 2}
+  - {id: tpa_alt, weight: 1}
+
+mark_mix:         # annotation counts per variant, by rule pack
+  tpa_std: {strike: 2, stamp_nonpayable: 2, nme: 2, valid_reinstate: 1, underline: 2}
+  tpa_alt: {x_margin: 2, stamp_nonpayable: 1, nme: 1, circle_query: 2, strike: 2, underline: 1}
+
+templates: [total_admissible, disallowed_lines, queried_lines, cashless_eligible, cashless_failures,
+            room_category, date_of_admission, claimed_amount]
+
+captures:
+  - {profile: clean, strength: 0.0}
+  - {profile: phone, strength: 1.0}
+
+image_quality: 88
+on_g4_fail: relabel   # relabel -> CANNOT_DETERMINE (tests abstention) | drop

@@ -138,11 +138,16 @@ class InkLayer:
 
     def composite_onto(self, page: Image.Image) -> Image.Image:
         """Multiply-blend every ink plane onto an RGB page."""
-        base = np.asarray(page.convert("RGB"), dtype=np.float32)
-        for colour, a in self.planes.items():
+        out = np.array(page.convert("RGB"), dtype=np.uint8).reshape(-1, 3)
+        for colour, a in self.planes.items():  # ink covers a few % of the page: blend only inked pixels
+            idx = np.flatnonzero(a)
+            if idx.size == 0:
+                continue
             c = np.array(colour, np.float32) / 255.0
-            base *= 1.0 - a[..., None] * (1.0 - c)
-        return Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
+            px = out[idx].astype(np.float32)
+            px *= 1.0 - a.ravel()[idx, None] * (1.0 - c)
+            out[idx] = np.clip(px + 0.5, 0, 255).astype(np.uint8)
+        return Image.fromarray(out.reshape(self.h, self.w, 3))
 
 
 # ----------------------------------------------------------------------------- strokes

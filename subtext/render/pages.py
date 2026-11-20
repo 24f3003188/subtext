@@ -51,8 +51,10 @@ class Page:
     targets: dict[str, tuple[int, int, int, int]] = field(default_factory=dict)
     marks: list[dict] = field(default_factory=list)
 
-    def compose(self, variant: bool = True) -> Image.Image:
-        img = self.family_ink.composite_onto(self.printed)
+    def compose(self, variant: bool = True, family: bool = True) -> Image.Image:
+        """Composite selected ink layers onto the printed page. Gates diff e.g. (True, True) vs (False, True)
+        to isolate variant marks, or (False, True) vs (False, False) to isolate pre-filled handwriting."""
+        img = self.family_ink.composite_onto(self.printed) if family else self.printed.copy()
         return self.variant_ink.composite_onto(img) if variant else img
 
 

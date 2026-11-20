@@ -68,12 +68,23 @@ class _Geometry:
         self.scale = (out_long / max(self.CW, self.CH)) if out_long else 1.0
 
     def apply(self, img: Image.Image, fill) -> Image.Image:
-        canvas = Image.new(img.mode, (self.CW, self.CH), fill)
-        canvas.paste(img, (self.pad, self.pad))
-        g = canvas.transform((self.CW, self.CH), Image.PERSPECTIVE, self.pil_coeffs, Image.BICUBIC, fillcolor=fill)
-        if self.scale != 1.0:
-            g = g.resize((int(self.CW * self.scale), int(self.CH * self.scale)), Image.LANCZOS)
-        return g
+        s = self.scale
+        if s == 1.0:
+            canvas = Image.new(img.mode, (self.CW, self.CH), fill)
+            canvas.paste(img, (self.pad, self.pad))
+            return canvas.transform(
+                (self.CW, self.CH), Image.PERSPECTIVE, self.pil_coeffs, Image.BICUBIC, fillcolor=fill
+            )
+        # downscale first (anti-aliased), then warp at output size: same geometry as warp-then-resize, ~3x faster
+        W, H = img.size
+        small = img.resize((round(W * s), round(H * s)), Image.LANCZOS)
+        size = (round(self.CW * s), round(self.CH * s))
+        canvas = Image.new(img.mode, size, fill)
+        canvas.paste(small, (round(self.pad * s), round(self.pad * s)))
+        S = np.diag([s, s, 1.0])
+        inv = np.linalg.inv(S @ self.H_canvas @ np.linalg.inv(S))
+        coeffs = (inv / inv[2, 2]).flatten()[:8].tolist()
+        return canvas.transform(size, Image.PERSPECTIVE, coeffs, Image.BICUBIC, fillcolor=fill)
 
     @property
     def H_page(self) -> np.ndarray:
