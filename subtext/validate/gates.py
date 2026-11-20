@@ -137,9 +137,16 @@ def g3_printed_identity(rendered_family: list[list[Page]]) -> GateResult:
 
 # ----------------------------------------------------------------------------- G4
 def survival(with_img, without_img, bbox) -> float:
+    """Fraction of the bbox where the two captures differ visibly. Accepts PIL images or uint8 arrays;
+    only the bbox crop is converted (converting whole pages per mark dominated G4 time)."""
     x0, y0, x1, y1 = (max(0, int(v)) for v in bbox)
-    a = np.asarray(with_img, np.int16)[y0:y1, x0:x1]
-    b = np.asarray(without_img, np.int16)[y0:y1, x0:x1]
+
+    def crop(img):
+        if isinstance(img, np.ndarray):
+            return img[y0:y1, x0:x1].astype(np.int16)
+        return np.asarray(img.crop((x0, y0, x1, y1)), np.int16)
+
+    a, b = crop(with_img), crop(without_img)
     if a.size == 0:
         return 0.0
     return float((np.abs(a - b).max(axis=2) > SURVIVAL_DIFF).mean())

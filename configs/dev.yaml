@@ -3,7 +3,7 @@ run_name: dev12
 seed: 2026
 families: 3
 variants: 4
-workers: 3
+workers: 12
 
 packs:            # rule pack per family, chosen by seeded weighted draw
   - {id: tpa_std, weight: 2}

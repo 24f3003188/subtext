@@ -112,7 +112,7 @@ def capture(page: Image.Image, profile: str, seed: int, strength: float = 1.0) -
         img = g.apply(page.convert("RGB"), (255, 255, 255)).filter(ImageFilter.GaussianBlur(0.5 + 0.5 * s))
         a = np.asarray(img, np.float32)
         shade = np.linspace(1.0, 1.0 - rng.uniform(0.06, 0.16) * s, a.shape[1])[None, :, None]
-        a = a * shade * rng.uniform(0.95, 1.0) + rng.normal(0, 3 + 5 * s, a.shape)
+        a = a * shade * rng.uniform(0.95, 1.0) + rng.standard_normal(a.shape, dtype=np.float32) * (3 + 5 * s)
         return Captured(_jpeg(a, 72 - 17 * s), g.H_page)
 
     if profile == "fax":
@@ -121,7 +121,7 @@ def capture(page: Image.Image, profile: str, seed: int, strength: float = 1.0) -
         w, h = img.size
         f = 1 - 0.5 * s
         img = img.resize((int(w * f), int(h * f)), Image.BILINEAR).resize((w, h), Image.NEAREST)
-        a = np.asarray(img, np.float32) + rng.normal(0, 12 * s, (h, w))
+        a = np.asarray(img, np.float32) + rng.standard_normal((h, w), dtype=np.float32) * (12 * s)
         a = np.where(a > 150, 255, 0).astype(np.float32)
         return Captured(_jpeg(np.repeat(a[..., None], 3, axis=2), 55 - 15 * s), g.H_page)
 
@@ -131,17 +131,19 @@ def capture(page: Image.Image, profile: str, seed: int, strength: float = 1.0) -
     a = np.asarray(img, np.float32).copy()
     desk_mask = (a[..., 0] > 240) & (a[..., 1] < 15) & (a[..., 2] > 240)
     desk = np.array(rng.uniform([95, 70, 45], [150, 115, 80]), np.float32)
-    a[desk_mask] = (desk + rng.normal(0, 10, a.shape))[desk_mask]
+    a[desk_mask] = desk + rng.standard_normal((int(desk_mask.sum()), 3), dtype=np.float32) * 10
     h, w = a.shape[:2]
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    xs, ys = np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)  # separable terms: no full grids
     cx, cy = rng.uniform(0.2, 0.8) * w, rng.uniform(0.1, 0.5) * h
-    hot = 1.08 - 0.30 * s * (((xx - cx) / w) ** 2 + ((yy - cy) / h) ** 2)
+    hot = 1.08 - 0.30 * s * ((((xs - cx) / w) ** 2)[None, :] + (((ys - cy) / h) ** 2)[:, None])
     ang = rng.uniform(0, np.pi)
-    proj = (xx * np.cos(ang) + yy * np.sin(ang)) / max(w, h)
-    shadow = 1 - 0.28 * s / (1 + np.exp(-(proj - rng.uniform(0.55, 0.8)) * 25))
-    a = a * (hot * shadow)[..., None] * np.array([1.0, 0.97, 0.90], np.float32)
+    m = max(w, h)
+    proj = (xs * np.float32(np.cos(ang)) / m)[None, :] + (ys * np.float32(np.sin(ang)) / m)[:, None]
+    shadow = 1 - 0.28 * s / (1 + np.exp(-(proj - np.float32(rng.uniform(0.55, 0.8))) * 25))
+    a *= (hot * shadow)[..., None]
+    a *= np.array([1.0, 0.97, 0.90], np.float32)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(
         ImageFilter.GaussianBlur(rng.uniform(0.6, 1.3) * s)
     )
-    a = np.asarray(img, np.float32) + rng.normal(0, 4 + 4 * s, (h, w, 3))
+    a = np.asarray(img, np.float32) + rng.standard_normal((h, w, 3), dtype=np.float32) * (4 + 4 * s)
     return Captured(_jpeg(a, 78 - 12 * s), g.H_page)
