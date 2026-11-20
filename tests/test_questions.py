@@ -19,7 +19,7 @@ def test_default_questions_match_solver():
 def test_answers_never_leak_into_question_text():
     for cf in sample_claim_family("F2", 9, 4):
         for q in make_questions(cf, STD, tuple(TEMPLATES)):
-            if q["template"] == "cashless_failures":      # answers are condition numbers listed in the rules
+            if q["template"] == "cashless_failures":  # answers are condition numbers listed in the rules
                 continue
             literal = q["answer_type"] in ("number", "date")
             nonempty_set = q["answer_type"] == "set" and q["answer"] not in ("NONE", "")

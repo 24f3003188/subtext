@@ -2,9 +2,10 @@
 
 answer_type:  number | set | bool | enum | date
 reasoning:    R1 read · R2 bind (set) · R3 aggregate · R4 multi-hop rule · R5 consistency · R6 abstain
-channels:     C1 tick/correction · C2 edit (strike/reinstate) · C3 overlay (stamp/NME/signature)
+channels:     C1 tick · C2 edit (strike/reinstate) · C3 overlay (stamp/NME/signature)
               C4 row binding · H handwriting
 """
+
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -24,7 +25,7 @@ class Template:
     answer_type: str
     reasoning: str
     channels: tuple[str, ...]
-    prompt: str                  # "bill" | "cashless" | "none": which pack prompt is prepended
+    prompt: str  # "bill" | "cashless" | "none": which pack prompt is prepended
     phrasings: tuple[str, ...]
     solve: Callable[[ClaimFile, RulePack], S.Answer]
     applies: Callable[[RulePack], bool] = lambda p: True
@@ -37,44 +38,133 @@ def _cashless_nums(cf: ClaimFile, p: RulePack) -> S.Answer:
     return S.Answer(",".join(nums) if nums else "NONE", a.trace, a.detail)
 
 
-TEMPLATES: dict[str, Template] = {t.id: t for t in [
-    Template("total_admissible", "number", "R3", ("C2", "C3", "C4"), "bill", (
-        "What is the total admissible amount in INR?",
-        "After applying these conventions to the detailed bill, how much is payable in INR?",
-        "Compute the admissible bill total in INR."), S.solve_total),
-    Template("disallowed_lines", "set", "R2", ("C2", "C3", "C4"), "bill", (
-        "List the Sl No of every disallowed line, comma-separated.",
-        "Which Sl Nos on the detailed bill are disallowed? Give a comma-separated list.",
-        "Give the serial numbers (Sl No) of all disallowed lines."), S.solve_disallowed),
-    Template("queried_lines", "set", "R2", ("C3", "C4"), "bill", (
-        "List the Sl No of every queried line, comma-separated, or NONE.",
-        "Which Sl Nos are queried? Comma-separated, or NONE."), S.solve_queried,
-        applies=lambda p: "query" in p.bill_marks.values()),
-    Template("cashless_eligible", "bool", "R4", ("C1", "C3"), "cashless", (
-        "Is this claim eligible for cashless processing? Answer Yes or No.",
-        "Under these rules, can this claim be processed cashless? Answer Yes or No."), S.solve_cashless),
-    Template("cashless_failures", "set", "R4", ("C1", "C3"), "cashless", (
-        "Which of the conditions (1)-(4) fail? Answer with the condition numbers, comma-separated, or NONE.",
-        "List the numbers of the cashless conditions that are NOT met, or NONE if all are met."), _cashless_nums),
-    Template("room_category", "enum", "R1", ("C1",), "none", (
-        "According to Part A, which room category was occupied? A box that has been scribbled over is cancelled. "
-        "Answer with the option label exactly.",
-        "Which room category is ticked in Part A (ignore any scribbled-over box)? Use the option label exactly."),
-        lambda cf, p: S.solve_form_choice(cf, "room"), options=tuple(ROOM_OPTS)),
-    Template("hospital_type", "enum", "R1", ("C1",), "none", (
-        "In Part B, is the hospital marked as Network or Non Network? A box that has been scribbled over is cancelled.",
-        "What type of hospital is ticked in Part B: Network or Non Network? Ignore scribbled-over boxes."),
-        lambda cf, p: S.solve_form_choice(cf, "hosp_type"), options=("Network", "Non Network")),
-    Template("date_of_admission", "date", "R1", ("H",), "none", (
-        "What date of admission is handwritten in Part A? Answer as DD/MM/YY.",
-        "Read the date of admission from the Part A boxes. Answer as DD/MM/YY."), lambda cf, p: S.solve_doa(cf)),
-    Template("claimed_amount", "number", "R1", ("H",), "none", (
-        "What total claimed amount (INR) is handwritten in Part B?",
-        "Read the handwritten 'Total claimed amount' in Part B, in INR."), lambda cf, p: S.solve_claimed_amount(cf)),
-]}
+TEMPLATES: dict[str, Template] = {
+    t.id: t
+    for t in [
+        Template(
+            "total_admissible",
+            "number",
+            "R3",
+            ("C2", "C3", "C4"),
+            "bill",
+            (
+                "What is the total admissible amount in INR?",
+                "After applying these conventions to the detailed bill, how much is payable in INR?",
+                "Compute the admissible bill total in INR.",
+            ),
+            S.solve_total,
+        ),
+        Template(
+            "disallowed_lines",
+            "set",
+            "R2",
+            ("C2", "C3", "C4"),
+            "bill",
+            (
+                "List the Sl No of every disallowed line, comma-separated.",
+                "Which Sl Nos on the detailed bill are disallowed? Give a comma-separated list.",
+                "Give the serial numbers (Sl No) of all disallowed lines.",
+            ),
+            S.solve_disallowed,
+        ),
+        Template(
+            "queried_lines",
+            "set",
+            "R2",
+            ("C3", "C4"),
+            "bill",
+            (
+                "List the Sl No of every queried line, comma-separated, or NONE.",
+                "Which Sl Nos are queried? Comma-separated, or NONE.",
+            ),
+            S.solve_queried,
+            applies=lambda p: "query" in p.bill_marks.values(),
+        ),
+        Template(
+            "cashless_eligible",
+            "bool",
+            "R4",
+            ("C1", "C3"),
+            "cashless",
+            (
+                "Is this claim eligible for cashless processing? Answer Yes or No.",
+                "Under these rules, can this claim be processed cashless? Answer Yes or No.",
+            ),
+            S.solve_cashless,
+        ),
+        Template(
+            "cashless_failures",
+            "set",
+            "R4",
+            ("C1", "C3"),
+            "cashless",
+            (
+                "Which of the conditions (1)-(4) fail? Answer with the condition numbers, comma-separated, or NONE.",
+                "List the numbers of the cashless conditions that are NOT met, or NONE if all are met.",
+            ),
+            _cashless_nums,
+        ),
+        Template(
+            "room_category",
+            "enum",
+            "R1",
+            ("C1",),
+            "none",
+            (
+                "According to Part A, which room category was occupied? Answer with the option label exactly.",
+                "Which room category is ticked in Part A? Use the option label exactly.",
+            ),
+            lambda cf, p: S.solve_form_choice(cf, "room"),
+            options=tuple(ROOM_OPTS),
+        ),
+        Template(
+            "hospital_type",
+            "enum",
+            "R1",
+            ("C1",),
+            "none",
+            (
+                "In Part B, is the hospital marked as Network or Non Network?",
+                "What type of hospital is ticked in Part B: Network or Non Network?",
+            ),
+            lambda cf, p: S.solve_form_choice(cf, "hosp_type"),
+            options=("Network", "Non Network"),
+        ),
+        Template(
+            "date_of_admission",
+            "date",
+            "R1",
+            ("H",),
+            "none",
+            (
+                "What date of admission is handwritten in Part A? Answer as DD/MM/YY.",
+                "Read the date of admission from the Part A boxes. Answer as DD/MM/YY.",
+            ),
+            lambda cf, p: S.solve_doa(cf),
+        ),
+        Template(
+            "claimed_amount",
+            "number",
+            "R1",
+            ("H",),
+            "none",
+            (
+                "What total claimed amount (INR) is handwritten in Part B?",
+                "Read the handwritten 'Total claimed amount' in Part B, in INR.",
+            ),
+            lambda cf, p: S.solve_claimed_amount(cf),
+        ),
+    ]
+}
 
-DEFAULT_SET = ("total_admissible", "disallowed_lines", "cashless_eligible", "cashless_failures",
-               "room_category", "date_of_admission")
+DEFAULT_SET = (
+    "total_admissible",
+    "disallowed_lines",
+    "cashless_eligible",
+    "cashless_failures",
+    "room_category",
+    "date_of_admission",
+)
 
 
 def make_questions(cf: ClaimFile, pack: RulePack, template_ids=DEFAULT_SET) -> list[dict]:
@@ -87,8 +177,18 @@ def make_questions(cf: ClaimFile, pack: RulePack, template_ids=DEFAULT_SET) -> l
         r = rng_for(cf.variant.seed, cf.file_key, tid)
         prefix = {"bill": pack.bill_prompt, "cashless": pack.cashless_prompt, "none": ""}[t.prompt]
         ans = t.solve(cf, pack)
-        out.append({"template": tid, "answer_type": t.answer_type, "reasoning": t.reasoning,
-                    "channels": list(t.channels), "pack": pack.id, "pack_sha": pack.sha,
-                    "question": (prefix + " " + r.choice(t.phrasings)).strip(),
-                    "answer": ans.value, "trace": ans.trace, "options": list(t.options)})
+        out.append(
+            {
+                "template": tid,
+                "answer_type": t.answer_type,
+                "reasoning": t.reasoning,
+                "channels": list(t.channels),
+                "pack": pack.id,
+                "pack_sha": pack.sha,
+                "question": (prefix + " " + r.choice(t.phrasings)).strip(),
+                "answer": ans.value,
+                "trace": ans.trace,
+                "options": list(t.options),
+            }
+        )
     return out

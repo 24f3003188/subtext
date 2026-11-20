@@ -38,10 +38,10 @@ def test_precedence_allow_beats_disallow_in_std():
 
 def test_alt_pack_same_ink_different_meaning():
     cf = make_cf({1: [M.STRIKE], 2: [M.X_MARGIN], 3: [M.CIRCLE_QUERY], 4: [M.NME]})
-    assert S.solve_disallowed(cf, ALT).value == "2,4"           # strike has no effect under tpa_alt
+    assert S.solve_disallowed(cf, ALT).value == "2,4"  # strike has no effect under tpa_alt
     assert S.solve_queried(cf, ALT).value == "3"
     assert S.solve_total(cf, ALT).value == str(cf.family.gross - 2000 - 4000)
-    assert S.solve_disallowed(cf, STD).value == "1,4"           # ...but does under tpa_std
+    assert S.solve_disallowed(cf, STD).value == "1,4"  # ...but does under tpa_std
 
 
 def test_with_effects_perturbation():
@@ -59,11 +59,14 @@ def test_cashless_all_conditions_met():
 def test_cashless_each_failure():
     assert S.solve_cashless_failures(make_cf(hosp_type=FormAnswer(value="Non Network")), STD).value == "network"
     assert S.solve_cashless_failures(make_cf(insured_signed=False), STD).value == "insured_signature"
-    rta = make_cf(cause=FormAnswer(value="Injury"), injury_cause=FormAnswer(value="Road Traffic Accident"),
-                  fir=FormAnswer(value="No"))
+    rta = make_cf(
+        cause=FormAnswer(value="Injury"),
+        injury_cause=FormAnswer(value="Road Traffic Accident"),
+        fir=FormAnswer(value="No"),
+    )
     assert S.solve_cashless_failures(rta, STD).value == "fir_for_rta"
     self_inf = make_cf(cause=FormAnswer(value="Injury"), injury_cause=FormAnswer(value="Self-inflicted"))
-    assert S.solve_cashless(self_inf, STD).value == "Yes"      # FIR only required for RTA
+    assert S.solve_cashless(self_inf, STD).value == "Yes"  # FIR only required for RTA
 
 
 def test_cashless_period_and_multiple_failures():

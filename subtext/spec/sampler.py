@@ -3,6 +3,7 @@
 Determinism: every random draw comes from `rng_for(seed, *parts)`, a crc32-derived stream, so the same
 (seed, family id, variant id) always yields the same claim file on any machine.
 """
+
 from __future__ import annotations
 
 import csv
@@ -32,19 +33,35 @@ from .models import (
 
 # All entities are fictional. Pages also carry a "SYNTHETIC SPECIMEN" footer (render layer).
 INSURERS = ["Nirmal General Insurance", "Sahyog Health Insurance", "Prabhat General Insurance"]
-HOSPITALS = [("Sahyadri Care Hospital", "Plot 14, MIDC Road, Pune 411019"),
-             ("Godavari Multispeciality Hospital", "22 Station Road, Nashik 422001"),
-             ("Kaveri Lifeline Hospital", "8 Ring Road, Mysuru 570023"),
-             ("Narmada Medicity", "41 Vijay Nagar, Indore 452010"),
-             ("Brahmaputra Care Centre", "17 GS Road, Guwahati 781005"),
-             ("Konark Superspeciality Hospital", "5 Jaydev Vihar, Bhubaneswar 751013")]
-PATIENTS = [("Rajesh Kulkarni", "M"), ("Anita Deshmukh", "F"), ("Farhan Shaikh", "M"), ("Meera Nair", "F"),
-            ("Gurpreet Singh", "M"), ("Lakshmi Iyer", "F"), ("Arjun Mehta", "M"), ("Sunita Das", "F"),
-            ("Vikram Rathore", "M"), ("Priya Banerjee", "F")]
+HOSPITALS = [
+    ("Sahyadri Care Hospital", "Plot 14, MIDC Road, Pune 411019"),
+    ("Godavari Multispeciality Hospital", "22 Station Road, Nashik 422001"),
+    ("Kaveri Lifeline Hospital", "8 Ring Road, Mysuru 570023"),
+    ("Narmada Medicity", "41 Vijay Nagar, Indore 452010"),
+    ("Brahmaputra Care Centre", "17 GS Road, Guwahati 781005"),
+    ("Konark Superspeciality Hospital", "5 Jaydev Vihar, Bhubaneswar 751013"),
+]
+PATIENTS = [
+    ("Rajesh Kulkarni", "M"),
+    ("Anita Deshmukh", "F"),
+    ("Farhan Shaikh", "M"),
+    ("Meera Nair", "F"),
+    ("Gurpreet Singh", "M"),
+    ("Lakshmi Iyer", "F"),
+    ("Arjun Mehta", "M"),
+    ("Sunita Das", "F"),
+    ("Vikram Rathore", "M"),
+    ("Priya Banerjee", "F"),
+]
 DOCTORS = ["Dr. S. Patil", "Dr. A. Rao", "Dr. N. Joshi", "Dr. R. Menon", "Dr. K. Bose"]
 
-DEFAULT_MARK_MIX = {MarkKind.STRIKE: 2, MarkKind.STAMP_NONPAYABLE: 2, MarkKind.NME: 2,
-                    MarkKind.VALID_REINSTATE: 1, MarkKind.UNDERLINE: 2}
+DEFAULT_MARK_MIX = {
+    MarkKind.STRIKE: 2,
+    MarkKind.STAMP_NONPAYABLE: 2,
+    MarkKind.NME: 2,
+    MarkKind.VALID_REINSTATE: 1,
+    MarkKind.UNDERLINE: 2,
+}
 
 
 def rng_for(seed: int, *parts) -> random.Random:
@@ -66,23 +83,33 @@ class CatalogueItem:
 def catalogue() -> tuple[CatalogueItem, ...]:
     text = resources.files("subtext.data").joinpath("bill_items.csv").read_text(encoding="utf-8")
     rows = csv.DictReader(text.splitlines())
-    return tuple(CatalogueItem(r["code"], r["particulars"], int(r["head"]), (int(r["rate_lo"]), int(r["rate_hi"])),
-                               (int(r["nos_lo"]), int(r["nos_hi"])), r["per_day"] == "1", r["nme_typical"] == "1")
-                 for r in rows)
+    return tuple(
+        CatalogueItem(
+            r["code"],
+            r["particulars"],
+            int(r["head"]),
+            (int(r["rate_lo"]), int(r["rate_hi"])),
+            (int(r["nos_lo"]), int(r["nos_hi"])),
+            r["per_day"] == "1",
+            r["nme_typical"] == "1",
+        )
+        for r in rows
+    )
 
 
 @dataclass
 class FamilyKnobs:
     min_lines: int = 30
     max_lines: int = 48
-    return_rate: float = 0.18        # chance a pharmacy item gets a return line
+    return_rate: float = 0.18  # chance a pharmacy item gets a return line
     stay_days: tuple[int, int] = (3, 5)
 
 
 @dataclass
 class VariantKnobs:
     mark_mix: dict = field(default_factory=lambda: dict(DEFAULT_MARK_MIX))
-    correction_rate: float = 0.35    # chance a tick question shows a scribbled-over earlier choice
+    correction_rate: float = 0.0  # scribbled-over earlier choices: off by default (single clean ticks look
+    # more realistic per user review, 20 Nov); keep as an optional difficulty knob
     insured_sign_rate: float = 0.75
     p_injury: float = 0.35
     p_network: float = 0.6
@@ -99,7 +126,7 @@ def sample_family(fid: str, seed: int, knobs: FamilyKnobs | None = None) -> Fami
     days = r.randint(*k.stay_days)
     dates = [doa + timedelta(days=i) for i in range(days)]
 
-    for _attempt in range(20):                       # resample until the line count is in range
+    for _attempt in range(20):  # resample until the line count is in range
         lines: list[BillLine] = []
         sl = 0
         by_head: dict[int, list[CatalogueItem]] = {}
@@ -110,30 +137,63 @@ def sample_family(fid: str, seed: int, knobs: FamilyKnobs | None = None) -> Fami
             take = len(items) if head in (1, 3, 7) else max(1, round(len(items) * r.uniform(0.55, 1.0)))
             for it in r.sample(items, take):
                 rate = r.randrange(it.rate[0], it.rate[1] + 1, 5 if it.rate[1] > 100 else 1)
-                issue_days = sorted(r.sample(range(days), r.randint(1, min(3, days)))) if it.per_day else \
-                    [0 if head == 1 else r.randrange(days)]
+                issue_days = (
+                    sorted(r.sample(range(days), r.randint(1, min(3, days))))
+                    if it.per_day
+                    else [0 if head == 1 else r.randrange(days)]
+                )
                 nos_total = r.randint(*it.nos) if head != 1 else days
                 for d in issue_days:
                     sl += 1
                     nos = nos_total if head == 1 else max(1, nos_total // len(issue_days))
-                    lines.append(BillLine(sl=sl, date=dates[d], code=it.code, particulars=it.particulars,
-                                          rate=rate, nos=nos, head=head))
+                    lines.append(
+                        BillLine(
+                            sl=sl,
+                            date=dates[d],
+                            code=it.code,
+                            particulars=it.particulars,
+                            rate=rate,
+                            nos=nos,
+                            head=head,
+                        )
+                    )
                 if head == 4 and it.per_day and r.random() < k.return_rate:
                     sl += 1
-                    lines.append(BillLine(sl=sl, date=dates[-1], code=it.code, particulars=f"{it.particulars} - return",
-                                          rate=rate, nos=-1, head=head))
+                    lines.append(
+                        BillLine(
+                            sl=sl,
+                            date=dates[-1],
+                            code=it.code,
+                            particulars=f"{it.particulars} - return",
+                            rate=rate,
+                            nos=-1,
+                            head=head,
+                        )
+                    )
         if k.min_lines <= len(lines) <= k.max_lines:
             break
 
     return Family(
-        fid=fid, seed=seed, insurer=r.choice(INSURERS),
+        fid=fid,
+        seed=seed,
+        insurer=r.choice(INSURERS),
         policy_no=f"{r.randint(1000, 9999)}/{r.randint(100000, 999999)}/00/{r.randint(10, 99)}",
-        policy_start=start, policy_end=start.replace(year=start.year + 1) - timedelta(days=1),
+        policy_start=start,
+        policy_end=start.replace(year=start.year + 1) - timedelta(days=1),
         patient=Person(name=name, sex=sex, age=r.randint(24, 68)),
-        hospital=Hospital(name=hname, city_line=hline, regn=f"CE/{r.randint(2015, 2023)}/{r.randint(1000, 9999)}",
-                          hospital_id=f"HSP-{r.randint(10000, 99999)}"),
-        doctor=r.choice(DOCTORS), doa=doa, dod=dates[-1] + timedelta(days=1),
-        ip_no=f"IP/26/{r.randint(10000, 99999)}", bill_no=f"IPB/{r.randint(100000, 999999)}", lines=lines)
+        hospital=Hospital(
+            name=hname,
+            city_line=hline,
+            regn=f"CE/{r.randint(2015, 2023)}/{r.randint(1000, 9999)}",
+            hospital_id=f"HSP-{r.randint(10000, 99999)}",
+        ),
+        doctor=r.choice(DOCTORS),
+        doa=doa,
+        dod=dates[-1] + timedelta(days=1),
+        ip_no=f"IP/26/{r.randint(10000, 99999)}",
+        bill_no=f"IPB/{r.randint(100000, 999999)}",
+        lines=lines,
+    )
 
 
 # ----------------------------------------------------------------------------- variant
@@ -160,22 +220,29 @@ def sample_variant(fam: Family, vid: str, seed: int, knobs: VariantKnobs | None 
         "hosp_before": _tick(r, YES_NO, r.choices(YES_NO, [1, 3])[0], k.correction_rate),
         "room": _tick(r, ROOM_OPTS[1:], r.choice(ROOM_OPTS[1:]), k.correction_rate),
         "cause": _tick(r, CAUSE_OPTS, cause, k.correction_rate * 0.6),
-        "injury_cause": (_tick(r, INJURY_OPTS, r.choices(INJURY_OPTS, [1, 4, 1])[0], k.correction_rate)
-                         if cause == "Injury" else FormAnswer()),
+        "injury_cause": (
+            _tick(r, INJURY_OPTS, r.choices(INJURY_OPTS, [1, 4, 1])[0], k.correction_rate)
+            if cause == "Injury"
+            else FormAnswer()
+        ),
         "fir": _tick(r, YES_NO, r.choice(YES_NO), k.correction_rate),
-        "hosp_type": _tick(r, HOSP_TYPE_OPTS, "Network" if r.random() < k.p_network else "Non Network",
-                           k.correction_rate),
+        "hosp_type": _tick(
+            r, HOSP_TYPE_OPTS, "Network" if r.random() < k.p_network else "Non Network", k.correction_rate
+        ),
     }
     insured = r.random() < k.insured_sign_rate
     witness = (not insured and r.random() < 0.6) or (insured and r.random() < 0.3)
 
     n = len(fam.lines)
     positive = [ln.sl for ln in fam.lines if ln.nos > 0]
-    middle = {ln.sl for ln in fam.lines[n // 3: 2 * n // 3]} & set(positive)
+    middle = {ln.sl for ln in fam.lines[n // 3 : 2 * n // 3]} & set(positive)
     repeated = _repeated_sls(fam) & set(positive)
     kinds = [kd for kd, c in k.mark_mix.items() for _ in range(c)]
-    decisive = [kd for kd in kinds if kd in (MarkKind.STRIKE, MarkKind.STAMP_NONPAYABLE, MarkKind.NME,
-                                            MarkKind.VALID_REINSTATE, MarkKind.X_MARGIN)]
+    decisive = [
+        kd
+        for kd in kinds
+        if kd in (MarkKind.STRIKE, MarkKind.STAMP_NONPAYABLE, MarkKind.NME, MarkKind.VALID_REINSTATE, MarkKind.X_MARGIN)
+    ]
     for _attempt in range(50):
         picks = r.sample(positive, len(kinds))
         r.shuffle(kinds)
@@ -184,13 +251,27 @@ def sample_variant(fam: Family, vid: str, seed: int, knobs: VariantKnobs | None 
         if (not middle or dec_sls & middle) and (not repeated or dec_sls & repeated):
             break
 
-    return Variant(fid=fam.fid, vid=vid, seed=seed, form=form, insured_signed=insured, witness_signed=witness,
-                   docs_ticked=sorted(r.sample(DOCS, r.randint(4, 7))), bill_marks=marks)
+    return Variant(
+        fid=fam.fid,
+        vid=vid,
+        seed=seed,
+        form=form,
+        insured_signed=insured,
+        witness_signed=witness,
+        docs_ticked=sorted(r.sample(DOCS, r.randint(4, 7))),
+        bill_marks=marks,
+    )
 
 
 # ----------------------------------------------------------------------------- family + variants with diversity
-def sample_claim_family(fid: str, seed: int, n_variants: int, fknobs: FamilyKnobs | None = None,
-                        vknobs: VariantKnobs | None = None, pack: str = "tpa_std") -> list[ClaimFile]:
+def sample_claim_family(
+    fid: str,
+    seed: int,
+    n_variants: int,
+    fknobs: FamilyKnobs | None = None,
+    vknobs: VariantKnobs | None = None,
+    pack: str = "tpa_std",
+) -> list[ClaimFile]:
     """A family plus n variants, resampled until answers are diverse within the family:
     both cashless outcomes present and pairwise-distinct admissible totals (twins must differ)."""
     from subtext.rules.solver import load_pack, solve_cashless, solve_total  # local import: rules depends on spec
@@ -199,8 +280,10 @@ def sample_claim_family(fid: str, seed: int, n_variants: int, fknobs: FamilyKnob
     p = load_pack(pack)
     best = None
     for attempt in range(60):
-        cfs = [ClaimFile(family=fam, variant=sample_variant(fam, f"v{i + 1}", seed + 7919 * attempt, vknobs))
-               for i in range(n_variants)]
+        cfs = [
+            ClaimFile(family=fam, variant=sample_variant(fam, f"v{i + 1}", seed + 7919 * attempt, vknobs))
+            for i in range(n_variants)
+        ]
         totals = [solve_total(cf, p).value for cf in cfs]
         cash = {solve_cashless(cf, p).value for cf in cfs}
         if len(set(totals)) == len(totals) and (len(cash) == 2 or n_variants < 2):

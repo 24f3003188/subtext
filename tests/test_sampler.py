@@ -39,14 +39,14 @@ def test_variant_is_deterministic_and_marks_follow_mix():
     assert a.model_dump_json() == b.model_dump_json()
     kinds = [m for ms in a.bill_marks.values() for m in ms]
     assert sorted(kinds) == sorted(k for k, c in DEFAULT_MARK_MIX.items() for _ in range(c))
-    assert all(fam.line(sl).nos > 0 for sl in a.bill_marks)        # never mark a return line
+    assert all(fam.line(sl).nos > 0 for sl in a.bill_marks)  # never mark a return line
 
 
 def test_placement_policy_middle_third_and_repeated_rows():
     for i in range(8):
         fam = sample_family(f"F{i}", 11)
         n = len(fam.lines)
-        middle = {ln.sl for ln in fam.lines[n // 3: 2 * n // 3]}
+        middle = {ln.sl for ln in fam.lines[n // 3 : 2 * n // 3]}
         counts = {}
         for ln in fam.lines:
             counts.setdefault(ln.particulars, []).append(ln.sl)
@@ -60,7 +60,7 @@ def test_placement_policy_middle_third_and_repeated_rows():
 
 def test_claim_family_shares_printed_layer_and_is_diverse():
     cfs = sample_claim_family("F1", 2026, 5)
-    assert len({cf.family.printed_hash() for cf in cfs}) == 1          # gate G3 invariant
+    assert len({cf.family.printed_hash() for cf in cfs}) == 1  # gate G3 invariant
     totals = [S.solve_total(cf, STD).value for cf in cfs]
-    assert len(set(totals)) == len(totals)                              # twins really differ
+    assert len(set(totals)) == len(totals)  # twins really differ
     assert {S.solve_cashless(cf, STD).value for cf in cfs} == {"Yes", "No"}

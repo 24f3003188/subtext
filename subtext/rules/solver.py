@@ -4,6 +4,7 @@
 "form:hosp_type", "sig:insured"). Gates use it to check that exactly those marks survive capture;
 error attribution re-runs these same functions on perturbed packs/files.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -23,7 +24,7 @@ CASHLESS_CONDITIONS = ("network", "insured_signature", "fir_for_rta", "admission
 class RulePack:
     id: str
     version: int
-    bill_marks: dict            # MarkKind value -> effect
+    bill_marks: dict  # MarkKind value -> effect
     precedence: tuple
     bill_prompt: str
     cashless: dict
@@ -45,10 +46,16 @@ def load_pack(pack_id: str) -> RulePack:
     for k, v in d["bill_marks"].items():
         if v not in EFFECTS or k not in {m.value for m in MarkKind}:
             raise ValueError(f"{pack_id}: bad bill_marks entry {k}: {v}")
-    return RulePack(id=d["id"], version=d["version"], bill_marks=dict(d["bill_marks"]),
-                    precedence=tuple(d["precedence"]), bill_prompt=" ".join(d["bill_prompt"].split()),
-                    cashless=dict(d["cashless"]), cashless_prompt=" ".join(d["cashless_prompt"].split()),
-                    sha=hashlib.sha256(text.encode()).hexdigest()[:12])
+    return RulePack(
+        id=d["id"],
+        version=d["version"],
+        bill_marks=dict(d["bill_marks"]),
+        precedence=tuple(d["precedence"]),
+        bill_prompt=" ".join(d["bill_prompt"].split()),
+        cashless=dict(d["cashless"]),
+        cashless_prompt=" ".join(d["cashless_prompt"].split()),
+        sha=hashlib.sha256(text.encode()).hexdigest()[:12],
+    )
 
 
 @dataclass
@@ -73,8 +80,12 @@ def bill_effects(cf: ClaimFile, pack: RulePack) -> dict[int, str]:
 
 def _decisive_trace(cf: ClaimFile, pack: RulePack) -> list[str]:
     """Marks whose meaning changes the money: anything with a non-'none' effect."""
-    return [f"bill:{sl}:{m.value}" for sl, marks in sorted(cf.variant.bill_marks.items()) for m in marks
-            if pack.effect_of(m) != "none"]
+    return [
+        f"bill:{sl}:{m.value}"
+        for sl, marks in sorted(cf.variant.bill_marks.items())
+        for m in marks
+        if pack.effect_of(m) != "none"
+    ]
 
 
 def solve_disallowed(cf: ClaimFile, pack: RulePack) -> Answer:
