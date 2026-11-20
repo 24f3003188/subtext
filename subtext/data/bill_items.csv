@@ -1,0 +1,37 @@
+code,particulars,head,rate_lo,rate_hi,nos_lo,nos_hi,per_day,nme_typical
+101001,Semi-private room charges,1,2800,4500,4,4,0,0
+102001,Nursing charges,1,600,1200,4,4,0,0
+103001,RMO charges,1,400,900,4,4,0,0
+201001,ICU bed charges,2,7000,12000,1,2,0,0
+202001,Ventilator / monitor charges,2,1500,3500,1,2,0,0
+301001,OT charges - major,3,12000,22000,1,1,0,0
+302001,Anaesthesia gases & OT consumables,3,2500,6000,1,1,0,0
+401001,Inj. Ceftriaxone 1g,4,90,160,4,8,1,0
+401002,Inj. Pantoprazole 40mg,4,60,110,4,8,1,0
+401003,Paracetamol infusion 100ml,4,120,220,3,6,1,0
+401004,Inj. Ondansetron 4mg,4,30,70,4,8,1,0
+401005,Normal saline 500ml,4,45,90,6,12,1,0
+401006,Ringer lactate 500ml,4,50,95,4,10,1,0
+401007,Inj. Enoxaparin 40mg,4,420,650,3,6,1,0
+401008,Tab. Amoxiclav 625,4,25,45,10,14,1,0
+402001,Surgical gloves (pair),4,25,60,10,30,1,1
+402002,Face masks,4,8,25,10,40,1,1
+402003,Syringes 5ml,4,8,20,10,30,1,0
+402004,IV cannula 20G,4,90,180,2,4,1,0
+402005,Sutures - vicryl,4,450,900,1,3,0,0
+402006,Crepe bandage,4,90,180,2,4,1,1
+501001,Surgeon fee,5,18000,40000,1,1,0,0
+502001,Anaesthetist fee,5,6000,14000,1,1,0,0
+503001,Consultant visit,5,800,1500,3,6,0,0
+504001,Physiotherapy session,5,500,900,2,4,0,0
+601001,CBC,6,300,600,1,3,0,0
+601002,Liver function test,6,700,1300,1,2,0,0
+601003,Kidney function test,6,650,1200,1,2,0,0
+602001,X-ray chest PA,6,450,800,1,1,0,0
+602002,MRI lumbar spine,6,6500,10000,1,1,0,0
+603001,ECG,6,250,500,1,2,0,0
+701001,Ambulance - pickup,7,1500,3500,1,1,0,0
+801001,Admission kit,8,500,1200,1,1,0,1
+802001,Attendant food,8,250,450,3,6,0,1
+803001,Toiletries kit,8,200,500,1,1,0,1
+804001,Medical records charges,8,150,400,1,1,0,1

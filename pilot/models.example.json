@@ -1,0 +1,17 @@
+[
+  {"name": "qwen-local", "enabled": true, "base_url": "http://localhost:11434/v1", "model": "qwen2.5vl:3b",
+   "key_env": null, "concurrency": 1, "timeout": 300,
+   "_note": "Free, runs on your laptop GPU. First: `ollama pull qwen2.5vl:3b` (~3 GB)."},
+  {"name": "gemma-local", "enabled": false, "base_url": "http://localhost:11434/v1", "model": "gemma3:4b",
+   "key_env": null, "concurrency": 1, "timeout": 300},
+  {"name": "gemini", "enabled": false, "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+   "model": "REPLACE-with-current-gemini-flash-model-id", "key_env": "GEMINI_API_KEY",
+   "_note": "Free-tier key from Google AI Studio. Check the current model id in their docs."},
+  {"name": "openai", "enabled": false, "base_url": "https://api.openai.com/v1",
+   "model": "REPLACE-with-current-vision-model-id", "key_env": "OPENAI_API_KEY"},
+  {"name": "openrouter-x", "enabled": false, "base_url": "https://openrouter.ai/api/v1",
+   "model": "REPLACE-vendor/model-id", "key_env": "OPENROUTER_API_KEY",
+   "_note": "One OpenRouter key reaches GPT, Gemini, Qwen, Llama, Mistral... Duplicate this entry per model."},
+  {"name": "organiser", "enabled": false, "base_url": "REPLACE-with-organiser-endpoint",
+   "model": "REPLACE", "key_env": "ORGANISER_API_KEY"}
+]

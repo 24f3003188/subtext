@@ -1,0 +1,14 @@
+# secrets
+.env
+**/.env
+pilot/models.json
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# generated artifacts (regenerate with `subtext generate`)
+runs/
+pilot/out*/
