@@ -8,6 +8,7 @@ dependencies = ["pydantic>=2", "pyyaml", "numpy", "pillow", "rich"]
 [project.optional-dependencies]
 eval = ["boto3"]
 ocr = ["pytesseract"]
+docs = ["matplotlib"]
 dev = ["pytest", "ruff"]
 
 [project.scripts]
