@@ -581,14 +581,14 @@ def _pharmacy_memo(cf: ClaimFile, c: Ctx, pen_pharm: I.Pen, pen_tpa: I.Pen):
         if i < len(items):
             it = items[i]
             c.page.targets[f"pharm:{i + 1}"] = (x0, y, x1, y + MEMO_ROW)
-            hy = y + 12
+            hy = y + 2  # glyph tops sit ~10px below the pen position for this font
             c.hand(cols[0] + 26, hy, str(i + 1), "hand_print", 30, pen_pharm)
-            c.hand(cols[1] + 14, hy, it.name, "hand_print", 30, pen_pharm)
+            nb = c.hand(cols[1] + 14, hy, it.name, "hand_print", 30, pen_pharm)
             c.hand(cols[2] + 40, hy, str(it.qty), "hand_print", 30, pen_pharm)
             c.hand(cols[3] + 30, hy, str(it.rate), "hand_print", 30, pen_pharm)
             c.hand(cols[4] + 40, hy, f"{it.amount:,}", "hand_print", 30, pen_pharm)
             for kind in var.pharmacy_marks.get(i + 1, []):
-                _memo_mark(c, kind, i + 1, it, y, cols, pen_tpa)
+                _memo_mark(c, kind, i + 1, it, y, cols, pen_tpa, nb)
         y += MEMO_ROW
     c.d.rectangle((cols[3], y, cols[5], y + 60), outline=(60, 60, 60), width=2)
     c.t((cols[3] + 20, y + 30), "TOTAL Rs.", I.font("sans_bold", 24), anchor="lm")
@@ -606,13 +606,14 @@ def _pharmacy_memo(cf: ClaimFile, c: Ctx, pen_pharm: I.Pen, pen_tpa: I.Pen):
     )
 
 
-def _memo_mark(c: Ctx, kind: MarkKind, idx: int, it, y, cols, pen):
+def _memo_mark(c: Ctx, kind: MarkKind, idx: int, it, y, cols, pen, name_bb):
     lay, r = c.page.variant_ink, c.mr
-    cy = y + MEMO_ROW // 2
+    # centre on the handwriting itself (clamped to the row) rather than the ruled row
+    cy = min(max((name_bb[1] + name_bb[3]) / 2, y + 16), y + MEMO_ROW - 16)
     if kind in (MarkKind.STRIKE, MarkKind.VALID_REINSTATE):
-        bb = I.strike_line(lay, cols[1] + 6, cols[5] - 10, cy + 6 + r.uniform(-3, 3), pen, r)
+        bb = I.strike_line(lay, cols[1] + 6, cols[5] - 10, cy + r.uniform(-3, 3), pen, r)
     elif kind == MarkKind.NME:
-        bb = I.handwrite(lay, cols[0] - 120 + r.uniform(0, 10), y + 12, "NME", "hand_block", 30, pen, r)
+        bb = I.handwrite(lay, cols[0] - 120 + r.uniform(0, 10), y + 10, "NME", "hand_block", 30, pen, r)
     elif kind == MarkKind.STAMP_NONPAYABLE:
         a = rect_stamp("NON-PAYABLE", r, size=22)
         name_w = I.font("hand_print", 30).getlength(it.name) * 1.25

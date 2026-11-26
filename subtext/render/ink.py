@@ -29,28 +29,28 @@ ROYAL_BLUE_INK = (24, 70, 160)
 
 
 # ----------------------------------------------------------------------------- fonts
-_FONT_DIRS = [
-    Path(__file__).resolve().parents[1] / "data" / "fonts",
-    Path(r"C:\Windows\Fonts"),
-    Path("/usr/share/fonts/truetype"),
-    Path("/Library/Fonts"),
-]
+_BUNDLED = Path(__file__).resolve().parents[1] / "data" / "fonts"
+# Bundled SIL OFL fonts (subtext/data/fonts) come first, so every OS renders identical pages and a preset's seed
+# reproduces the same images anywhere. "file@Style" selects a named instance of a variable font.
 _FONT_CANDIDATES = {
-    "sans": ["Inter-Regular.ttf", "arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
-    "sans_bold": ["Inter-Bold.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
-    "hand_block": ["Kalam-Regular.ttf", "Inkfree.ttf", "Caveat-Regular.ttf"],
-    "hand_print": ["ShadowsIntoLight-Regular.ttf", "segoepr.ttf", "Inkfree.ttf"],
-    "hand_cursive": ["Caveat-Regular.ttf", "segoesc.ttf", "segoepr.ttf", "Inkfree.ttf"],
+    "sans": ["Arimo[wght].ttf@Regular"],
+    "sans_bold": ["Arimo[wght].ttf@Bold"],
+    "hand_block": ["Kalam-Regular.ttf"],
+    "hand_print": ["ShadowsIntoLight.ttf"],
+    "hand_cursive": ["Caveat[wght].ttf@Regular"],
 }
 
 
+# the bundled hand fonts draw smaller than their nominal size; scale so callers' sizes mean "visual size"
+_SIZE_SCALE = {"hand_print": 1.4, "hand_cursive": 1.2}
+
+
 def find_font(kind: str) -> Path:
-    for name in _FONT_CANDIDATES[kind]:
-        for d in _FONT_DIRS:
-            for p in (d / name, *d.glob(f"**/{name}")) if d.exists() else ():
-                if p.exists():
-                    return p
-    raise FileNotFoundError(f"No font for '{kind}'. Put an OFL font in subtext/data/fonts (see README).")
+    name = _FONT_CANDIDATES[kind][0].split("@")[0]
+    p = _BUNDLED / name
+    if not p.exists():
+        raise FileNotFoundError(f"Missing bundled font {p}; reinstall the package (pip install -e .).")
+    return p
 
 
 _font_cache: dict[tuple, ImageFont.FreeTypeFont] = {}
@@ -59,7 +59,11 @@ _font_cache: dict[tuple, ImageFont.FreeTypeFont] = {}
 def font(kind: str, size: int) -> ImageFont.FreeTypeFont:
     key = (kind, size)
     if key not in _font_cache:
-        _font_cache[key] = ImageFont.truetype(str(find_font(kind)), size)
+        f = ImageFont.truetype(str(find_font(kind)), round(size * _SIZE_SCALE.get(kind, 1.0)))
+        _, _, style = _FONT_CANDIDATES[kind][0].partition("@")
+        if style:
+            f.set_variation_by_name(style)
+        _font_cache[key] = f
     return _font_cache[key]
 
 
@@ -418,11 +422,12 @@ def handwrite(
         if ch == " ":
             x += size * rng.uniform(0.28, 0.4)
             continue
-        fs = font(kind, max(8, int(size * rng.uniform(0.93, 1.07))))
+        n = max(8, int(size * rng.uniform(0.93, 1.07)))  # nominal size; font() applies the per-font scale
+        fs = font(kind, n)
         lx, t, r, b = fs.getbbox(ch)
         gw, gh = r - lx + 8, b - t + 8
         g = Image.new("L", (gw * 2, gh * 2), 0)
-        ImageDraw.Draw(g).text((4 * 2 - lx * 2, 4 * 2 - t * 2), ch, font=font(kind, fs.size * 2), fill=255)
+        ImageDraw.Draw(g).text((4 * 2 - lx * 2, 4 * 2 - t * 2), ch, font=font(kind, n * 2), fill=255)
         g = g.rotate(rng.uniform(-4, 4) - slant_deg, resample=Image.BICUBIC, expand=True)
         g = g.resize((g.width // 2, g.height // 2), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.3))
         a = np.asarray(g, dtype=np.float32) / 255.0

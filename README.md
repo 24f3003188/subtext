@@ -73,6 +73,12 @@ in `showcase/`, so anyone can re-score them **without calling any model**:
 
 Everyone else has full freedom: any seed, size, rule pack, mark mix, capture profile or model.
 
+## Fonts and reproducibility
+
+All text is drawn with fonts bundled in `subtext/data/fonts`: Arimo, Kalam, Caveat and Shadows Into Light, all
+under the SIL Open Font License (licence files alongside). Pages therefore render identically on Windows, macOS
+and Linux, and a preset's seed rebuilds the exact same images anywhere.
+
 ## Keys and safety
 
 * Keys go in a local `.env` (copy `.env.example`). `.env` is git-ignored; `tests/test_secrets.py` fails if any
