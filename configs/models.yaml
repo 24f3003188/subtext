@@ -1,0 +1,29 @@
+# Models under test. Prices are USD per 1M tokens, used by the cost ledger (APIs may not return cost).
+# Values are conservative estimates (~10% above list prices known to us) so the $35 cap errs on the safe side.
+# Secrets and personal identifiers (keys, resource names) live in the git-ignored .env and are referenced here
+# as ${VAR}. See .env.example.
+aws_region: ap-southeast-2
+
+budget:
+  max_usd: 35
+  ledger: runs/ledger.jsonl
+cache_dir: runs/cache
+
+models:
+  # ---- Azure AI Foundry (active). Deployments: gpt-4.1 (53K TPM) and gpt-4.1-mini (50K TPM), Global Standard.
+  - {name: gpt-4.1, provider: azure, key_env: AZURE_API_KEY, model_id: gpt-4.1,
+     base_url: "https://${AZURE_RESOURCE}.openai.azure.com/openai/deployments/gpt-4.1", api_version: "2024-10-21",
+     price_in: 2.20, price_out: 8.80, tpm: 50000, concurrency: 2}
+  - {name: gpt-4.1-mini, provider: azure, key_env: AZURE_API_KEY, model_id: gpt-4.1-mini,
+     base_url: "https://${AZURE_RESOURCE}.openai.azure.com/openai/deployments/gpt-4.1-mini", api_version: "2024-10-21",
+     price_in: 0.44, price_out: 1.76, tpm: 47000, concurrency: 2}
+
+  # ---- AWS Bedrock (parked: this free-plan account's per-model daily quotas are 0; support case open).
+  - {name: nova-lite,    provider: bedrock, enabled: false, model_id: apac.amazon.nova-lite-v1:0,     price_in: 0.07, price_out: 0.27, concurrency: 4}
+  - {name: nova-2-lite,  provider: bedrock, enabled: false, model_id: global.amazon.nova-2-lite-v1:0, price_in: 0.35, price_out: 2.80, concurrency: 4}
+  - {name: nova-pro,     provider: bedrock, enabled: false, model_id: apac.amazon.nova-pro-v1:0,      price_in: 0.90, price_out: 3.60, concurrency: 4}
+  - {name: claude-haiku-4.5,  provider: bedrock, enabled: false, model_id: global.anthropic.claude-haiku-4-5-20251001-v1:0, price_in: 1.10, price_out: 5.50, concurrency: 3}
+  - {name: claude-sonnet-4.6, provider: bedrock, enabled: false, model_id: global.anthropic.claude-sonnet-4-6, price_in: 3.30, price_out: 16.50, concurrency: 3}
+
+  # ---- free local models (weak end of the spectrum); start Ollama and `ollama pull <model>` first
+  - {name: qwen2.5vl-3b-local, provider: openai, enabled: false, model_id: "qwen2.5vl:3b", base_url: "http://localhost:11434/v1", concurrency: 1}
