@@ -35,7 +35,7 @@ def test_package_layout(run_dir):
     tasks = [json.loads(x) for x in (run_dir / "tasks.jsonl").read_text().splitlines()]
     referenced = {p for t in tasks for p in t["pages"]}
     assert {f"images/{p.name}" for p in (run_dir / "images").glob("*.jpg")} == referenced
-    assert all(5 <= len(t["pages"]) <= 6 for t in tasks)
+    assert all(5 <= len(t["pages"]) <= 7 for t in tasks)
 
 
 def test_blind_file_has_no_answers(run_dir):

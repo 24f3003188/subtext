@@ -11,7 +11,7 @@ AnswerType = Literal["number", "set", "bool", "enum", "date"]
 
 class CaptureSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    profile: Literal["clean", "scan", "fax", "phone"]
+    profile: Literal["clean", "scan", "fax", "phone", "fold", "lowlight", "crop"]
     strength: float
     seed: int
 

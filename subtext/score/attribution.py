@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from itertools import combinations
 
 from subtext.questions.templates import CASHLESS_NUM
 from subtext.rules import solver as S
@@ -116,6 +117,47 @@ BILL_HYPOTHESES = [
 ]
 
 
+def _no_cap(cf: ClaimFile, p: RulePack):
+    from dataclasses import replace
+
+    return cf, replace(p, room_cap={})
+
+
+def _cap_all_heads(cf: ClaimFile, p: RulePack):
+    from dataclasses import replace
+
+    return cf, replace(p, room_cap={**p.room_cap, "proportional_heads": list(range(1, 10))})
+
+
+def _room_as(option: str):
+    def t(cf: ClaimFile, p: RulePack):
+        c = cf.model_copy(deep=True)
+        c.variant.form["room"].value = option
+        return c, p
+
+    return t
+
+
+ROOM_HYPOTHESES = [
+    Hypothesis("ignored_room_cap", "ignored the room-rent cap", lambda cf, p: bool(p.room_cap), _no_cap),
+    Hypothesis(
+        "cap_on_all_heads",
+        "applied the proportionate deduction to every head, including medicines",
+        lambda cf, p: bool(p.room_cap),
+        _cap_all_heads,
+    ),
+    *[
+        Hypothesis(
+            f"room_read_as_{o.split()[0].lower()}",
+            f"read the Part A room category as '{o}'",
+            lambda cf, p, o=o: bool(p.room_cap) and cf.variant.answer("room") != o,
+            _room_as(o),
+        )
+        for o in ("Single occupancy", "Twin sharing", "3 or more beds per room")
+    ],
+]
+
+
 def _flip_form(key: str, new_value: str):
     def t(cf: ClaimFile, p: RulePack):
         c = cf.model_copy(deep=True)
@@ -182,7 +224,8 @@ CASHLESS_HYPOTHESES = [
 ]
 
 SOLVERS = {
-    "total_admissible": (lambda cf, p: S.solve_total(cf, p).value, "number", BILL_HYPOTHESES),
+    "total_admissible": (lambda cf, p: S.solve_total(cf, p).value, "number", BILL_HYPOTHESES + ROOM_HYPOTHESES),
+    "room_deduction": (lambda cf, p: S.solve_room_deduction(cf, p).value, "number", ROOM_HYPOTHESES + BILL_HYPOTHESES),
     "disallowed_lines": (lambda cf, p: S.solve_disallowed(cf, p).value, "set", BILL_HYPOTHESES),
     "queried_lines": (lambda cf, p: S.solve_queried(cf, p).value, "set", BILL_HYPOTHESES),
     "cashless_eligible": (lambda cf, p: S.solve_cashless(cf, p).value, "bool", CASHLESS_HYPOTHESES),
@@ -211,6 +254,8 @@ def attribute(cf: ClaimFile, pack: RulePack, template: str, pred: str) -> list[s
             "hospital_type": ["misread_tick"],
             "date_of_admission": ["misread_handwriting"],
             "claimed_amount": ["misread_handwriting"],
+            "claimed_matches_bill": ["consistency_check_failed"],
+            "summary_mismatch_head": ["consistency_check_failed"],
         }.get(template, [])
     solve, kind, hyps = SOLVERS[template]
     labels = []
@@ -235,3 +280,87 @@ def total_consistency(cf: ClaimFile, pred_total: str, pred_set: str) -> str | No
     dis = {int(x) for x in s}
     implied = sum(ln.amount for ln in cf.family.lines if ln.sl not in dis)
     return "consistent_with_own_list" if str(implied) == t else "arithmetic_error"
+
+
+# ----------------------------------------------------------------------------- line level
+LINE_TEMPLATES = {"total_admissible", "disallowed_lines", "queried_lines"}
+MAX_SEARCH_LINES = 14  # 2^14 subsets is still instant; real files carry <= ~10 marked lines
+
+
+def _decisive_kind(marks: list[MarkKind], pack: RulePack) -> str:
+    """The mark that decides the line's effect (first by precedence); falls back to the first mark."""
+    eff = S.line_effect(marks, pack)
+    for m in marks:
+        if pack.effect_of(m) == eff:
+            return m.value
+    return marks[0].value if marks else "none"
+
+
+def _set_errors(cf: ClaimFile, pack: RulePack, gold: set[int], pred: set[int]) -> list[str]:
+    marks = cf.variant.bill_marks
+    labels = []
+    for sl in sorted(gold - pred):
+        labels.append(f"missed:{_decisive_kind(marks.get(sl, []), pack)}@{sl}")
+    for sl in sorted(pred - gold):
+        if sl in marks:
+            labels.append(f"over_read:{'+'.join(m.value for m in marks[sl])}@{sl}")
+        elif (sl - 1) in gold - pred or (sl + 1) in gold - pred:
+            labels.append(f"neighbour_row@{sl}")
+        else:
+            labels.append(f"phantom@{sl}")
+    return labels
+
+
+def _total_errors(cf: ClaimFile, pack: RulePack, pred_total: int) -> list[str]:
+    """Smallest set of marked lines whose admissibility, flipped, reproduces the model's total exactly."""
+    gold_dis = set(S.solve_disallowed(cf, pack).detail["sls"])
+    if pred_total == S.total_for(cf, pack, gold_dis):
+        return []
+    cands = sorted(cf.variant.bill_marks)[:MAX_SEARCH_LINES]
+    best: list[tuple[int, ...]] = []
+    for size in range(1, len(cands) + 1):
+        best = [c for c in combinations(cands, size) if S.total_for(cf, pack, gold_dis ^ set(c)) == pred_total]
+        if best:
+            break
+    if not best:
+        return []
+    if len(best) > 1:
+        return ["line_ambiguous"]
+    flipped = set(best[0])
+    pred_dis = (gold_dis - flipped) | (flipped - gold_dis)
+    return _set_errors(cf, pack, gold_dis, pred_dis)
+
+
+def line_errors(cf: ClaimFile, pack: RulePack, template: str, pred: str) -> list[str]:
+    """Which specific marked lines a wrong bill answer got wrong, e.g. ['missed:stamp_nonpayable@6'].
+
+    Set questions are compared line by line. For the total, search subsets of the marked lines for the smallest
+    one whose flip reproduces the model's number; [] if none does, ['line_ambiguous'] if several tie."""
+    if template not in LINE_TEMPLATES:
+        return []
+    if template == "total_admissible":
+        t = norm_number(pred)
+        return _total_errors(cf, pack, int(t)) if t is not None and t.lstrip("-").isdigit() else []
+    s = norm_set(pred)
+    if s is None:
+        return []
+    if s == {"NONE"} or s == set():
+        p: set[int] = set()
+    elif all(x.isdigit() for x in s):
+        p = {int(x) for x in s}
+    else:
+        return []
+    gold = set((S.solve_disallowed if template == "disallowed_lines" else S.solve_queried)(cf, pack).detail["sls"])
+    return _set_errors(cf, pack, gold, p)
+
+
+def summarise_line_errors(labels: list[str]) -> str | None:
+    """Coarse label replacing 'unexplained' when line-level errors were found."""
+    kinds = {lab.split(":")[0].split("@")[0] for lab in labels if lab != "line_ambiguous"}
+    if not kinds:
+        return None
+    if kinds == {"missed"}:
+        return "missed_some_marks"
+    if kinds <= {"over_read", "phantom", "neighbour_row"}:
+        return "over_read_some_lines"
+    return "mixed_line_errors"

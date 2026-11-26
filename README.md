@@ -19,8 +19,33 @@ python -m venv .venv
 .venv\Scripts\subtext doctor              # check fonts, keys (never printed), git safety
 .venv\Scripts\subtext preview --capture phone
 .venv\Scripts\subtext generate --preset dev
-.venv\Scripts\subtext validate runs/dev12
+.venv\Scripts\subtext validate runs/dev16
 ```
+
+## What a package contains
+
+* **14 question types** across reading (ticks, handwriting), binding marks to rows, aggregation, multi-hop rules
+  (cashless eligibility; room-rent cap with proportionate deduction) and cross-page consistency (claimed amount vs
+  bill; summary heads vs break-up), on the claim form, hospital bill and a handwritten pharmacy cash memo.
+* **3 rule packs** with the same ink but different meaning (`tpa_std`, `tpa_alt`, `tpa_roomcap`), so a model has to
+  follow the stated rules instead of pattern-matching "crossed out = not paid".
+* **7 capture profiles**: clean, scan, fax, phone, fold, lowlight, crop. Subtle-ink options cover pencil marks,
+  partial strikes and faded stamps.
+* **Validity gates**:
+  * G1: the solver gives the same answer every time.
+  * G2: marks are drawn on the right row.
+  * G3: twins are pixel-identical except for the marks.
+  * G4: every deciding mark (and every row that must be checked for marks) survives capture; if not, the answer
+    becomes `CANNOT_DETERMINE`.
+  * G5: blind baselines.
+  * G7: schema.
+* **Scoring**:
+  * Accuracy with file-level confidence intervals.
+  * Worst-case family accuracy.
+  * Counterfactual error attribution (for example "ignored the room-rent cap" or "missed:stamp_nonpayable@6").
+  * Per-mark recall.
+  * Two free baselines a model must beat: `~printed-only`, a perfect reader blind to the reviewer's ink, and
+    `~majority`.
 
 ## Commands
 

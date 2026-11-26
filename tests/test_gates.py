@@ -113,3 +113,25 @@ def test_evidence_mapping(fam):
 def test_schema_rejects_answer_in_blind_row():
     with pytest.raises(ValidationError):
         BlindQuestion(id="t1", pages=[], question="q", answer_type="number", options=[], answer="5")
+
+
+def test_g4_region_out_of_frame_fails():
+    import numpy as np
+    from PIL import Image
+
+    from subtext.capture.profiles import Captured
+    from subtext.render import ink as I
+    from subtext.render.pages import Page
+    from subtext.validate.gates import g4_evidence_survival
+
+    page = Page(
+        "breakup_1", Image.new("RGB", (1654, 2339), "white"), I.InkLayer((1654, 2339)), I.InkLayer((1654, 2339))
+    )
+    page.targets["bill:1"] = (120, 2200, 1534, 2248)
+    img = Image.new("RGB", (1654, 2000), "white")  # bottom of the page cropped away
+    cap = {0: {"cap": Captured(img, np.eye(3)), "no_variant": img, "no_family": img}}
+    q = {"template": "disallowed_lines", "trace": []}
+    ok, _ = g4_evidence_survival(q, [page], cap)
+    assert not ok.ok and "out of frame" in ok.detail[0]
+    q2 = {"template": "room_category", "trace": []}
+    assert g4_evidence_survival(q2, [page], cap)[0].ok

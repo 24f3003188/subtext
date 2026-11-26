@@ -255,7 +255,7 @@ def _part_a_2(cf: ClaimFile, c: Ctx, pen_ins: I.Pen):
     y += 56
     c.t((L + 110, y), "ii)  Hospitalisation Expenses :  Rs.")
     c.line_field(L + 560, L + 900, y + 34)
-    bb = c.hand(L + 570, y - 4, f"{fam.gross:,}", pen=pen_ins)
+    bb = c.hand(L + 570, y - 4, f"{fam.claimed:,}", pen=pen_ins)
     c.page.targets["hand:claimed_a"] = bb
     y += 70
     c.t((PW // 2, y), "Claims Documents Submitted - Check List", I.font("sans_bold", 26), anchor="ma")
@@ -352,7 +352,7 @@ def _part_b(cf: ClaimFile, c: Ctx, pen_hosp: I.Pen, pen_mark: I.Pen):
         layer="family",
     )
     y = row(y, "m)  Total claimed amount")
-    c.page.targets["hand:claimed"] = c.hand(L + 490, y - 50, f"Rs. {fam.gross:,} /-", **hand)
+    c.page.targets["hand:claimed"] = c.hand(L + 490, y - 50, f"Rs. {fam.claimed:,} /-", **hand)
     y += 40
     c.t((L, y), "SECTION C - DETAILS OF AILMENT DIAGNOSED (PRIMARY)", I.font("sans_bold", 26))
     y += 50
@@ -412,7 +412,7 @@ def _summary_bill(cf: ClaimFile, c: Ctx, pen_hosp: I.Pen):
         c.t(((cols[k] + cols[k + 1]) // 2, y + 22), hname, I.font("sans_bold", 26), anchor="mm")
     y += 44
     for h in range(9):
-        amt = sum(ln.amount for ln in fam.lines if ln.head == h + 1)
+        amt = fam.summary_amount(h + 1)
         for k in range(4):
             c.d.rectangle((cols[k], y, cols[k + 1], y + 42), outline=GRID)
         c.t((cols[0] + 55, y + 21), str(h + 1), anchor="mm")
@@ -469,7 +469,7 @@ def _breakup(cf: ClaimFile, c: Ctx, part: int, nparts: int, pen_tpa: I.Pen):
         c.t((cols[6] - 30, cy), str(ln.nos), f, anchor="rm")
         c.t((cols[7] - 12, cy), f"{ln.amount:,.2f}", f, anchor="rm")
         for kind in var.bill_marks.get(ln.sl, []):
-            _bill_mark(c, kind, ln, y, cy, cols, pen_tpa)
+            _bill_mark(c, kind, ln, y, cy, cols, pen_tpa, var.mark_style.get(ln.sl))
         y += ROW_H
     if part == nparts - 1:
         c.d.rectangle((cols[0], y, cols[7], y + 46), outline=GRID, fill=(245, 245, 245))
@@ -477,12 +477,20 @@ def _breakup(cf: ClaimFile, c: Ctx, part: int, nparts: int, pen_tpa: I.Pen):
         c.t((cols[7] - 12, y + 23), f"{fam.gross:,.2f}", I.font("sans_bold", 26), anchor="rm")
 
 
-def _bill_mark(c: Ctx, kind: MarkKind, ln, y, cy, cols, pen):
+PENCIL = I.Pen((78, 78, 86), width=3.2, opacity=0.72)
+
+
+def _bill_mark(c: Ctx, kind: MarkKind, ln, y, cy, cols, pen, style: str | None = None):
     lay, r = c.page.variant_ink, c.mr
     tgt = f"bill:{ln.sl}"
     part_w = c.tw(ln.particulars, I.font("sans", 21))
+    if style == "pencil":
+        pen = PENCIL
     if kind in (MarkKind.STRIKE, MarkKind.VALID_REINSTATE):
-        bb = I.strike_line(lay, cols[3] + 4, cols[7] - 6, cy + r.uniform(-2, 2), pen, r)
+        x0, x1 = cols[3] + 4, cols[7] - 6
+        if style == "partial":  # reviewer's pen stopped short: covers the particulars, not the amount
+            x1 = int(x0 + (x1 - x0) * r.uniform(0.3, 0.55))
+        bb = I.strike_line(lay, x0, x1, cy + r.uniform(-2, 2), pen, r)
         if kind == MarkKind.VALID_REINSTATE:  # reviewer's initials in the right margin, same row
             # margin note; per-glyph jitter widens handwriting ~25% beyond font metrics, so budget for it
             size = 26
@@ -495,6 +503,8 @@ def _bill_mark(c: Ctx, kind: MarkKind, ln, y, cy, cols, pen):
         bb = I.handwrite(lay, L - 95 + r.uniform(0, 8), y + 6, "NME", "hand_block", 30, pen, r)
     elif kind == MarkKind.STAMP_NONPAYABLE:
         a = rect_stamp("NON-PAYABLE", r, size=22)
+        if style == "faded":  # under-inked pad
+            a = a * r.uniform(0.5, 0.62)
         sx = int(cols[3] + max(part_w + 30, 300) + r.uniform(0, 40))
         sy = int(cy - a.shape[0] / 2 + r.uniform(-2, 2))
         bb = lay.add_alpha(I.RED_INK, a, sx, sy)
@@ -507,11 +517,117 @@ def _bill_mark(c: Ctx, kind: MarkKind, ln, y, cy, cols, pen):
     c.mark(tgt, kind.value, bb)
 
 
+MEMO_ROW = 62
+PHARMACIES = ["Shree Sai Medical & General Stores", "Om Pharmacy & Surgicals", "Navjeevan Chemists & Druggists"]
+
+
+def _pharmacy_memo(cf: ClaimFile, c: Ctx, pen_pharm: I.Pen, pen_tpa: I.Pen):
+    """A handwritten chemist's cash memo for medicines bought after discharge (claimed as post-hospitalisation).
+    Printed: the memo's pre-printed frame. Family ink: the chemist's handwriting. Variant ink: TPA marks."""
+    fam, var = cf.family, cf.variant
+    x0, x1, top = L + 60, R - 60, 150
+    shop = PHARMACIES[fam.seed % len(PHARMACIES)]
+    c.t((L, 90), "Post-hospitalisation expenses: pharmacy bill enclosed", I.font("sans", 21), (90, 90, 90))
+    c.d.rectangle((x0, top, x1, top + 1480), outline=(60, 60, 60), width=3, fill=(252, 250, 243))
+    c.t(((x0 + x1) // 2, top + 30), "CASH MEMO", I.font("sans_bold", 24), anchor="ma")
+    c.t(((x0 + x1) // 2, top + 70), shop.upper(), I.font("sans_bold", 40), (20, 60, 110), anchor="ma")
+    c.t(
+        ((x0 + x1) // 2, top + 130),
+        f"Opp. {fam.hospital.name}, {fam.hospital.city_line.split(',')[-1].strip()}",
+        I.font("sans", 22),
+        anchor="ma",
+    )
+    c.t(
+        ((x0 + x1) // 2, top + 166),
+        f"D.L. No. 20B/{1000 + fam.seed % 9000} 21B/{2000 + fam.seed % 7000}   GSTIN 27XXXXX0000X1Z{fam.seed % 10}",
+        I.font("sans", 19),
+        anchor="ma",
+    )
+    y = top + 220
+    c.d.line((x0, y, x1, y), fill=(60, 60, 60), width=2)
+    f = I.font("sans", 23)
+    c.t((x0 + 20, y + 22), "No.", f)
+    c.t((x1 - 360, y + 22), "Date", f)
+    c.t((x0 + 20, y + 82), "Patient", f)
+    c.t((x1 - 520, y + 82), "Dr.", f)
+    for a, b, yy in (
+        (x0 + 80, x0 + 360, y + 52),
+        (x1 - 290, x1 - 30, y + 52),
+        (x0 + 120, x1 - 560, y + 112),
+        (x1 - 470, x1 - 30, y + 112),
+    ):
+        c.line_field(a, b, yy)
+    c.hand(x0 + 95, y + 14, str(400 + fam.seed % 600), "hand_print", 30, pen_pharm)
+    c.hand(
+        x1 - 280,
+        y + 14,
+        (fam.dod.replace(day=min(fam.dod.day + 1, 28))).strftime("%d/%m/%y"),
+        "hand_print",
+        30,
+        pen_pharm,
+    )
+    c.hand(x0 + 135, y + 74, fam.patient.name, "hand_print", 30, pen_pharm)
+    c.hand(x1 - 455, y + 74, fam.doctor.replace("Dr. ", ""), "hand_print", 30, pen_pharm)
+    y += 150
+    cols = [x0, x0 + 80, x1 - 520, x1 - 380, x1 - 220, x1]
+    for k, h in enumerate(["Sl", "Particulars", "Qty", "Rate", "Amount"]):
+        c.d.rectangle((cols[k], y, cols[k + 1], y + 50), outline=(60, 60, 60), width=2, fill=(238, 234, 222))
+        c.t(((cols[k] + cols[k + 1]) // 2, y + 25), h, I.font("sans_bold", 23), anchor="mm")
+    y += 50
+    items = fam.pharmacy or []
+    for i in range(12):  # pre-printed ruled rows; the chemist fills as many as needed
+        for k in range(5):
+            c.d.rectangle((cols[k], y, cols[k + 1], y + MEMO_ROW), outline=(150, 150, 150))
+        if i < len(items):
+            it = items[i]
+            c.page.targets[f"pharm:{i + 1}"] = (x0, y, x1, y + MEMO_ROW)
+            hy = y + 12
+            c.hand(cols[0] + 26, hy, str(i + 1), "hand_print", 30, pen_pharm)
+            c.hand(cols[1] + 14, hy, it.name, "hand_print", 30, pen_pharm)
+            c.hand(cols[2] + 40, hy, str(it.qty), "hand_print", 30, pen_pharm)
+            c.hand(cols[3] + 30, hy, str(it.rate), "hand_print", 30, pen_pharm)
+            c.hand(cols[4] + 40, hy, f"{it.amount:,}", "hand_print", 30, pen_pharm)
+            for kind in var.pharmacy_marks.get(i + 1, []):
+                _memo_mark(c, kind, i + 1, it, y, cols, pen_tpa)
+        y += MEMO_ROW
+    c.d.rectangle((cols[3], y, cols[5], y + 60), outline=(60, 60, 60), width=2)
+    c.t((cols[3] + 20, y + 30), "TOTAL Rs.", I.font("sans_bold", 24), anchor="lm")
+    c.page.targets["hand:pharm_total"] = c.hand(
+        cols[4] + 30, y + 10, f"{fam.pharmacy_total:,}/-", "hand_print", 34, pen_pharm
+    )
+    tops = [t for k, t in c.page.targets.items() if k.startswith("pharm:")]
+    if tops:
+        c.page.targets["hand:pharm_items"] = (x0, tops[0][1], x1, tops[-1][3])
+    y += 120
+    c.t((x0 + 20, y), "Goods once sold will not be taken back.  E.& O.E.", I.font("sans", 19), (90, 90, 90))
+    c.t((x1 - 330, y + 110), "for " + shop.split(" &")[0], I.font("sans", 21))
+    c.signature(
+        "sig:pharmacist", (x1 - 330, y + 10, x1 - 40, y + 95), "Pharmacist", pen_pharm, fam.seed + 3, layer="family"
+    )
+
+
+def _memo_mark(c: Ctx, kind: MarkKind, idx: int, it, y, cols, pen):
+    lay, r = c.page.variant_ink, c.mr
+    cy = y + MEMO_ROW // 2
+    if kind in (MarkKind.STRIKE, MarkKind.VALID_REINSTATE):
+        bb = I.strike_line(lay, cols[1] + 6, cols[5] - 10, cy + 6 + r.uniform(-3, 3), pen, r)
+    elif kind == MarkKind.NME:
+        bb = I.handwrite(lay, cols[0] - 120 + r.uniform(0, 10), y + 12, "NME", "hand_block", 30, pen, r)
+    elif kind == MarkKind.STAMP_NONPAYABLE:
+        a = rect_stamp("NON-PAYABLE", r, size=22)
+        name_w = I.font("hand_print", 30).getlength(it.name) * 1.25
+        sx = int(min(cols[1] + 14 + name_w + 20, cols[2] - a.shape[1] + 120))
+        bb = lay.add_alpha(I.RED_INK, a, sx, int(cy - a.shape[0] / 2))
+    else:
+        return
+    c.mark(f"pharm:{idx}", kind.value, bb)
+
+
 # ----------------------------------------------------------------------------- public API
 def render_claim(cf: ClaimFile) -> list[Page]:
     fam, var = cf.family, cf.variant
     nparts = (len(fam.lines) + ROWS_PER_PAGE - 1) // ROWS_PER_PAGE
-    npages = 4 + nparts
+    npages = 4 + nparts + (1 if fam.pharmacy else 0)
     hand = rng_for(fam.seed, fam.fid, "hand")  # same pen work for every variant
     marks = rng_for(var.seed, fam.fid, var.vid, "ink")
     pick = rng_for(fam.seed, fam.fid, "pens")
@@ -535,5 +651,10 @@ def render_claim(cf: ClaimFile) -> list[Page]:
     for p in range(nparts):
         c = ctx(f"breakup_{p + 1}", 5 + p)
         _breakup(cf, c, p, nparts, pen_tpa)
+        pages.append(c.page)
+    if fam.pharmacy:
+        pen_pharm = I.Pen(pick.choice([I.BLUE_BALLPOINT, I.BLACK_BALLPOINT]), width=pick.uniform(3.0, 3.8))
+        c = ctx("pharmacy_memo", 5 + nparts)
+        _pharmacy_memo(cf, c, pen_pharm, pen_tpa)
         pages.append(c.page)
     return pages

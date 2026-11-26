@@ -29,6 +29,8 @@ def _is_abstain(s: str) -> bool:
 def norm_number(s: str) -> str | None:
     t = re.sub(r"(?i)(rs\.?|inr|₹|/-)", "", s)
     t = t.replace(",", "").strip()
+    if t.lower().rstrip(".") in ("zero", "nil"):
+        return "0"
     m = re.fullmatch(r"-?\d+(\.\d+)?", t)
     if not m:
         nums = re.findall(r"-?\d[\d,]*(?:\.\d+)?", s)

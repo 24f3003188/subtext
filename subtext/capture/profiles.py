@@ -4,6 +4,9 @@
   scan    flatbed/office scan: small rotation, lamp shading, light blur, noise, JPEG
   fax     200-dpi fax: rotation, resolution loss, binarisation, noise, heavy JPEG
   phone   hand-held phone photo: page on a desk, keystone tilt, lamp hotspot, hand shadow, defocus, noise, JPEG
+  fold    phone photo of a letter-folded page: two creases with shadow/highlight, panels lit unevenly
+  lowlight phone photo in a dim room: underexposed, warm cast, heavy sensor noise, shake blur, low JPEG quality
+  crop    phone photo with part of the page out of frame (a strip on one side is lost; marks there are unreadable)
 
 Every profile shares one geometry path (pad onto a canvas -> perspective transform -> resize), so any page
 coordinate can be mapped exactly into the captured image (`Captured.warp_box`) for validity gates.
@@ -18,7 +21,7 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image, ImageFilter
 
-PROFILES = ("clean", "scan", "fax", "phone")
+PROFILES = ("clean", "scan", "fax", "phone", "fold", "lowlight", "crop")
 
 
 def _solve_h(src, dst) -> np.ndarray:
@@ -125,7 +128,25 @@ def capture(page: Image.Image, profile: str, seed: int, strength: float = 1.0) -
         a = np.where(a > 150, 255, 0).astype(np.float32)
         return Captured(_jpeg(np.repeat(a[..., None], 3, axis=2), 55 - 15 * s), g.H_page)
 
-    # phone
+    a, g, desk = _phone_base(page, rng, s)
+    h, w = a.shape[:2]
+    H = g.H_page
+    noise, blur, q = 4 + 4 * s, rng.uniform(0.6, 1.3) * s, 78 - 12 * s
+    if profile == "fold":
+        a = _creases(a, H, page.size, rng, s, desk)
+    elif profile == "lowlight":
+        a *= np.float32(1 - rng.uniform(0.28, 0.38) * s)
+        a *= np.array([1.0, 0.93, 0.80], np.float32)
+        noise, q = 6 + 6 * s, 72 - 12 * s
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur))
+    a = np.asarray(img, np.float32) + rng.standard_normal((h, w, 3), dtype=np.float32) * noise
+    if profile == "crop":
+        a, H = _crop(a, H, page.size, rng, s)
+    return Captured(_jpeg(a, q), H)
+
+
+def _phone_base(page: Image.Image, rng: np.random.Generator, s: float) -> tuple[np.ndarray, _Geometry, np.ndarray]:
+    """Page on a desk under a lamp, before blur/noise/JPEG."""
     g = _Geometry(page.size, rng, 0.09, 0.045 * s, rng.uniform(-2.0, 2.0) * s, 1500)
     img = g.apply(page.convert("RGB"), (255, 0, 255))
     a = np.asarray(img, np.float32).copy()
@@ -142,8 +163,45 @@ def capture(page: Image.Image, profile: str, seed: int, strength: float = 1.0) -
     shadow = 1 - 0.28 * s / (1 + np.exp(-(proj - np.float32(rng.uniform(0.55, 0.8))) * 25))
     a *= (hot * shadow)[..., None]
     a *= np.array([1.0, 0.97, 0.90], np.float32)
-    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(
-        ImageFilter.GaussianBlur(rng.uniform(0.6, 1.3) * s)
-    )
-    a = np.asarray(img, np.float32) + rng.standard_normal((h, w, 3), dtype=np.float32) * (4 + 4 * s)
-    return Captured(_jpeg(a, 78 - 12 * s), g.H_page)
+    return a, g, desk_mask
+
+
+def _creases(a: np.ndarray, H: np.ndarray, size, rng: np.random.Generator, s: float, desk: np.ndarray) -> np.ndarray:
+    """Letter fold: creases at ~1/3 and ~2/3 of the page height, mapped through the capture homography.
+    Each crease is a thin shadow with a highlight beside it; the middle panel tilts away from the lamp."""
+    W, Hp = size
+    h, w = a.shape[:2]
+    xs, ys = np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)
+    shade = np.ones((h, w), np.float32)
+    signs = []
+    for frac in (1 / 3 + rng.uniform(-0.02, 0.02), 2 / 3 + rng.uniform(-0.02, 0.02)):
+        q = Captured(None, H).warp_points([(0, frac * Hp), (W, frac * Hp)])
+        (x0, y0), (x1, y1) = q
+        nx, ny = -(y1 - y0), x1 - x0
+        n = np.hypot(nx, ny)
+        d = (nx * (xs[None, :] - x0) + ny * (ys[:, None] - y0)) / n  # signed distance to the crease, px
+        shade *= 1 - 0.22 * s * np.exp(-((d / 2.5) ** 2)) + 0.07 * s * np.exp(-(((d - 5) / 3.5) ** 2))
+        signs.append(d)
+    middle = (signs[0] * signs[1]) < 0  # between the two creases
+    shade[middle] *= np.float32(1 - rng.uniform(0.05, 0.12) * s)
+    shade[desk] = 1.0  # creases are on the paper, not the desk
+    return a * shade[..., None]
+
+
+def _crop(a: np.ndarray, H: np.ndarray, size, rng: np.random.Generator, s: float):
+    """Cut a strip off one side of the photo so part of the page is out of frame. Updates H for left/top crops."""
+    h, w = a.shape[:2]
+    side = rng.choice(["left", "right", "top", "bottom"])
+    corners = Captured(None, H).warp_points([(0, 0), (size[0], 0), (size[0], size[1]), (0, size[1])])
+    frac = rng.uniform(0.08, 0.16) * max(s, 0.25)  # share of the PAGE lost on that side
+    if side in ("left", "right"):
+        pw = corners[:, 0].max() - corners[:, 0].min()
+        cut = int(pw * frac + (corners[:, 0].min() if side == "left" else w - corners[:, 0].max()))
+        a = a[:, cut:] if side == "left" else a[:, : w - cut]
+        T = np.array([[1, 0, -cut if side == "left" else 0], [0, 1, 0], [0, 0, 1]], float)
+    else:
+        ph = corners[:, 1].max() - corners[:, 1].min()
+        cut = int(ph * frac + (corners[:, 1].min() if side == "top" else h - corners[:, 1].max()))
+        a = a[cut:] if side == "top" else a[: h - cut]
+        T = np.array([[1, 0, 0], [0, 1, -cut if side == "top" else 0], [0, 0, 1]], float)
+    return np.ascontiguousarray(a), T @ H

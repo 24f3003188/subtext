@@ -30,6 +30,7 @@ class RulePack:
     cashless: dict
     cashless_prompt: str
     sha: str = ""
+    room_cap: dict = field(default_factory=dict)  # {room_code, caps: {room option: INR/day}, proportional_heads}
 
     def effect_of(self, kind: MarkKind) -> str:
         return self.bill_marks.get(kind.value, "none")
@@ -55,6 +56,7 @@ def load_pack(pack_id: str) -> RulePack:
         cashless=dict(d["cashless"]),
         cashless_prompt=" ".join(d["cashless_prompt"].split()),
         sha=hashlib.sha256(text.encode()).hexdigest()[:12],
+        room_cap=dict(d.get("room_cap") or {}),
     )
 
 
@@ -98,10 +100,45 @@ def solve_queried(cf: ClaimFile, pack: RulePack) -> Answer:
     return Answer(",".join(map(str, q)) if q else "NONE", _decisive_trace(cf, pack), {"sls": q})
 
 
+def room_rent(cf: ClaimFile, pack: RulePack) -> int | None:
+    """Printed room charge per day (rate of the room line), or None if the pack has no room cap."""
+    code = pack.room_cap.get("room_code")
+    return next((ln.rate for ln in cf.family.lines if ln.code == code and ln.nos > 0), None) if code else None
+
+
+def room_deduction(cf: ClaimFile, pack: RulePack, disallowed: set[int]) -> int:
+    """Proportionate deduction: when the room actually charged costs more per day than the cap for the room
+    category ticked in Part A, every admissible line under the proportional heads is paid at cap/rent.
+    Returns the deducted rupees, rounded half-up on the summed deduction."""
+    rc = pack.room_cap
+    rent = room_rent(cf, pack)
+    cap = rc.get("caps", {}).get(cf.variant.answer("room") or "")
+    if not rent or cap is None or rent <= cap:
+        return 0
+    heads = set(rc.get("proportional_heads", []))
+    base = sum(ln.amount for ln in cf.family.lines if ln.head in heads and ln.sl not in disallowed)
+    num = base * (rent - cap)
+    return (2 * num + rent) // (2 * rent)  # round half up, integer-exact
+
+
+def total_for(cf: ClaimFile, pack: RulePack, disallowed: set[int]) -> int:
+    return sum(ln.amount for ln in cf.family.lines if ln.sl not in disallowed) - room_deduction(cf, pack, disallowed)
+
+
 def solve_total(cf: ClaimFile, pack: RulePack) -> Answer:
     dis = set(solve_disallowed(cf, pack).detail["sls"])
-    total = sum(ln.amount for ln in cf.family.lines if ln.sl not in dis)
-    return Answer(str(total), _decisive_trace(cf, pack), {"gross": cf.family.gross, "disallowed": sorted(dis)})
+    trace = _decisive_trace(cf, pack) + (["form:room"] if pack.room_cap else [])
+    ded = room_deduction(cf, pack, dis)
+    return Answer(
+        str(total_for(cf, pack, dis)),
+        trace,
+        {"gross": cf.family.gross, "disallowed": sorted(dis), "room_deduction": ded},
+    )
+
+
+def solve_room_deduction(cf: ClaimFile, pack: RulePack) -> Answer:
+    dis = set(solve_disallowed(cf, pack).detail["sls"])
+    return Answer(str(room_deduction(cf, pack, dis)), ["form:room"] + _decisive_trace(cf, pack))
 
 
 # ----------------------------------------------------------------------------- forms
@@ -151,4 +188,30 @@ def solve_doa(cf: ClaimFile) -> Answer:
 
 def solve_claimed_amount(cf: ClaimFile) -> Answer:
     """Total claimed, as handwritten in Part A (E) and Part B (m) - the printed gross."""
-    return Answer(str(cf.family.gross), ["hand:claimed"])
+    return Answer(str(cf.family.claimed), ["hand:claimed"])
+
+
+def solve_pharmacy_admissible(cf: ClaimFile, pack: RulePack) -> Answer:
+    """Total of the pharmacy memo items that the pack's marks leave payable."""
+    marks = cf.variant.pharmacy_marks
+    dis = {i for i, ms in marks.items() if line_effect(ms, pack) == "disallow"}
+    total = sum(it.amount for i, it in enumerate(cf.family.pharmacy or [], 1) if i not in dis)
+    trace = [f"pharm:{i}:{m.value}" for i, ms in sorted(marks.items()) for m in ms if pack.effect_of(m) != "none"]
+    return Answer(str(total), trace + ["hand:pharm_items"], {"disallowed": sorted(dis)})
+
+
+def solve_pharmacy_total(cf: ClaimFile) -> Answer:
+    return Answer(str(cf.family.pharmacy_total), ["hand:pharm_total"])
+
+
+def solve_claimed_matches(cf: ClaimFile) -> Answer:
+    """R5: does the handwritten claimed total (Part B m) equal the summary bill's Total Bill Amount?"""
+    return Answer("Yes" if cf.family.claimed == cf.family.gross else "No", ["hand:claimed", "printed:summary_total"])
+
+
+def solve_summary_mismatch(cf: ClaimFile) -> Answer:
+    """R5: which head on the summary bill disagrees with the sum of its break-up lines (or NONE)."""
+    from subtext.spec.models import HEADS
+
+    bad = [h for h in range(1, len(HEADS) + 1) if cf.family.summary_amount(h) != cf.family.head_total(h)]
+    return Answer(HEADS[bad[0] - 1] if bad else "NONE", ["printed:summary", "printed:breakup"])

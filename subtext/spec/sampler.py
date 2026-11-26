@@ -28,6 +28,7 @@ from .models import (
     Hospital,
     MarkKind,
     Person,
+    PharmItem,
     Variant,
 )
 
@@ -103,6 +104,9 @@ class FamilyKnobs:
     max_lines: int = 48
     return_rate: float = 0.18  # chance a pharmacy item gets a return line
     stay_days: tuple[int, int] = (3, 5)
+    p_claimed_mismatch: float = 0.35  # handwritten claimed amount differs from the bill total
+    p_summary_mismatch: float = 0.35  # one head on the summary bill differs from its break-up lines
+    p_pharmacy: float = 0.75  # file includes a handwritten pharmacy cash memo
 
 
 @dataclass
@@ -113,6 +117,11 @@ class VariantKnobs:
     insured_sign_rate: float = 0.75
     p_injury: float = 0.35
     p_network: float = 0.6
+    pharmacy_marks: int = 2  # TPA marks on the pharmacy memo (strike / NME / stamp, per the pack's mark mix)
+    # subtle-ink difficulty knobs (probability per bill mark of that kind)
+    pencil_rate: float = 0.0  # grey pencil instead of pen (any handwritten mark)
+    partial_strike_rate: float = 0.0  # strike covers only part of the row
+    faded_stamp_rate: float = 0.0  # under-inked NON-PAYABLE stamp
 
 
 # ----------------------------------------------------------------------------- family
@@ -193,7 +202,76 @@ def sample_family(fid: str, seed: int, knobs: FamilyKnobs | None = None) -> Fami
         ip_no=f"IP/26/{r.randint(10000, 99999)}",
         bill_no=f"IPB/{r.randint(100000, 999999)}",
         lines=lines,
+        **_consistency_defects(fid, seed, lines, k),
+        pharmacy=_pharmacy(fid, seed, k),
     )
+
+
+PHARM_ITEMS = [  # (name, rate low, rate high) per unit
+    ("Tab. Pantocid 40", 9, 14),
+    ("Tab. Dolo 650", 2, 3),
+    ("Cap. Mox 500", 8, 12),
+    ("Tab. Augmentin 625", 18, 24),
+    ("Syp. Ascoril 100ml", 110, 140),
+    ("Tab. Zerodol SP", 9, 13),
+    ("Tab. Limcee 500", 2, 3),
+    ("Tab. Ecosprin 75", 1, 2),
+    ("Tab. Telma 40", 9, 12),
+    ("Oint. Soframycin", 55, 75),
+    ("Crepe bandage 10cm", 120, 180),
+    ("Tab. Shelcal 500", 6, 9),
+]
+
+
+def _pharmacy(fid: str, seed: int, k: FamilyKnobs) -> list[PharmItem] | None:
+    r = rng_for(seed, fid, "pharmacy")
+    if r.random() >= k.p_pharmacy:
+        return None
+    out = []
+    for name, lo, hi in r.sample(PHARM_ITEMS, r.randint(5, 8)):
+        qty = r.choice([5, 10, 10, 14, 15, 20, 30]) if hi < 50 else r.randint(1, 2)
+        out.append(PharmItem(name=name, qty=qty, rate=r.randint(lo, hi)))
+    return out
+
+
+def _transpose(n: int, r: random.Random) -> int:
+    """Swap two adjacent differing digits (a classic transcription slip); falls back to +900."""
+    s = str(n)
+    idx = [i for i in range(len(s) - 1) if s[i] != s[i + 1] and not (i == 0 and s[i + 1] == "0")]
+    if not idx:
+        return n + 900
+    i = r.choice(idx)
+    return int(s[:i] + s[i + 1] + s[i] + s[i + 2 :])
+
+
+def _consistency_defects(fid: str, seed: int, lines: list[BillLine], k: FamilyKnobs) -> dict:
+    """Separate RNG stream so adding defects never changes the rest of the family."""
+    r = rng_for(seed, fid, "consistency")
+    gross = sum(ln.amount for ln in lines)
+    out: dict = {}
+    if r.random() < k.p_claimed_mismatch:
+        returns = -sum(ln.amount for ln in lines if ln.nos < 0)
+        modes = ["transpose", "round_up"] + (["before_returns"] if returns else [])
+        mode = r.choice(modes)
+        val = {
+            "transpose": lambda: _transpose(gross, r),
+            "round_up": lambda: (gross // 1000 + 1) * 1000,
+            "before_returns": lambda: gross + returns,
+        }[mode]()
+        if val != gross:
+            out["claimed_written"] = val
+    if r.random() < k.p_summary_mismatch:
+        heads = sorted({ln.head for ln in lines})
+        h = r.choice(heads)
+        true = sum(ln.amount for ln in lines if ln.head == h)
+        pos = [ln for ln in lines if ln.head == h and ln.nos > 0]
+        if r.random() < 0.5 and len(pos) > 1:
+            val = true - r.choice(pos).amount  # one line left out of the head total
+        else:
+            val = _transpose(true, r)
+        if val != true:
+            out["summary_misprint"] = {h: val}
+    return out
 
 
 # ----------------------------------------------------------------------------- variant
@@ -260,6 +338,7 @@ def sample_variant(fam: Family, vid: str, seed: int, knobs: VariantKnobs | None 
         witness_signed=witness,
         docs_ticked=sorted(r.sample(DOCS, r.randint(4, 7))),
         bill_marks=marks,
+        **_subtle(fam, vid, seed, k, marks),
     )
 
 
@@ -274,7 +353,13 @@ def sample_claim_family(
 ) -> list[ClaimFile]:
     """A family plus n variants, resampled until answers are diverse within the family:
     both cashless outcomes present and pairwise-distinct admissible totals (twins must differ)."""
-    from subtext.rules.solver import load_pack, solve_cashless, solve_total  # local import: rules depends on spec
+    from subtext.rules.solver import (  # local import: rules depends on spec
+        load_pack,
+        room_rent,
+        solve_cashless,
+        solve_room_deduction,
+        solve_total,
+    )
 
     fam = sample_family(fid, seed, fknobs)
     p = load_pack(pack)
@@ -286,7 +371,46 @@ def sample_claim_family(
         ]
         totals = [solve_total(cf, p).value for cf in cfs]
         cash = {solve_cashless(cf, p).value for cf in cfs}
-        if len(set(totals)) == len(totals) and (len(cash) == 2 or n_variants < 2):
+        # room-cap packs: when the rent can exceed a cap, want twins with and without a deduction
+        cap_ok = True
+        rent = room_rent(cfs[0], p)
+        if rent and n_variants >= 2 and rent > min(p.room_cap.get("caps", {}).values(), default=rent):
+            cap_ok = len({solve_room_deduction(cf, p).value == "0" for cf in cfs}) == 2
+        if len(set(totals)) == len(totals) and (len(cash) == 2 or n_variants < 2) and cap_ok:
             return cfs
         best = best or cfs
     return best
+
+
+PHARM_MARK_KINDS = (MarkKind.STRIKE, MarkKind.NME, MarkKind.STAMP_NONPAYABLE)
+PENCIL_KINDS = {
+    MarkKind.STRIKE,
+    MarkKind.NME,
+    MarkKind.VALID_REINSTATE,
+    MarkKind.UNDERLINE,
+    MarkKind.CIRCLE_QUERY,
+    MarkKind.X_MARGIN,
+}
+
+
+def _subtle(fam: Family, vid: str, seed: int, k: VariantKnobs, marks: dict[int, list[MarkKind]]) -> dict:
+    """Pharmacy-memo marks and subtle-ink styles, from their own RNG stream (older variants stay identical)."""
+    r = rng_for(seed, fam.fid, vid, "subtle")
+    out: dict = {}
+    if fam.pharmacy and k.pharmacy_marks:
+        pool = [kd for kd in PHARM_MARK_KINDS if k.mark_mix.get(kd, 0)] or [MarkKind.STRIKE]
+        n = min(k.pharmacy_marks, len(fam.pharmacy) - 1)
+        picks = sorted(r.sample(range(1, len(fam.pharmacy) + 1), n))
+        out["pharmacy_marks"] = {i: [r.choice(pool)] for i in picks}
+    style = {}
+    for sl, ms in sorted(marks.items()):
+        m = ms[0]
+        if m in (MarkKind.STRIKE, MarkKind.VALID_REINSTATE) and r.random() < k.partial_strike_rate:
+            style[sl] = "partial"
+        elif m == MarkKind.STAMP_NONPAYABLE and r.random() < k.faded_stamp_rate:
+            style[sl] = "faded"
+        elif m in PENCIL_KINDS and r.random() < k.pencil_rate:
+            style[sl] = "pencil"
+    if style:
+        out["mark_style"] = style
+    return out

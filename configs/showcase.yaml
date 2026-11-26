@@ -3,7 +3,7 @@
 #   subtext generate --preset showcase        # rebuilds the identical package (same seed, same settings)
 #   subtext score showcase                    # re-scores the committed model answers offline
 # Do not change anything here after the showcase results are recorded: any change invalidates the cache.
-# Size: 16 families x 4 variants = 64 claim files x 2 captures = 128 documents (est. ~$3 for gpt-4.1 + mini).
+# Size: 16 families x 4 variants = 64 claim files x 5 captures = 320 documents (measured ~$0.019/doc on gpt-4.1, ~$0.005 on mini: ~$8 total).
 run_name: showcase
 seed: 20261206
 families: 16
@@ -11,19 +11,31 @@ variants: 4
 workers: 12
 
 packs:
-  - {id: tpa_std, weight: 3}
+  - {id: tpa_std, weight: 2}
   - {id: tpa_alt, weight: 1}
+  - {id: tpa_roomcap, weight: 1}
 
 mark_mix:
   tpa_std: {strike: 2, stamp_nonpayable: 2, nme: 2, valid_reinstate: 1, underline: 2}
+  tpa_roomcap: {strike: 2, stamp_nonpayable: 2, nme: 1, valid_reinstate: 1, underline: 1}
   tpa_alt: {x_margin: 2, stamp_nonpayable: 1, nme: 1, circle_query: 2, strike: 2, underline: 1}
 
 templates: [total_admissible, disallowed_lines, queried_lines, cashless_eligible, cashless_failures,
-            room_category, hospital_type, date_of_admission, claimed_amount]
+            room_category, hospital_type, date_of_admission, claimed_amount,
+            room_deduction, claimed_matches_bill, summary_mismatch_head,
+            pharmacy_total, pharmacy_admissible]
 
 captures:
   - {profile: clean, strength: 0.0}
   - {profile: phone, strength: 1.0}
+  - {profile: fold, strength: 1.0}
+  - {profile: lowlight, strength: 1.0}
+  - {profile: crop, strength: 1.0}
+
+variant_knobs:     # subtle-ink difficulty (probability per mark of that kind)
+  pencil_rate: 0.12
+  partial_strike_rate: 0.15
+  faded_stamp_rate: 0.15
 
 image_quality: 88
 on_g4_fail: relabel

@@ -37,7 +37,8 @@ def test_page_count_and_names(family):
     for cf, pages in zip(cfs, rendered, strict=True):
         nparts = -(-len(cf.family.lines) // 28)
         assert [p.name for p in pages][:4] == ["part_a_1", "part_a_2", "part_b", "summary_bill"]
-        assert len(pages) == 4 + nparts
+        assert len(pages) == 4 + nparts + (1 if cf.family.pharmacy else 0)
+        assert (pages[-1].name == "pharmacy_memo") == bool(cf.family.pharmacy)
 
 
 def test_printed_and_family_layers_identical_across_variants(family):

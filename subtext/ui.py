@@ -68,9 +68,9 @@ COMMAND_GROUPS = [
 QUICKSTART = [
     ("subtext doctor", "check your setup"),
     ("subtext preview --capture phone", "look at one claim file"),
-    ("subtext generate --preset dev", "build 12 claim files"),
-    ("subtext eval runs/dev12 --limit-docs 2", "smoke-test models"),
-    ("subtext score runs/dev12", "scores + failure modes"),
+    ("subtext generate --preset dev", "build 16 claim files"),
+    ("subtext eval runs/dev16 --limit-docs 2", "smoke-test models"),
+    ("subtext score runs/dev16", "scores + failure modes"),
     ("subtext score showcase", "re-score saved showcase, free"),
 ]
 

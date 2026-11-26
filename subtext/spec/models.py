@@ -83,6 +83,18 @@ class BillLine(BaseModel):
         return self.rate * self.nos
 
 
+class PharmItem(BaseModel):
+    """One handwritten line on a pharmacy cash memo (post-hospitalisation purchase)."""
+
+    name: str
+    qty: int
+    rate: int
+
+    @property
+    def amount(self) -> int:
+        return self.rate * self.qty
+
+
 class Family(BaseModel):
     """Everything that is printed or pre-filled the same way in every variant."""
 
@@ -100,10 +112,29 @@ class Family(BaseModel):
     ip_no: str
     bill_no: str
     lines: list[BillLine]
+    # consistency defects (None = consistent). claimed_written: what the hospital/insured handwrote as the total
+    # claimed; summary_misprint: head number -> amount printed on the summary bill instead of the true head total
+    claimed_written: int | None = None
+    summary_misprint: dict[int, int] | None = None
+    pharmacy: list[PharmItem] | None = None  # handwritten pharmacy cash memo, if the file has one
 
     @property
     def gross(self) -> int:
         return sum(ln.amount for ln in self.lines)
+
+    @property
+    def claimed(self) -> int:
+        return self.gross if self.claimed_written is None else self.claimed_written
+
+    @property
+    def pharmacy_total(self) -> int:
+        return sum(it.amount for it in self.pharmacy or [])
+
+    def head_total(self, head: int) -> int:
+        return sum(ln.amount for ln in self.lines if ln.head == head)
+
+    def summary_amount(self, head: int) -> int:
+        return (self.summary_misprint or {}).get(head, self.head_total(head))
 
     def line(self, sl: int) -> BillLine:
         return next(ln for ln in self.lines if ln.sl == sl)
@@ -130,6 +161,8 @@ class Variant(BaseModel):
     witness_signed: bool
     docs_ticked: list[str]
     bill_marks: dict[int, list[MarkKind]]  # sl -> marks on that line
+    pharmacy_marks: dict[int, list[MarkKind]] = Field(default_factory=dict)  # memo item (1-based) -> marks
+    mark_style: dict[int, str] = Field(default_factory=dict)  # bill sl -> pencil | partial | faded (subtle ink)
 
     def answer(self, key: str) -> str | None:
         fa = self.form.get(key)

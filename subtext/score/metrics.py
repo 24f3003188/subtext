@@ -50,7 +50,7 @@ def _bootstrap(rows, key="file_id", iters=1000, seed=0) -> list[float]:
 def score_model(tasks: list[dict], results: dict[str, dict], specs: dict | None = None) -> dict:
     """specs: file_id -> ClaimFile (enables counterfactual error attribution of wrong answers)."""
     from subtext.rules.solver import load_pack
-    from subtext.score.attribution import attribute, total_consistency
+    from subtext.score.attribution import attribute, line_errors, summarise_line_errors, total_consistency
 
     rows = []
     for t in tasks:
@@ -83,6 +83,7 @@ def score_model(tasks: list[dict], results: dict[str, dict], specs: dict | None 
                 "error": r.get("error"),
                 "pack": t["pack"],
                 "attribution": [],
+                "line_errors": [],
             }
         )
     if specs:  # explain every wrong answer
@@ -93,7 +94,13 @@ def score_model(tasks: list[dict], results: dict[str, dict], specs: dict | None 
             cf = specs.get(row["file_id"])
             if cf is None or row["kind"] != "wrong" or row["relabelled"]:
                 continue
-            row["attribution"] = attribute(cf, load_pack(row["pack"]), row["template"], row["pred"] or "")
+            pack = load_pack(row["pack"])
+            row["attribution"] = attribute(cf, pack, row["template"], row["pred"] or "")
+            row["line_errors"] = line_errors(cf, pack, row["template"], row["pred"] or "")
+            if row["attribution"] == ["unexplained"]:
+                coarse = summarise_line_errors(row["line_errors"])
+                if coarse:
+                    row["attribution"] = [coarse]
             if row["template"] == "total_admissible":
                 own = by_doc[(row["file_id"], row["capture"])].get("disallowed_lines")
                 if own:
@@ -148,6 +155,7 @@ def score_model(tasks: list[dict], results: dict[str, dict], specs: dict | None 
         },
         "api_errors": sum(1 for r in rows if r["error"] and r["error"] != "parse"),
         "error_modes": _error_modes(rows),
+        "mark_recall": _mark_recall(rows, specs) if specs else {},
         "rows": rows,
     }
 
@@ -159,6 +167,35 @@ def _error_modes(rows) -> dict:
         for lab in r.get("attribution", []):
             out[r["template"]][lab] += 1
     return {t: dict(sorted(v.items(), key=lambda kv: -kv[1])) for t, v in sorted(out.items())}
+
+
+def _mark_recall(rows, specs) -> dict:
+    """Per mark kind: of the lines that mark made disallowed/queried, how many the model listed.
+    Uses the set questions (disallowed_lines, queried_lines), where every line is judged on its own."""
+    from subtext.rules import solver as S
+    from subtext.rules.solver import load_pack
+    from subtext.score.attribution import _decisive_kind
+    from subtext.score.checkers import norm_set
+
+    hits: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        if r["template"] not in ("disallowed_lines", "queried_lines") or r["relabelled"]:
+            continue
+        cf = specs.get(r["file_id"])
+        s = norm_set(r["pred"] or "")
+        if cf is None or s is None:
+            continue
+        pred = {int(x) for x in s if x.isdigit()}
+        pack = load_pack(r["pack"])
+        solve = S.solve_disallowed if r["template"] == "disallowed_lines" else S.solve_queried
+        for sl in solve(cf, pack).detail["sls"]:
+            kind = _decisive_kind(cf.variant.bill_marks[sl], pack)
+            hits[kind]["all"].append(sl in pred)
+            hits[kind][r["capture"]].append(sl in pred)
+    return {
+        k: {c: {"n": len(v), "recall": round(sum(v) / len(v), 4)} for c, v in sorted(d.items())}
+        for k, d in sorted(hits.items())
+    }
 
 
 def load_specs(run: Path) -> dict:
@@ -176,7 +213,16 @@ def score_run(run: Path) -> dict:
     run = Path(run)
     tasks = load_tasks(run)
     specs = load_specs(run)
-    out = {m: score_model(tasks, res, specs) for m, res in load_results(run).items()}
+    results = load_results(run)
+    out = {m: score_model(tasks, res, specs) for m, res in results.items()}
+    if specs and results:  # G5 blind baselines (free, deterministic) on the same questions the models answered
+        from subtext.validate.baselines import baseline_results
+
+        answered = {i for res in results.values() for i in res}
+        same = [t for t in tasks if t["id"] in answered]
+        # majority answers come from the WHOLE package; scored only on the questions the models answered
+        for name, res in baseline_results(tasks, specs).items():
+            out[name] = score_model(same, {i: r for i, r in res.items() if i in answered}, specs)
     (run / "findings").mkdir(exist_ok=True)
     slim = {m: {k: v for k, v in s.items() if k != "rows"} for m, s in out.items()}
     (run / "findings" / "scores.json").write_text(json.dumps(slim, indent=1), encoding="utf-8")

@@ -56,3 +56,50 @@ def test_unexplained_and_consistency():
     g = cf.family.gross
     assert total_consistency(cf, str(g - 2000), "2") == "consistent_with_own_list"
     assert total_consistency(cf, str(g - 999), "2") == "arithmetic_error"
+
+
+def test_line_errors_total_subset_search():
+    from subtext.score.attribution import line_errors
+
+    cf = make_cf({1: [M.STRIKE], 2: [M.STAMP_NONPAYABLE], 3: [M.NME], 4: [M.UNDERLINE]})
+    g = cf.family.gross
+    assert line_errors(cf, STD, "total_admissible", str(g - 1000 - 3000)) == ["missed:stamp_nonpayable@2"]
+    assert line_errors(cf, STD, "total_admissible", str(g - 10000)) == ["over_read:underline@4"]
+    assert line_errors(cf, STD, "total_admissible", "7") == []
+
+
+def test_line_errors_sets():
+    from subtext.score.attribution import line_errors, summarise_line_errors
+
+    cf = make_cf({1: [M.STRIKE], 2: [M.STAMP_NONPAYABLE], 3: [M.NME], 4: [M.UNDERLINE]})
+    labs = line_errors(cf, STD, "disallowed_lines", "1,4,5")
+    assert labs == ["missed:stamp_nonpayable@2", "missed:nme@3", "over_read:underline@4", "phantom@5"]
+    assert summarise_line_errors(labs) == "mixed_line_errors"
+    assert summarise_line_errors(line_errors(cf, STD, "disallowed_lines", "1")) == "missed_some_marks"
+
+
+def test_score_model_replaces_unexplained_and_mark_recall():
+    from subtext.score.metrics import score_model
+
+    cf = make_cf({1: [M.STRIKE], 2: [M.STAMP_NONPAYABLE], 3: [M.NME], 4: [M.STAMP_NONPAYABLE]})
+    task = {
+        "id": "q1",
+        "file_id": "f1",
+        "family": "T1",
+        "variant": "v1",
+        "template": "disallowed_lines",
+        "answer_type": "set",
+        "reasoning": "r",
+        "relabelled": False,
+        "capture": {"profile": "phone", "strength": 1.0},
+        "channels": ["bill"],
+        "answer": "1,2,3,4",
+        "pack": "tpa_std",
+        "options": None,
+    }
+    s = score_model([task], {"q1": {"id": "q1", "answer": "1,3,4"}}, {"f1": cf})
+    row = s["rows"][0]
+    assert row["line_errors"] == ["missed:stamp_nonpayable@2"]
+    assert row["attribution"] == ["missed_some_marks"]
+    assert s["mark_recall"]["stamp_nonpayable"]["all"]["recall"] == 0.5
+    assert s["mark_recall"]["strike"]["phone1"]["recall"] == 1.0

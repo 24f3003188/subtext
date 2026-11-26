@@ -194,6 +194,13 @@ def _git_sha() -> str:
         return "unknown"
 
 
+def _necessity(out: Path, tasks: list[dict]) -> dict:
+    from subtext.score.metrics import load_specs
+    from subtext.validate.baselines import necessity
+
+    return necessity(tasks, load_specs(out))
+
+
 def generate(cfg: RunConfig, out: Path, workers: int | None = None, progress=print) -> dict:
     for sub in ("images", "blind", "private/specs", "private/marks"):
         (out / sub).mkdir(parents=True, exist_ok=True)
@@ -265,6 +272,7 @@ def generate(cfg: RunConfig, out: Path, workers: int | None = None, progress=pri
             "by_answer_type": dict(Counter(t["answer_type"] for t in tasks)),
         },
         "gates": dict(stats),
+        "G5_necessity": _necessity(out, tasks),
         "log": [line for r in results for line in r["log"]],
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")

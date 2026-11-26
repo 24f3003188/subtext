@@ -2,9 +2,9 @@
 
 subtext generate --preset dev [overrides...]      (see: subtext generate --help)
 subtext preview  --preset dev --capture phone
-subtext validate runs/dev12
-subtext eval runs/dev12 [--only nova-lite claude-haiku-4.5] [--limit-docs 2] [--max-usd 1]
-subtext score runs/dev12
+subtext validate runs/dev16
+subtext eval runs/dev16 [--only nova-lite claude-haiku-4.5] [--limit-docs 2] [--max-usd 1]
+subtext score runs/dev16
 subtext budget
 subtext snapshot runs/showcase showcase
 """
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -78,9 +79,19 @@ def build_config(args):
         fk["min_lines"], fk["max_lines"] = _range(args.lines)
     if args.stay_days:
         fk["stay_days"] = _range(args.stay_days)
-    if args.return_rate is not None:
-        fk["return_rate"] = args.return_rate
-    for key in ("correction_rate", "p_injury", "p_network", "insured_sign_rate"):
+    for key in ("return_rate", "p_claimed_mismatch", "p_summary_mismatch", "p_pharmacy"):
+        if getattr(args, key) is not None:
+            fk[key] = getattr(args, key)
+    for key in (
+        "correction_rate",
+        "p_injury",
+        "p_network",
+        "insured_sign_rate",
+        "pharmacy_marks",
+        "pencil_rate",
+        "partial_strike_rate",
+        "faded_stamp_rate",
+    ):
         if getattr(args, key) is not None:
             vk[key] = getattr(args, key)
     d["family_knobs"], d["variant_knobs"] = fk, vk
@@ -183,7 +194,9 @@ def cmd_validate(args) -> int:
     if {b.id for b in blind} != {t.id for t in tasks}:
         problems.append("blind and private task ids differ")
     for t in tasks:  # leak check: blind text never contains the answer
-        if t.answer_type in ("number", "date") and t.original_answer in t.question:
+        if t.answer_type in ("number", "date") and re.search(
+            rf"(?<![\d,./]){re.escape(t.original_answer)}(?![\d,./])", t.question.replace(",", "")
+        ):
             problems.append(f"{t.id}: answer appears in question text")
 
     by_file: dict[str, list[Task]] = {}
@@ -302,6 +315,8 @@ def cmd_score(args) -> int:
     )
     modes_rows = []
     for m, s in scores.items():
+        if m.startswith("~"):
+            continue
         modes: dict[str, int] = {}
         for labs in s.get("error_modes", {}).values():
             for lab, n in labs.items():
@@ -314,6 +329,16 @@ def cmd_score(args) -> int:
             "why answers were wrong (counterfactual attribution)",
             [("model", "left"), ("top error modes", "left")],
             modes_rows,
+        )
+    kinds = sorted({k for s in scores.values() for k in s.get("mark_recall", {})})
+    if kinds:
+        ui.table(
+            "which marks models see (share of decisive marked lines listed, all captures)",
+            [("model", "left"), *[(k, "right") for k in kinds]],
+            [
+                [m, *[ui.pct(s.get("mark_recall", {}).get(k, {}).get("all", {}).get("recall")) for k in kinds]]
+                for m, s in scores.items()
+            ],
         )
     ui.info(f"full breakdowns: {Path(args.run) / 'findings' / 'scores.json'}")
     return 0
@@ -495,6 +520,13 @@ def main(argv=None) -> int:
         sp.add_argument("--p-injury", type=float)
         sp.add_argument("--p-network", type=float)
         sp.add_argument("--insured-sign-rate", type=float)
+        sp.add_argument("--p-pharmacy", type=float, help="chance a file has a handwritten pharmacy cash memo")
+        sp.add_argument("--pharmacy-marks", type=int, help="TPA marks per pharmacy memo")
+        sp.add_argument("--p-claimed-mismatch", type=float, help="chance the handwritten claimed total is wrong")
+        sp.add_argument("--p-summary-mismatch", type=float, help="chance a summary-bill head disagrees with break-up")
+        sp.add_argument("--pencil-rate", type=float, help="subtle ink: chance a handwritten mark is faint pencil")
+        sp.add_argument("--partial-strike-rate", type=float, help="subtle ink: chance a strike covers part of the row")
+        sp.add_argument("--faded-stamp-rate", type=float, help="subtle ink: chance a stamp is under-inked")
         sp.add_argument("--quality", type=int, help="JPEG quality of saved pages")
         sp.add_argument("--on-g4-fail", choices=["relabel", "drop"])
         sp.add_argument("--workers", type=int)

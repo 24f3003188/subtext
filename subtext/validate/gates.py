@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from subtext.questions.templates import make_questions
-from subtext.render.pages import PW, ROW_H, Page
+from subtext.render.pages import PW, Page
 from subtext.rules.solver import RulePack
 from subtext.spec.models import ClaimFile
 
@@ -60,9 +60,9 @@ def evidence_for(trace_item: str, pages: list[Page]) -> list[tuple[int, tuple, s
             if m["layer"] != "variant":
                 continue
             t = m["target"]
-            if kind == "bill":
+            if kind in ("bill", "pharm"):
                 sl, _, mk = rest.partition(":")
-                if t == f"bill:{sl}" and m["kind"] == mk:
+                if t == f"{kind}:{sl}" and m["kind"] == mk:
                     out.append((i, m["bbox"], "variant"))
             elif kind == "form" and t.startswith(f"form:{rest}:") and m["kind"] == "tick":
                 out.append((i, m["bbox"], "variant"))
@@ -86,14 +86,15 @@ def g2_render_integrity(cf: ClaimFile, pages: list[Page], questions: list[dict])
             if not (0 <= x0 < x1 <= PW):
                 bad.append(f"{p.name}:{m['target']} off-page {m['bbox']}")
             t = m["target"]
-            if t.startswith("bill:"):
+            if t.startswith(("bill:", "pharm:")):
                 rx0, ry0, rx1, ry1 = p.targets[t]
                 cy = (y0 + y1) / 2
-                if not (ry0 <= cy <= ry1) or (y1 - y0) > 1.5 * ROW_H:
+                if not (ry0 <= cy <= ry1) or (y1 - y0) > 1.5 * (ry1 - ry0):
                     bad.append(f"{t}:{m['kind']} not bound to its row {m['bbox']} vs {p.targets[t]}")
                 if m["kind"] == "stamp_nonpayable":  # a stamp may not cover a neighbouring row's band by >30%
                     for k, r in p.targets.items():
-                        if k.startswith("bill:") and k != t and _overlap(m["bbox"], r) > 0.3 * (x1 - x0) * ROW_H:
+                        band = (x1 - x0) * (r[3] - r[1])
+                        if k.startswith(t.split(":")[0] + ":") and k != t and _overlap(m["bbox"], r) > 0.3 * band:
                             bad.append(f"{t} stamp spills into {k}")
             elif t.startswith("form:") and m["kind"] == "tick":
                 key = t.rsplit(":", 1)[0]
@@ -111,7 +112,7 @@ def g2_render_integrity(cf: ClaimFile, pages: list[Page], questions: list[dict])
             ev = evidence_for(item, pages)
             if ev is None:
                 continue
-            if item.startswith("bill:") and not ev:
+            if item.startswith(("bill:", "pharm:")) and not ev:
                 bad.append(f"{q['template']}: trace {item} has no drawn mark")
             if item.startswith("form:") and v.answer(item.split(":", 1)[1]) and not ev:
                 bad.append(f"{q['template']}: ticked answer for {item} not drawn")
@@ -152,6 +153,15 @@ def survival(with_img, without_img, bbox) -> float:
     return float((np.abs(a - b).max(axis=2) > SURVIVAL_DIFF).mean())
 
 
+REGION_TEMPLATES = {
+    "total_admissible": "bill:",
+    "disallowed_lines": "bill:",
+    "queried_lines": "bill:",
+    "room_deduction": "bill:",
+    "pharmacy_admissible": "pharm:",
+}
+
+
 def g4_evidence_survival(question: dict, pages: list[Page], captured: dict) -> tuple[GateResult, dict]:
     """captured: page_index -> {'cap': Captured(marked), 'no_variant': Image, 'no_family': Image}
     (all captured with the same seed). Returns the gate result and per-item survival fractions."""
@@ -167,4 +177,20 @@ def g4_evidence_survival(question: dict, pages: list[Page], captured: dict) -> t
             fracs[f"{item}@p{pi + 1}"] = round(f, 4)
             if f < SURVIVAL_MIN_FRAC:
                 bad.append(f"{item} faded to {f:.3f}")
+    # absence evidence: a bill/pharmacy answer also depends on rows that carry NO mark, so every row of that
+    # table (margins included) must be in frame, or the reader cannot rule out a mark in the lost strip
+    prefix = REGION_TEMPLATES.get(question.get("template", ""))
+    if prefix:
+        for pi, page in enumerate(pages):
+            if pi not in captured:
+                continue
+            cap = captured[pi]["cap"]
+            W, H = cap.image.size
+            for k, (_, y0, _, y1) in page.targets.items():
+                if not k.startswith(prefix):
+                    continue
+                bx0, by0, bx1, by1 = cap.warp_box((0, y0, PW, y1))
+                if bx0 < 0 or by0 < 0 or bx1 > W or by1 > H:
+                    bad.append(f"{k} row out of frame")
+                    break
     return GateResult(not bad, bad), fracs

@@ -1,0 +1,39 @@
+id: tpa_roomcap
+version: 1
+description: >-
+  Standard TPA marks plus a room-rent cap with proportionate deduction (fictional plan terms). Multi-hop: the
+  cap depends on the room category ticked in Part A, the deduction on the room rate printed in the bill.
+bill_marks:
+  strike: disallow
+  stamp_nonpayable: disallow
+  nme: disallow
+  valid_reinstate: allow
+  underline: none
+  circle_query: none
+  x_margin: none
+precedence: [allow, disallow, query, none]
+room_cap:
+  room_code: "101001"
+  caps:
+    Single occupancy: 3200
+    Twin sharing: 4000
+  proportional_heads: [1, 3, 5, 6]
+bill_prompt: >-
+  TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line
+  annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no
+  effect. Return lines (negative quantity) are part of the bill. Room-rent cap: the eligible room rent per day is
+  INR 3,200 if Part A ticks 'Single occupancy' and INR 4,000 if it ticks 'Twin sharing' (no cap for other
+  categories). If the room charge per day on the detailed bill exceeds the eligible rent, every admissible line
+  under Room & Nursing Charges, OT Charges, Professional Fees and Investigation Charges is paid only in the
+  proportion eligible rent / room charge per day; medicines, consumables, ICU and ambulance are paid in full.
+  The proportionate deduction is the sum of those reductions, rounded to the nearest rupee.
+cashless:
+  require_network: true
+  require_insured_signature: true
+  rta_requires_fir: true
+  require_admission_in_period: true
+cashless_prompt: >-
+  Cashless processing is allowed only if ALL hold: (1) Part B marks the hospital as Network; (2) the insured has
+  signed the declaration in Part A (a witness signature does not count); (3) if Part A says the hospitalisation
+  is due to injury caused by a Road Traffic Accident, then 'MLC Report & Police FIR attached' is ticked Yes;
+  (4) the date of admission falls within the policy period.
