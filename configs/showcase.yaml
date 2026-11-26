@@ -1,0 +1,29 @@
+# SHOWCASE preset: the fixed package used for the submission's results and demo.
+# Model answers for this exact package are cached in showcase/ so anyone can re-score them for free:
+#   subtext generate --preset showcase        # rebuilds the identical package (same seed, same settings)
+#   subtext score showcase                    # re-scores the committed model answers offline
+# Do not change anything here after the showcase results are recorded: any change invalidates the cache.
+# Size: 16 families x 4 variants = 64 claim files x 2 captures = 128 documents (est. ~$3 for gpt-4.1 + mini).
+run_name: showcase
+seed: 20261206
+families: 16
+variants: 4
+workers: 12
+
+packs:
+  - {id: tpa_std, weight: 3}
+  - {id: tpa_alt, weight: 1}
+
+mark_mix:
+  tpa_std: {strike: 2, stamp_nonpayable: 2, nme: 2, valid_reinstate: 1, underline: 2}
+  tpa_alt: {x_margin: 2, stamp_nonpayable: 1, nme: 1, circle_query: 2, strike: 2, underline: 1}
+
+templates: [total_admissible, disallowed_lines, queried_lines, cashless_eligible, cashless_failures,
+            room_category, hospital_type, date_of_admission, claimed_amount]
+
+captures:
+  - {profile: clean, strength: 0.0}
+  - {profile: phone, strength: 1.0}
+
+image_quality: 88
+on_g4_fail: relabel

@@ -3,7 +3,7 @@ name = "subtext"
 version = "0.1.0"
 description = "Visual task factory: verifiable claim-file annotation tasks for evaluating multimodal models"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2", "pyyaml", "numpy", "pillow"]
+dependencies = ["pydantic>=2", "pyyaml", "numpy", "pillow", "rich"]
 
 [project.optional-dependencies]
 eval = ["boto3"]

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "q000",
+  "images": [
+   "file01_p1.jpg",
+   "file01_p2.jpg",
+   "file01_p3.jpg",
+   "file01_p4.jpg",
+   "file01_p5.jpg",
+   "file01_p6.jpg"
+  ],
+  "question": "TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no effect. Return lines (negative quantity) are part of the bill. What is the total admissible amount in INR?"
+ },
+ {
+  "id": "q001",
+  "images": [
+   "file01_p1.jpg",
+   "file01_p2.jpg",
+   "file01_p3.jpg",
+   "file01_p4.jpg",
+   "file01_p5.jpg",
+   "file01_p6.jpg"
+  ],
+  "question": "TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no effect. Return lines (negative quantity) are part of the bill. List the Sl No of every disallowed line."
+ },
+ {
+  "id": "q002",
+  "images": [
+   "file01_p1.jpg",
+   "file01_p2.jpg",
+   "file01_p3.jpg",
+   "file01_p4.jpg",
+   "file01_p5.jpg",
+   "file01_p6.jpg"
+  ],
+  "question": "Cashless processing is allowed only if ALL hold: (1) Part B marks the hospital as Network; (2) the insured has signed the declaration in Part A; (3) if Part A says the hospitalisation is due to injury caused by a Road Traffic Accident, then 'MLC Report & Police FIR attached' is ticked Yes. A box that has been scribbled over is cancelled. Is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q003",
+  "images": [
+   "file01_p1.jpg",
+   "file01_p2.jpg",
+   "file01_p3.jpg",
+   "file01_p4.jpg",
+   "file01_p5.jpg",
+   "file01_p6.jpg"
+  ],
+  "question": "According to Part A, which room category was occupied? A box that has been scribbled over is cancelled. Answer with the option label exactly."
+ },
+ {
+  "id": "q004",
+  "images": [
+   "file01_p1.jpg",
+   "file01_p2.jpg",
+   "file01_p3.jpg",
+   "file01_p4.jpg",
+   "file01_p5.jpg",
+   "file01_p6.jpg"
+  ],
+  "question": "What date of admission is written in Part A? Answer as DD/MM/YY."
+ },
+ {
+  "id": "q005",
+  "images": [
+   "file02_p1.jpg",
+   "file02_p2.jpg",
+   "file02_p3.jpg",
+   "file02_p4.jpg",
+   "file02_p5.jpg",
+   "file02_p6.jpg"
+  ],
+  "question": "TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no effect. Return lines (negative quantity) are part of the bill. What is the total admissible amount in INR?"
+ },
+ {
+  "id": "q006",
+  "images": [
+   "file02_p1.jpg",
+   "file02_p2.jpg",
+   "file02_p3.jpg",
+   "file02_p4.jpg",
+   "file02_p5.jpg",
+   "file02_p6.jpg"
+  ],
+  "question": "TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no effect. Return lines (negative quantity) are part of the bill. List the Sl No of every disallowed line."
+ },
+ {
+  "id": "q007",
+  "images": [
+   "file02_p1.jpg",
+   "file02_p2.jpg",
+   "file02_p3.jpg",
+   "file02_p4.jpg",
+   "file02_p5.jpg",
+   "file02_p6.jpg"
+  ],
+  "question": "Cashless processing is allowed only if ALL hold: (1) Part B marks the hospital as Network; (2) the insured has signed the declaration in Part A; (3) if Part A says the hospitalisation is due to injury caused by a Road Traffic Accident, then 'MLC Report & Police FIR attached' is ticked Yes. A box that has been scribbled over is cancelled. Is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q008",
+  "images": [
+   "file02_p1.jpg",
+   "file02_p2.jpg",
+   "file02_p3.jpg",
+   "file02_p4.jpg",
+   "file02_p5.jpg",
+   "file02_p6.jpg"
+  ],
+  "question": "According to Part A, which room category was occupied? A box that has been scribbled over is cancelled. Answer with the option label exactly."
+ },
+ {
+  "id": "q009",
+  "images": [
+   "file02_p1.jpg",
+   "file02_p2.jpg",
+   "file02_p3.jpg",
+   "file02_p4.jpg",
+   "file02_p5.jpg",
+   "file02_p6.jpg"
+  ],
+  "question": "What date of admission is written in Part A? Answer as DD/MM/YY."
+ },
+ {
+  "id": "q010",
+  "images": [
+   "file03_p1.jpg",
+   "file03_p2.jpg",
+   "file03_p3.jpg",
+   "file03_p4.jpg",
+   "file03_p5.jpg",
+   "file03_p6.jpg"
+  ],
+  "question": "TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no effect. Return lines (negative quantity) are part of the bill. What is the total admissible amount in INR?"
+ },
+ {
+  "id": "q011",
+  "images": [
+   "file03_p1.jpg",
+   "file03_p2.jpg",
+   "file03_p3.jpg",
+   "file03_p4.jpg",
+   "file03_p5.jpg",
+   "file03_p6.jpg"
+  ],
+  "question": "TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no effect. Return lines (negative quantity) are part of the bill. List the Sl No of every disallowed line."
+ },
+ {
+  "id": "q012",
+  "images": [
+   "file03_p1.jpg",
+   "file03_p2.jpg",
+   "file03_p3.jpg",
+   "file03_p4.jpg",
+   "file03_p5.jpg",
+   "file03_p6.jpg"
+  ],
+  "question": "Cashless processing is allowed only if ALL hold: (1) Part B marks the hospital as Network; (2) the insured has signed the declaration in Part A; (3) if Part A says the hospitalisation is due to injury caused by a Road Traffic Accident, then 'MLC Report & Police FIR attached' is ticked Yes. A box that has been scribbled over is cancelled. Is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q013",
+  "images": [
+   "file03_p1.jpg",
+   "file03_p2.jpg",
+   "file03_p3.jpg",
+   "file03_p4.jpg",
+   "file03_p5.jpg",
+   "file03_p6.jpg"
+  ],
+  "question": "According to Part A, which room category was occupied? A box that has been scribbled over is cancelled. Answer with the option label exactly."
+ },
+ {
+  "id": "q014",
+  "images": [
+   "file03_p1.jpg",
+   "file03_p2.jpg",
+   "file03_p3.jpg",
+   "file03_p4.jpg",
+   "file03_p5.jpg",
+   "file03_p6.jpg"
+  ],
+  "question": "What date of admission is written in Part A? Answer as DD/MM/YY."
+ },
+ {
+  "id": "q015",
+  "images": [
+   "file04_p1.jpg",
+   "file04_p2.jpg",
+   "file04_p3.jpg",
+   "file04_p4.jpg",
+   "file04_p5.jpg",
+   "file04_p6.jpg"
+  ],
+  "question": "TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no effect. Return lines (negative quantity) are part of the bill. What is the total admissible amount in INR?"
+ },
+ {
+  "id": "q016",
+  "images": [
+   "file04_p1.jpg",
+   "file04_p2.jpg",
+   "file04_p3.jpg",
+   "file04_p4.jpg",
+   "file04_p5.jpg",
+   "file04_p6.jpg"
+  ],
+  "question": "TPA review conventions: on the detailed bill, a struck-through line, a line stamped NON-PAYABLE, or a line annotated 'NME' is disallowed; a struck-through line initialled 'valid' is reinstated; underlining has no effect. Return lines (negative quantity) are part of the bill. List the Sl No of every disallowed line."
+ },
+ {
+  "id": "q017",
+  "images": [
+   "file04_p1.jpg",
+   "file04_p2.jpg",
+   "file04_p3.jpg",
+   "file04_p4.jpg",
+   "file04_p5.jpg",
+   "file04_p6.jpg"
+  ],
+  "question": "Cashless processing is allowed only if ALL hold: (1) Part B marks the hospital as Network; (2) the insured has signed the declaration in Part A; (3) if Part A says the hospitalisation is due to injury caused by a Road Traffic Accident, then 'MLC Report & Police FIR attached' is ticked Yes. A box that has been scribbled over is cancelled. Is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q018",
+  "images": [
+   "file04_p1.jpg",
+   "file04_p2.jpg",
+   "file04_p3.jpg",
+   "file04_p4.jpg",
+   "file04_p5.jpg",
+   "file04_p6.jpg"
+  ],
+  "question": "According to Part A, which room category was occupied? A box that has been scribbled over is cancelled. Answer with the option label exactly."
+ },
+ {
+  "id": "q019",
+  "images": [
+   "file04_p1.jpg",
+   "file04_p2.jpg",
+   "file04_p3.jpg",
+   "file04_p4.jpg",
+   "file04_p5.jpg",
+   "file04_p6.jpg"
+  ],
+  "question": "What date of admission is written in Part A? Answer as DD/MM/YY."
+ }
+]

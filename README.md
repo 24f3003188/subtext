@@ -1,0 +1,66 @@
+# SUBTEXT — does AI read the ink that decides the money?
+
+A **visual task factory** for the Innodata AI Hackathon (Track 2). SUBTEXT generates realistic but entirely
+fictional Indian health-insurance claim files — IRDAI-style Claim Form Part A/B, summary bill, detailed
+break-up — marks them up the way a TPA reviewer does (strike-throughs, NON-PAYABLE stamps, "NME" notes,
+"valid" reinstatements, ticks, signatures), captures them like the real world does (scan, fax, phone photo),
+and asks questions whose answers are **computed by a solver before the image exists**. Models are evaluated
+through one runner, and the scorer explains *why* each wrong answer is wrong.
+
+> Every page carries a "SYNTHETIC SPECIMEN" footer; all people, hospitals and insurers are invented.
+> The generator is for evaluating AI systems and must not be used to fabricate claims.
+
+## Quick start
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -e ".[dev,eval]"
+.venv\Scripts\subtext                     # overview of all commands
+.venv\Scripts\subtext doctor              # check fonts, keys (never printed), git safety
+.venv\Scripts\subtext preview --capture phone
+.venv\Scripts\subtext generate --preset dev
+.venv\Scripts\subtext validate runs/dev12
+```
+
+## Commands
+
+| Group | Command | What it does |
+|---|---|---|
+| Build | `generate` | Build a validated task package. Every setting is a flag (`subtext help generate`) and the fully resolved settings are written to the run's manifest, so any run can be reproduced exactly |
+| | `preview` | Render one claim file with any options |
+| | `validate` | Re-check a package: schema, re-solved answers, images, blind/private consistency, answer leaks |
+| Evaluate | `probe` | Check model access with a near-free call |
+| | `eval` | Ask models the blind questions: one call per document, cached, budget-capped |
+| | `score` | Accuracy (with CI), worst-case family accuracy, breakdowns, and counterfactual error attribution |
+| | `budget` | Money spent so far against the cap |
+| Share | `snapshot` | Save a run's answers/results (no images) to a git-friendly folder |
+| Setup | `doctor` | Setup check (`--probe` also tests model access) |
+
+## Showcase results (cached)
+
+`configs/showcase.yaml` defines the fixed package used for the submission. Model answers for it are committed
+in `showcase/`, so anyone can re-score them **without calling any model**:
+
+```powershell
+.venv\Scripts\subtext score showcase                # offline, free
+.venv\Scripts\subtext generate --preset showcase    # rebuild the identical images from the seed
+```
+
+Everyone else has full freedom: any seed, size, rule pack, mark mix, capture profile or model.
+
+## Keys and safety
+
+* Keys go in a local `.env` (copy `.env.example`). `.env` is git-ignored; `tests/test_secrets.py` fails if any
+  tracked file contains a key. Resource names that identify you are referenced as `${VAR}` from `.env`.
+* `configs/models.yaml` lists providers: Azure AI Foundry, AWS Bedrock, any OpenAI-compatible endpoint, or a
+  local model via Ollama. A global cost ledger enforces a hard budget cap.
+
+## Layout
+
+```
+subtext/     the package: spec, rules, questions, render, capture, validate, package, eval, score, cli
+configs/     run presets (dev, showcase) and model list
+tests/       unit + integration tests (pytest)
+docs/        build plan; research and pilot findings
+research/    pilot scripts and their recorded results (provenance for the findings)
+```

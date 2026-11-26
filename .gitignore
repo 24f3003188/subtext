@@ -1,7 +1,7 @@
 # secrets
 .env
 **/.env
-pilot/models.json
+research/pilots/models.json
 # python
 .venv/
 __pycache__/
@@ -11,4 +11,4 @@ __pycache__/
 *.egg-info/
 # generated artifacts (regenerate with `subtext generate`)
 runs/
-pilot/out*/
+research/pilots/out*/

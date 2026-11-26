@@ -1,0 +1,322 @@
+[
+ {
+  "image": "img_00.png",
+  "pid": "P3",
+  "twin": "B",
+  "level": "clean",
+  "question": "Following the form's instructions, has the applicant consented to data sharing with partner institutions? Answer Yes or No.",
+  "answer": "No"
+ },
+ {
+  "image": "img_01.png",
+  "pid": "P1",
+  "twin": "B",
+  "level": "fax",
+  "question": "Has the applicant used tobacco in the last 12 months? Answer Yes or No.",
+  "answer": "No"
+ },
+ {
+  "image": "img_02.png",
+  "pid": "P3",
+  "twin": "A",
+  "level": "fax",
+  "question": "Following the form's instructions, has the applicant consented to data sharing with partner institutions? Answer Yes or No.",
+  "answer": "Yes"
+ },
+ {
+  "image": "img_03.png",
+  "pid": "P10",
+  "twin": "A",
+  "level": "clean",
+  "question": "Which region had the highest revenue?",
+  "answer": "South"
+ },
+ {
+  "image": "img_04.png",
+  "pid": "P7",
+  "twin": "B",
+  "level": "clean",
+  "question": "Has the claimant signed the declaration? Answer Yes or No.",
+  "answer": "No"
+ },
+ {
+  "image": "img_05.png",
+  "pid": "P7",
+  "twin": "A",
+  "level": "clean",
+  "question": "Has the claimant signed the declaration? Answer Yes or No.",
+  "answer": "Yes"
+ },
+ {
+  "image": "img_06.png",
+  "pid": "P8",
+  "twin": "A",
+  "level": "fax",
+  "question": "Which medical condition is ticked?",
+  "answer": "Diabetes"
+ },
+ {
+  "image": "img_07.png",
+  "pid": "P3",
+  "twin": "B",
+  "level": "fax",
+  "question": "Following the form's instructions, has the applicant consented to data sharing with partner institutions? Answer Yes or No.",
+  "answer": "No"
+ },
+ {
+  "image": "img_08.png",
+  "pid": "P2",
+  "twin": "A",
+  "level": "clean",
+  "question": "List every optional benefit the employee has opted into.",
+  "answer": "Hospitalisation, Dental, Maternity"
+ },
+ {
+  "image": "img_09.png",
+  "pid": "P9",
+  "twin": "A",
+  "level": "clean",
+  "question": "Which transaction ID is disputed?",
+  "answer": "TX-1042"
+ },
+ {
+  "image": "img_10.png",
+  "pid": "P6",
+  "twin": "B",
+  "level": "clean",
+  "question": "Which line item number has been cancelled?",
+  "answer": "3"
+ },
+ {
+  "image": "img_11.png",
+  "pid": "P8",
+  "twin": "A",
+  "level": "clean",
+  "question": "Which medical condition is ticked?",
+  "answer": "Diabetes"
+ },
+ {
+  "image": "img_12.png",
+  "pid": "P6",
+  "twin": "B",
+  "level": "fax",
+  "question": "Which line item number has been cancelled?",
+  "answer": "3"
+ },
+ {
+  "image": "img_13.png",
+  "pid": "P5",
+  "twin": "A",
+  "level": "fax",
+  "question": "What is the current sum insured in INR?",
+  "answer": "41900"
+ },
+ {
+  "image": "img_14.png",
+  "pid": "P4",
+  "twin": "A",
+  "level": "clean",
+  "question": "What is the total payable amount in INR, following the note on the bill?",
+  "answer": "5640"
+ },
+ {
+  "image": "img_15.png",
+  "pid": "P9",
+  "twin": "A",
+  "level": "fax",
+  "question": "Which transaction ID is disputed?",
+  "answer": "TX-1042"
+ },
+ {
+  "image": "img_16.png",
+  "pid": "P9",
+  "twin": "B",
+  "level": "fax",
+  "question": "Which transaction ID is disputed?",
+  "answer": "TX-1044"
+ },
+ {
+  "image": "img_17.png",
+  "pid": "P7",
+  "twin": "A",
+  "level": "fax",
+  "question": "Has the claimant signed the declaration? Answer Yes or No.",
+  "answer": "Yes"
+ },
+ {
+  "image": "img_18.png",
+  "pid": "P4",
+  "twin": "B",
+  "level": "clean",
+  "question": "What is the total payable amount in INR, following the note on the bill?",
+  "answer": "10240"
+ },
+ {
+  "image": "img_19.png",
+  "pid": "P6",
+  "twin": "A",
+  "level": "fax",
+  "question": "Which line item number has been cancelled?",
+  "answer": "1"
+ },
+ {
+  "image": "img_20.png",
+  "pid": "P6",
+  "twin": "A",
+  "level": "clean",
+  "question": "Which line item number has been cancelled?",
+  "answer": "1"
+ },
+ {
+  "image": "img_21.png",
+  "pid": "P8",
+  "twin": "B",
+  "level": "fax",
+  "question": "Which medical condition is ticked?",
+  "answer": "Thyroid"
+ },
+ {
+  "image": "img_22.png",
+  "pid": "P10",
+  "twin": "B",
+  "level": "clean",
+  "question": "Which region had the highest revenue?",
+  "answer": "East"
+ },
+ {
+  "image": "img_23.png",
+  "pid": "P8",
+  "twin": "B",
+  "level": "clean",
+  "question": "Which medical condition is ticked?",
+  "answer": "Thyroid"
+ },
+ {
+  "image": "img_24.png",
+  "pid": "P5",
+  "twin": "B",
+  "level": "fax",
+  "question": "What is the current sum insured in INR?",
+  "answer": "48200"
+ },
+ {
+  "image": "img_25.png",
+  "pid": "P5",
+  "twin": "A",
+  "level": "clean",
+  "question": "What is the current sum insured in INR?",
+  "answer": "41900"
+ },
+ {
+  "image": "img_26.png",
+  "pid": "P10",
+  "twin": "B",
+  "level": "fax",
+  "question": "Which region had the highest revenue?",
+  "answer": "East"
+ },
+ {
+  "image": "img_27.png",
+  "pid": "P9",
+  "twin": "B",
+  "level": "clean",
+  "question": "Which transaction ID is disputed?",
+  "answer": "TX-1044"
+ },
+ {
+  "image": "img_28.png",
+  "pid": "P1",
+  "twin": "A",
+  "level": "fax",
+  "question": "Has the applicant used tobacco in the last 12 months? Answer Yes or No.",
+  "answer": "Yes"
+ },
+ {
+  "image": "img_29.png",
+  "pid": "P1",
+  "twin": "A",
+  "level": "clean",
+  "question": "Has the applicant used tobacco in the last 12 months? Answer Yes or No.",
+  "answer": "Yes"
+ },
+ {
+  "image": "img_30.png",
+  "pid": "P10",
+  "twin": "A",
+  "level": "fax",
+  "question": "Which region had the highest revenue?",
+  "answer": "South"
+ },
+ {
+  "image": "img_31.png",
+  "pid": "P7",
+  "twin": "B",
+  "level": "fax",
+  "question": "Has the claimant signed the declaration? Answer Yes or No.",
+  "answer": "No"
+ },
+ {
+  "image": "img_32.png",
+  "pid": "P2",
+  "twin": "B",
+  "level": "clean",
+  "question": "List every optional benefit the employee has opted into.",
+  "answer": "Hospitalisation, Vision, Maternity"
+ },
+ {
+  "image": "img_33.png",
+  "pid": "P2",
+  "twin": "A",
+  "level": "fax",
+  "question": "List every optional benefit the employee has opted into.",
+  "answer": "Hospitalisation, Dental, Maternity"
+ },
+ {
+  "image": "img_34.png",
+  "pid": "P3",
+  "twin": "A",
+  "level": "clean",
+  "question": "Following the form's instructions, has the applicant consented to data sharing with partner institutions? Answer Yes or No.",
+  "answer": "Yes"
+ },
+ {
+  "image": "img_35.png",
+  "pid": "P4",
+  "twin": "A",
+  "level": "fax",
+  "question": "What is the total payable amount in INR, following the note on the bill?",
+  "answer": "5640"
+ },
+ {
+  "image": "img_36.png",
+  "pid": "P4",
+  "twin": "B",
+  "level": "fax",
+  "question": "What is the total payable amount in INR, following the note on the bill?",
+  "answer": "10240"
+ },
+ {
+  "image": "img_37.png",
+  "pid": "P5",
+  "twin": "B",
+  "level": "clean",
+  "question": "What is the current sum insured in INR?",
+  "answer": "48200"
+ },
+ {
+  "image": "img_38.png",
+  "pid": "P1",
+  "twin": "B",
+  "level": "clean",
+  "question": "Has the applicant used tobacco in the last 12 months? Answer Yes or No.",
+  "answer": "No"
+ },
+ {
+  "image": "img_39.png",
+  "pid": "P2",
+  "twin": "B",
+  "level": "fax",
+  "question": "List every optional benefit the employee has opted into.",
+  "answer": "Hospitalisation, Vision, Maternity"
+ }
+]

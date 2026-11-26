@@ -1,0 +1,226 @@
+[
+ {
+  "file": "file01",
+  "family": "F1",
+  "variant": "v4",
+  "pages": 3,
+  "n_items": 36,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.95,
+  "answers": {
+   "total": "123810",
+   "disallowed": "19,24,26,34,36",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file02",
+  "family": "F1",
+  "variant": "v2",
+  "pages": 3,
+  "n_items": 36,
+  "binding_ok": true,
+  "min_mark_survival_pct": 10.01,
+  "answers": {
+   "total": "125390",
+   "disallowed": "9,14,16,31,32",
+   "cashless": "Yes"
+  }
+ },
+ {
+  "file": "file03",
+  "family": "F2",
+  "variant": "v3",
+  "pages": 3,
+  "n_items": 44,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.89,
+  "answers": {
+   "total": "75810",
+   "disallowed": "20,21,25,39,43",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file04",
+  "family": "F3",
+  "variant": "v1",
+  "pages": 3,
+  "n_items": 40,
+  "binding_ok": true,
+  "min_mark_survival_pct": 8.48,
+  "answers": {
+   "total": "101090",
+   "disallowed": "25,26,27,32,34",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file05",
+  "family": "F3",
+  "variant": "v3",
+  "pages": 3,
+  "n_items": 40,
+  "binding_ok": true,
+  "min_mark_survival_pct": 10.03,
+  "answers": {
+   "total": "96210",
+   "disallowed": "8,23,25,30,34",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file06",
+  "family": "F4",
+  "variant": "v4",
+  "pages": 3,
+  "n_items": 39,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.87,
+  "answers": {
+   "total": "76250",
+   "disallowed": "12,17,26,27,37",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file07",
+  "family": "F4",
+  "variant": "v1",
+  "pages": 3,
+  "n_items": 39,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.92,
+  "answers": {
+   "total": "115480",
+   "disallowed": "1,18,21,28,36",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file08",
+  "family": "F2",
+  "variant": "v4",
+  "pages": 3,
+  "n_items": 44,
+  "binding_ok": true,
+  "min_mark_survival_pct": 8.99,
+  "answers": {
+   "total": "113820",
+   "disallowed": "13,15,21,25,30",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file09",
+  "family": "F4",
+  "variant": "v2",
+  "pages": 3,
+  "n_items": 39,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.91,
+  "answers": {
+   "total": "67450",
+   "disallowed": "1,23,25,27,29",
+   "cashless": "Yes"
+  }
+ },
+ {
+  "file": "file10",
+  "family": "F1",
+  "variant": "v1",
+  "pages": 3,
+  "n_items": 36,
+  "binding_ok": true,
+  "min_mark_survival_pct": 10.02,
+  "answers": {
+   "total": "115800",
+   "disallowed": "7,9,13,28,29",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file11",
+  "family": "F3",
+  "variant": "v4",
+  "pages": 3,
+  "n_items": 40,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.54,
+  "answers": {
+   "total": "58500",
+   "disallowed": "7,13,16,33,37",
+   "cashless": "Yes"
+  }
+ },
+ {
+  "file": "file12",
+  "family": "F1",
+  "variant": "v3",
+  "pages": 3,
+  "n_items": 36,
+  "binding_ok": true,
+  "min_mark_survival_pct": 7.36,
+  "answers": {
+   "total": "120970",
+   "disallowed": "13,23,28,30,32",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file13",
+  "family": "F2",
+  "variant": "v1",
+  "pages": 3,
+  "n_items": 44,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.85,
+  "answers": {
+   "total": "122170",
+   "disallowed": "6,19,24,34,40",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file14",
+  "family": "F2",
+  "variant": "v2",
+  "pages": 3,
+  "n_items": 44,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.66,
+  "answers": {
+   "total": "115490",
+   "disallowed": "10,21,26,40,41",
+   "cashless": "Yes"
+  }
+ },
+ {
+  "file": "file15",
+  "family": "F3",
+  "variant": "v2",
+  "pages": 3,
+  "n_items": 40,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.98,
+  "answers": {
+   "total": "113860",
+   "disallowed": "4,21,24,33,38",
+   "cashless": "No"
+  }
+ },
+ {
+  "file": "file16",
+  "family": "F4",
+  "variant": "v3",
+  "pages": 3,
+  "n_items": 39,
+  "binding_ok": true,
+  "min_mark_survival_pct": 9.54,
+  "answers": {
+   "total": "111760",
+   "disallowed": "17,19,21,33,35",
+   "cashless": "No"
+  }
+ }
+]

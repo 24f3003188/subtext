@@ -1,0 +1,362 @@
+[
+ {
+  "id": "q000",
+  "answer": "81524",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q001\", \"answer\": \"1, 13, 14, 24, 25\", \"confidence\": 1.0}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q001",
+  "answer": "1, 13, 14, 24, 25",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q001\", \"answer\": \"1, 13, 14, 24, 25\", \"confidence\": 1.0}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q002",
+  "answer": "Yes",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q001\", \"answer\": \"1, 13, 14, 24, 25\", \"confidence\": 1.0}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q003",
+  "answer": "Twin sharing",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q001\", \"answer\": \"1, 13, 14, 24, 25\", \"confidence\": 1.0}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q004",
+  "answer": "17/10/26",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q001\", \"answer\": \"1, 13, 14, 24, 25\", \"confidence\": 1.0}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q005",
+  "answer": "81322",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q006\", \"answer\": \"5,8,9,10,12,13,18\", \"confidence\": 0.99}, {\"id\": \"q007\", \"answer\": \"Yes\", \"confidence\": 0.99}, {\"id\": \"q008"
+ },
+ {
+  "id": "q006",
+  "answer": "5,8,9,10,12,13,18",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q006\", \"answer\": \"5,8,9,10,12,13,18\", \"confidence\": 0.99}, {\"id\": \"q007\", \"answer\": \"Yes\", \"confidence\": 0.99}, {\"id\": \"q008"
+ },
+ {
+  "id": "q007",
+  "answer": "Yes",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q006\", \"answer\": \"5,8,9,10,12,13,18\", \"confidence\": 0.99}, {\"id\": \"q007\", \"answer\": \"Yes\", \"confidence\": 0.99}, {\"id\": \"q008"
+ },
+ {
+  "id": "q008",
+  "answer": "Single occupancy",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q006\", \"answer\": \"5,8,9,10,12,13,18\", \"confidence\": 0.99}, {\"id\": \"q007\", \"answer\": \"Yes\", \"confidence\": 0.99}, {\"id\": \"q008"
+ },
+ {
+  "id": "q009",
+  "answer": "11/10/26",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q006\", \"answer\": \"5,8,9,10,12,13,18\", \"confidence\": 0.99}, {\"id\": \"q007\", \"answer\": \"Yes\", \"confidence\": 0.99}, {\"id\": \"q008"
+ },
+ {
+  "id": "q010",
+  "answer": "81524",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q010\", \"answer\": \"81524\", \"confidence\": 0.9}, {\"id\": \"q011\", \"answer\": \"4,6,7,13,19,20\", \"confidence\": 0.9}, {\"id\": \"q012\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q013\", \"an"
+ },
+ {
+  "id": "q011",
+  "answer": "4,6,7,13,19,20",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q010\", \"answer\": \"81524\", \"confidence\": 0.9}, {\"id\": \"q011\", \"answer\": \"4,6,7,13,19,20\", \"confidence\": 0.9}, {\"id\": \"q012\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q013\", \"an"
+ },
+ {
+  "id": "q012",
+  "answer": "Yes",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q010\", \"answer\": \"81524\", \"confidence\": 0.9}, {\"id\": \"q011\", \"answer\": \"4,6,7,13,19,20\", \"confidence\": 0.9}, {\"id\": \"q012\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q013\", \"an"
+ },
+ {
+  "id": "q013",
+  "answer": "Single occupancy",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q010\", \"answer\": \"81524\", \"confidence\": 0.9}, {\"id\": \"q011\", \"answer\": \"4,6,7,13,19,20\", \"confidence\": 0.9}, {\"id\": \"q012\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q013\", \"an"
+ },
+ {
+  "id": "q014",
+  "answer": "17/10/26",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q010\", \"answer\": \"81524\", \"confidence\": 0.9}, {\"id\": \"q011\", \"answer\": \"4,6,7,13,19,20\", \"confidence\": 0.9}, {\"id\": \"q012\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q013\", \"an"
+ },
+ {
+  "id": "q015",
+  "answer": "81322",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q015\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q016\", \"answer\": \"4,10,16,18,20,21,29,30\", \"confidence\": 1.0}, {\"id\": \"q017\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q01"
+ },
+ {
+  "id": "q016",
+  "answer": "4,10,16,18,20,21,29,30",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q015\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q016\", \"answer\": \"4,10,16,18,20,21,29,30\", \"confidence\": 1.0}, {\"id\": \"q017\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q01"
+ },
+ {
+  "id": "q017",
+  "answer": "No",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q015\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q016\", \"answer\": \"4,10,16,18,20,21,29,30\", \"confidence\": 1.0}, {\"id\": \"q017\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q01"
+ },
+ {
+  "id": "q018",
+  "answer": "Twin sharing",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q015\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q016\", \"answer\": \"4,10,16,18,20,21,29,30\", \"confidence\": 1.0}, {\"id\": \"q017\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q01"
+ },
+ {
+  "id": "q019",
+  "answer": "11/10/26",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q015\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q016\", \"answer\": \"4,10,16,18,20,21,29,30\", \"confidence\": 1.0}, {\"id\": \"q017\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q01"
+ },
+ {
+  "id": "q020",
+  "answer": "114549",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q020\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q021\", \"answer\": \"7,16,38\", \"confidence\": 0.9}, {\"id\": \"q022\", \"answer\": \"No\", \"confidence\": 0.9}, {\"id\": \"q023\", \"answer\": "
+ },
+ {
+  "id": "q021",
+  "answer": "7,16,38",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q020\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q021\", \"answer\": \"7,16,38\", \"confidence\": 0.9}, {\"id\": \"q022\", \"answer\": \"No\", \"confidence\": 0.9}, {\"id\": \"q023\", \"answer\": "
+ },
+ {
+  "id": "q022",
+  "answer": "No",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q020\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q021\", \"answer\": \"7,16,38\", \"confidence\": 0.9}, {\"id\": \"q022\", \"answer\": \"No\", \"confidence\": 0.9}, {\"id\": \"q023\", \"answer\": "
+ },
+ {
+  "id": "q023",
+  "answer": "Emergency",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q020\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q021\", \"answer\": \"7,16,38\", \"confidence\": 0.9}, {\"id\": \"q022\", \"answer\": \"No\", \"confidence\": 0.9}, {\"id\": \"q023\", \"answer\": "
+ },
+ {
+  "id": "q024",
+  "answer": "06/10/26",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q020\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q021\", \"answer\": \"7,16,38\", \"confidence\": 0.9}, {\"id\": \"q022\", \"answer\": \"No\", \"confidence\": 0.9}, {\"id\": \"q023\", \"answer\": "
+ },
+ {
+  "id": "q025",
+  "answer": "81322",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q026\", \"answer\": \"11,12,13,26,27,31\", \"confidence\": 0.99}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.99}, {\"id\": \"q028\""
+ },
+ {
+  "id": "q026",
+  "answer": "11,12,13,26,27,31",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q026\", \"answer\": \"11,12,13,26,27,31\", \"confidence\": 0.99}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.99}, {\"id\": \"q028\""
+ },
+ {
+  "id": "q027",
+  "answer": "No",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q026\", \"answer\": \"11,12,13,26,27,31\", \"confidence\": 0.99}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.99}, {\"id\": \"q028\""
+ },
+ {
+  "id": "q028",
+  "answer": "",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q026\", \"answer\": \"11,12,13,26,27,31\", \"confidence\": 0.99}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.99}, {\"id\": \"q028\""
+ },
+ {
+  "id": "q029",
+  "answer": "11/10/26",
+  "confidence": 0.99,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"81322\", \"confidence\": 0.99}, {\"id\": \"q026\", \"answer\": \"11,12,13,26,27,31\", \"confidence\": 0.99}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.99}, {\"id\": \"q028\""
+ },
+ {
+  "id": "q030",
+  "answer": "81524",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q030\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q031\", \"answer\": \"2,3,5,6\", \"confidence\": 1.0}, {\"id\": \"q032\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q033\", \"answer\": "
+ },
+ {
+  "id": "q031",
+  "answer": "2,3,5,6",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q030\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q031\", \"answer\": \"2,3,5,6\", \"confidence\": 1.0}, {\"id\": \"q032\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q033\", \"answer\": "
+ },
+ {
+  "id": "q032",
+  "answer": "Yes",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q030\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q031\", \"answer\": \"2,3,5,6\", \"confidence\": 1.0}, {\"id\": \"q032\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q033\", \"answer\": "
+ },
+ {
+  "id": "q033",
+  "answer": "Twin sharing",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q030\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q031\", \"answer\": \"2,3,5,6\", \"confidence\": 1.0}, {\"id\": \"q032\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q033\", \"answer\": "
+ },
+ {
+  "id": "q034",
+  "answer": "17/10/26",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q030\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q031\", \"answer\": \"2,3,5,6\", \"confidence\": 1.0}, {\"id\": \"q032\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q033\", \"answer\": "
+ },
+ {
+  "id": "q035",
+  "answer": "81524",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q035\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q036\", \"answer\": \"6,17,18\", \"confidence\": 1.0}, {\"id\": \"q037\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q038\", \"answer\": \""
+ },
+ {
+  "id": "q036",
+  "answer": "6,17,18",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q035\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q036\", \"answer\": \"6,17,18\", \"confidence\": 1.0}, {\"id\": \"q037\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q038\", \"answer\": \""
+ },
+ {
+  "id": "q037",
+  "answer": "No",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q035\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q036\", \"answer\": \"6,17,18\", \"confidence\": 1.0}, {\"id\": \"q037\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q038\", \"answer\": \""
+ },
+ {
+  "id": "q038",
+  "answer": "Emergency",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q035\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q036\", \"answer\": \"6,17,18\", \"confidence\": 1.0}, {\"id\": \"q037\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q038\", \"answer\": \""
+ },
+ {
+  "id": "q039",
+  "answer": "17/10/26",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q035\", \"answer\": \"81524\", \"confidence\": 1.0}, {\"id\": \"q036\", \"answer\": \"6,17,18\", \"confidence\": 1.0}, {\"id\": \"q037\", \"answer\": \"No\", \"confidence\": 1.0}, {\"id\": \"q038\", \"answer\": \""
+ },
+ {
+  "id": "q040",
+  "answer": "114549",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q040\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q041\", \"answer\": \"5,32\", \"confidence\": 0.9}, {\"id\": \"q042\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q043\", \"answer\": \"E"
+ },
+ {
+  "id": "q041",
+  "answer": "5,32",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q040\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q041\", \"answer\": \"5,32\", \"confidence\": 0.9}, {\"id\": \"q042\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q043\", \"answer\": \"E"
+ },
+ {
+  "id": "q042",
+  "answer": "Yes",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q040\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q041\", \"answer\": \"5,32\", \"confidence\": 0.9}, {\"id\": \"q042\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q043\", \"answer\": \"E"
+ },
+ {
+  "id": "q043",
+  "answer": "Emergency",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q040\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q041\", \"answer\": \"5,32\", \"confidence\": 0.9}, {\"id\": \"q042\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q043\", \"answer\": \"E"
+ },
+ {
+  "id": "q044",
+  "answer": "06/10/26",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q040\", \"answer\": \"114549\", \"confidence\": 0.9}, {\"id\": \"q041\", \"answer\": \"5,32\", \"confidence\": 0.9}, {\"id\": \"q042\", \"answer\": \"Yes\", \"confidence\": 0.9}, {\"id\": \"q043\", \"answer\": \"E"
+ },
+ {
+  "id": "q045",
+  "answer": "114549",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q045\", \"answer\": \"114549\", \"confidence\": 1.0}, {\"id\": \"q046\", \"answer\": \"6,11,28,33\", \"confidence\": 1.0}, {\"id\": \"q047\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q048\", \"label"
+ },
+ {
+  "id": "q046",
+  "answer": "6,11,28,33",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q045\", \"answer\": \"114549\", \"confidence\": 1.0}, {\"id\": \"q046\", \"answer\": \"6,11,28,33\", \"confidence\": 1.0}, {\"id\": \"q047\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q048\", \"label"
+ },
+ {
+  "id": "q047",
+  "answer": "Yes",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q045\", \"answer\": \"114549\", \"confidence\": 1.0}, {\"id\": \"q046\", \"answer\": \"6,11,28,33\", \"confidence\": 1.0}, {\"id\": \"q047\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q048\", \"label"
+ },
+ {
+  "id": "q048",
+  "answer": "",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q045\", \"answer\": \"114549\", \"confidence\": 1.0}, {\"id\": \"q046\", \"answer\": \"6,11,28,33\", \"confidence\": 1.0}, {\"id\": \"q047\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q048\", \"label"
+ },
+ {
+  "id": "q049",
+  "answer": "06/10/26",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q045\", \"answer\": \"114549\", \"confidence\": 1.0}, {\"id\": \"q046\", \"answer\": \"6,11,28,33\", \"confidence\": 1.0}, {\"id\": \"q047\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q048\", \"label"
+ },
+ {
+  "id": "q050",
+  "answer": "114549",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q050\", \"answer\": \"114549\", \"confidence\": 0.95}, {\"id\": \"q051\", \"answer\": \"3, 34, 36, 40\", \"confidence\": 0.95}, {\"id\": \"q052\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q053\", \""
+ },
+ {
+  "id": "q051",
+  "answer": "3, 34, 36, 40",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q050\", \"answer\": \"114549\", \"confidence\": 0.95}, {\"id\": \"q051\", \"answer\": \"3, 34, 36, 40\", \"confidence\": 0.95}, {\"id\": \"q052\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q053\", \""
+ },
+ {
+  "id": "q052",
+  "answer": "No",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q050\", \"answer\": \"114549\", \"confidence\": 0.95}, {\"id\": \"q051\", \"answer\": \"3, 34, 36, 40\", \"confidence\": 0.95}, {\"id\": \"q052\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q053\", \""
+ },
+ {
+  "id": "q053",
+  "answer": "Single occupancy",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q050\", \"answer\": \"114549\", \"confidence\": 0.95}, {\"id\": \"q051\", \"answer\": \"3, 34, 36, 40\", \"confidence\": 0.95}, {\"id\": \"q052\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q053\", \""
+ },
+ {
+  "id": "q054",
+  "answer": "06/10/26",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q050\", \"answer\": \"114549\", \"confidence\": 0.95}, {\"id\": \"q051\", \"answer\": \"3, 34, 36, 40\", \"confidence\": 0.95}, {\"id\": \"q052\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q053\", \""
+ },
+ {
+  "id": "q055",
+  "answer": "81322",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q055\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q056\", \"answer\": \"2,3,11,12,14\", \"confidence\": 1.0}, {\"id\": \"q057\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q058\", \"answ"
+ },
+ {
+  "id": "q056",
+  "answer": "2,3,11,12,14",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q055\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q056\", \"answer\": \"2,3,11,12,14\", \"confidence\": 1.0}, {\"id\": \"q057\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q058\", \"answ"
+ },
+ {
+  "id": "q057",
+  "answer": "Yes",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q055\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q056\", \"answer\": \"2,3,11,12,14\", \"confidence\": 1.0}, {\"id\": \"q057\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q058\", \"answ"
+ },
+ {
+  "id": "q058",
+  "answer": "Single occupancy",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q055\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q056\", \"answer\": \"2,3,11,12,14\", \"confidence\": 1.0}, {\"id\": \"q057\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q058\", \"answ"
+ },
+ {
+  "id": "q059",
+  "answer": "11/10/26",
+  "confidence": 1.0,
+  "raw": "{\"answers\": [{\"id\": \"q055\", \"answer\": \"81322\", \"confidence\": 1.0}, {\"id\": \"q056\", \"answer\": \"2,3,11,12,14\", \"confidence\": 1.0}, {\"id\": \"q057\", \"answer\": \"Yes\", \"confidence\": 1.0}, {\"id\": \"q058\", \"answ"
+ }
+]

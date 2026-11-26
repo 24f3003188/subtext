@@ -1,0 +1,182 @@
+[
+ {
+  "id": "t00",
+  "ocr_text": "final hospital bill - ltemised bill no: sh ip 88213 patient: r. venkatesh tpa review: the highlighted item is under query. no. particulars amount inr 1 room rent 3 days 13,500 3 surgeon fee 25,000 4 consumables - gloves, masks 1,850 5 pharmacy 6,420 6 diagnostics - mri 7,800 7 attendant food 1,200 gross total: 73,770",
+  "question": "Which item number is under TPA query?"
+ },
+ {
+  "id": "t01",
+  "ocr_text": "pre-existing disease declaration proposal no: pr-99120 tick all that apply diabetes ww hypertension oo thyroid v0 asthma oo heart disease oo kidney disease oo epilepsy oo arthritis oo liver disease oo cancer oo stroke oo depression oo rule: a 24-month waiting period applies if hypertension or heart disease is declared.",
+  "question": "Which conditions are declared?"
+ },
+ {
+  "id": "t02",
+  "ocr_text": "final hospital bill - temised tra rete smuck-hecugh ens and ders glaetiped hon-pak arle ate cesalinwett no. particulars amount inr 1 room rerit 3 ays 14,500 2 hou charges. 78 000 3 surgeon foe 25.000 4 phaimacy 6420 5 duagnastics mri 7 ao ame f attendant food non-payable 1.200 coer enna gross total: 73,770",
+  "question": "Following the TPA review note, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "t03",
+  "ocr_text": "pre-existing disease declaration proposal no: pr-99120 tick all that apply diabetes ww hypertension v0 thyroid oo asthma oo heart disease oo kidney disease oo epilepsy oo arthritis oo liver disease oo cancer oo stroke oo depression oo rule: a 24-month waiting period applies if hypertension or heart disease is declared.",
+  "question": "Does the 24-month waiting period apply? Answer Yes or No."
+ },
+ {
+  "id": "t04",
+  "ocr_text": "claim form - part a to be filled by the insured policy no: hi-7731-0458 insured: r. venkatesh tpa: mediassist-style to change an answer, scribble over the wrong box and tick the correct one. is the hospital a network hospital a yes no is the hospitalisation due to an accident oo yes no was any pre-existing disease declared at inception oo yes no is any other health policy held oo yes a no rules: cashless is allowed only if the hospital is a network hospital and the claimant has signed below. if an accident is declared, an fir mlc copy is mandatory. signature of claimant signature of witness",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "t05",
+  "ocr_text": "claim form - part a to be filled by the insured policy no: hi-7731-0458 insured: r. venkatesh tpa: mediassist-style to change an answer, scribble over the wrong box and tick the correct one. is the hospital a network hospital a yes no is the hospitalisation due to an accident bves wm no was any pre-existing disease declared at inception oo yes a no is any other health policy held oo yes a no rules: cashless is allowed only if the hospital is a network hospital and the claimant has signed below. if an accident is declared, an fir mlc copy is mandatory. signature of claimant signature of witness",
+  "question": "Is an FIR/MLC copy mandatory for this claim? Answer Yes or No."
+ },
+ {
+  "id": "t06",
+  "ocr_text": "pre-existing disease declaration diabetes wt hypertension wt thyroid 0 asthma i heart disease c kidney disease ie eoilepsy oo agthrts liver desease im cancer stroke 0 depression ry rule a monon wieting peed applies f hypertension of hasnt asease is deciant",
+  "question": "Which conditions are declared?"
+ },
+ {
+  "id": "t07",
+  "ocr_text": "room rent sub-limit correction tpa claim no: cl-2026-55190 room rent per day inr 4,500 2,000. number of days admitted: 3 rule: a struck-through value is superseded by the remaining value.",
+  "question": "What is the admissible total room rent in INR for the whole stay?"
+ },
+ {
+  "id": "t08",
+  "ocr_text": "claim form - part a to be filled by the insured policy no: hi-7731-0458 insured: r. venkatesh tpa: mediassist-style to change an answer, scribble over the wrong box and tick the correct one. is the hospital a network hospital a yes i is the hospitalisation due to an accident oo yes no was any pre-existing disease declared at inception oo yes ano is any other health policy held oo yes wa no rules: cashless is allowed only if the hospital is a network hospital and the claimant has signed below. if an accident is declared, an fir mlc copy is mandatory. signature of claimant signature of witness",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "t09",
+  "ocr_text": "final hospital bill - ltemised bill no: sh ip 88213 patient: r. venkatesh tpa review: struck-through items and items stamped non-payable are disallowed. no. particulars amount inr 1 room rent 3 days 13,500 2 icu charges 18,000 3 surgeon fee 25,000 4 censumables gleves masks 856- 5 pharmacy 6,420 6 diagnostics - mri 7,800 7 attendant food non -payable 4,200 gross total: 73,770",
+  "question": "List the item numbers that are disallowed."
+ },
+ {
+  "id": "t10",
+  "ocr_text": "pre-existing disease declaration diabetes a hypertension i thyra ot asthma i heart disease c kidney disease ie eoilepsy oo agthrts liver desease im cancer stroke 0 depression ry rule a monon wieting peed applies f hypertension of hasnt asease is deciant",
+  "question": "Which conditions are declared?"
+ },
+ {
+  "id": "t11",
+  "ocr_text": "final hospital bill - ltemised bill no: sh ip 88213 patient: r. venkatesh tpa review: struck-through items and items stamped non-payable are disallowed. no. particulars amount inr 1 room rent 3 days 13,500 2 icu charges 18,000 3 surgeon fee 25,000 4 censumables gleves masks 856- 5 pharmacy 6,420 6 diagnostics - mri 7,800 7 attendant food non -payable 4,200 gross total: 73,770",
+  "question": "Following the TPA review note, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "t12",
+  "ocr_text": "final hospital bill - temised tra rete smuck-hecugh ens and ders glaetiped hon-pak arle ate cesalinwett no. particulars amount inr 1 room rerit 3 ays 14,500 2 iu changes. a on-payable 78,000 nee 3 surgeon foe 25.000 4 consumabies - gloves, masks 4850 4 by nn penn he 5 duagnastics mri 7 ao 7 afiendant food 1.200 gross total: 73,770",
+  "question": "Following the TPA review note, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "t13",
+  "ocr_text": "final hospital bill - temised tra rete smuck-hecugh ens and ders glaetiped hon-pak arle ate cesalinwett no. particulars amount inr 1 room rerit 3 ays 14,500 2 iu changes. a on-payable 78,000 nee 3 surgeon foe 25.000 4 consumabies - gloves, masks 4850 4 by nn penn he 5 duagnastics mri 7 ao 7 afiendant food 1.200 gross total: 73,770",
+  "question": "List the item numbers that are disallowed."
+ },
+ {
+  "id": "t14",
+  "ocr_text": "pre-existing disease declaration proposal no: pr-99120 tick all that apply diabetes ww hypertension v0 thyroid oo asthma oo heart disease oo kidney disease oo epilepsy oo arthritis oo liver disease oo cancer oo stroke oo depression oo rule: a 24-month waiting period applies if hypertension or heart disease is declared.",
+  "question": "Which conditions are declared?"
+ },
+ {
+  "id": "t15",
+  "ocr_text": "pre-existing disease declaration diabetes wt hypertension wt thyroid 0 asthma i heart disease c kidney disease ie eoilepsy oo agthrts liver desease im cancer stroke 0 depression ry rule a monon wieting peed applies f hypertension of hasnt asease is deciant",
+  "question": "Does the 24-month waiting period apply? Answer Yes or No."
+ },
+ {
+  "id": "t16",
+  "ocr_text": "final hospital bill - temised tra rete smuck-hecugh ens and ders glaetiped hon-pak arle ate cesalinwett no. particulars amount inr 1 room rerit 3 ays 14,500 2 hou charges. 78 000 3 surgeon foe 25.000 4 phaimacy 6420 5 duagnastics mri 7 ao ame f attendant food non-payable 1.200 coer enna gross total: 73,770",
+  "question": "List the item numbers that are disallowed."
+ },
+ {
+  "id": "t17",
+  "ocr_text": "claim form - part a to be filled by the insured policy no: hi-7731-0458 insured: r. venkatesh tpa: mediassist-style to change an answer, scribble over the wrong box and tick the correct one. is the hospital a network hospital a yes no is the hospitalisation due to an accident oo yes no was any pre-existing disease declared at inception oo yes no is any other health policy held oo yes a no rules: cashless is allowed only if the hospital is a network hospital and the claimant has signed below. if an accident is declared, an fir mlc copy is mandatory. signature of claimant signature of witness",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "t18",
+  "ocr_text": "pre-existing disease declaration diabetes a hypertension i thyra ot asthma i heart disease c kidney disease ie eoilepsy oo agthrts liver desease im cancer stroke 0 depression ry rule a monon wieting peed applies f hypertension of hasnt asease is deciant",
+  "question": "Does the 24-month waiting period apply? Answer Yes or No."
+ },
+ {
+  "id": "t19",
+  "ocr_text": "final hospital bill - ltemised bill no: sh ip 88213 patient: r. venkatesh tpa review: struck-through items and items stamped non-payable are disallowed. no. particulars amount inr 1 room rent 3 days 13,500 2 icu charges non -payable 18,000 3 surgeon fee 25,000 4 consumables - gloves, masks 1,850 5 -pragreeeyy rama 642 6- 6 diagnostics - mri 7,800 7 attendant food 1,200 gross total: 73,770",
+  "question": "List the item numbers that are disallowed."
+ },
+ {
+  "id": "t20",
+  "ocr_text": "room rent sub-limit correction tpa room sent per day inr as so number af days admittest 3 finae a sinucd-thacnagty wile fs supersedes by the remiaimng value",
+  "question": "What is the admissible total room rent in INR for the whole stay?"
+ },
+ {
+  "id": "t21",
+  "ocr_text": "final hospital bill - temised no. particulars amount inr 1 room rent a days 13,500 2 icu charges. 18.000 a surgecn fre 25,00 4 consumables - glaves, masks 1. bs 5 phanrnacy 6.420 6 diagnostics - mri 7.800 7 attendant food 1.200 grass total: 73,770",
+  "question": "Which item number is under TPA query?"
+ },
+ {
+  "id": "t22",
+  "ocr_text": "room rent sub-limit correction tpa claim no: cl-2026-55190 room rent per day inr 4580 3,000 number of days admitted: 3 rule: a struck-through value is superseded by the remaining value.",
+  "question": "What is the admissible total room rent in INR for the whole stay?"
+ },
+ {
+  "id": "t23",
+  "ocr_text": "claim form - part a to be filled by the insured ta charge an awry, shedding over ihe wides bow and fox the cure om, ig the hospital a network hosprlal fa yes ll na is the hospitalisation due to an accoient 7 ves la he was any pre-existing disease declared at inception ia es uw ka is any other health policy held ci ves la ne fauiee castiess 9 alloared aroy te hospilal my a network heel and tie - 7 i: magnani has pases below. har acide oy dedared, arr firaalc copy 8 mandatory 3 signature of claimant signature of witress pt ee see ee itp ce",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "t24",
+  "ocr_text": "final hospital bill - temised no. particulars amount inr 1 room rent a days 13,500 2 u charges. 76.000 a surgecn fre 25,00 4 consumables - glaves, masks 1. bs 5 pharmacy 6,420 6 diagnostics - mri 7.800 7 attendant food 1.200 grass total: 73,770",
+  "question": "Which item number is under TPA query?"
+ },
+ {
+  "id": "t25",
+  "ocr_text": "claim form - part a te be filled by the insured te a an amswe: scebiie quer the wrong has and flee the curleet see, is the hnsagstal a network hospital aw yes oe is the hospitalization due fo an accident cl ves w ne was any pre-existing disease ueriarad al inception c ves ww no ls any other healin policy head ci ves hal ne rane. castiens ated cety a the nespital wa neticrk hespilat and phe oe pekan has syeext belner. ip an ascents decaned. an firmlg tony 6 mandakiey i signature of claimant segnature of witness ak a eae se eer",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "t26",
+  "ocr_text": "room rent sub-limit correction tpa room rent per day nr 4500 une number af days admittest 3 finae a sinucd-thacnagty wile fs supersedes by the remiaimng value",
+  "question": "What is the admissible total room rent in INR for the whole stay?"
+ },
+ {
+  "id": "t27",
+  "ocr_text": "claim form - part a to be filled by the insured policy no: hi-7731-0458 insured: r. venkatesh tpa: mediassist-style to change an answer, scribble over the wrong box and tick the correct one. is the hospital a network hospital a yes no is the hospitalisation due to an accident aves i was any pre-existing disease declared at inception oo yes a no is any other health policy held oo yes a no rules: cashless is allowed only if the hospital is a network hospital and the claimant has signed below. if an accident is declared, an fir mlc copy is mandatory. signature of claimant signature of witness",
+  "question": "Is an FIR/MLC copy mandatory for this claim? Answer Yes or No."
+ },
+ {
+  "id": "t28",
+  "ocr_text": "claim form - part a to be filled by the insured policy no: hi-7731-0458 insured: r. venkatesh tpa: mediassist-style to change an answer, scribble over the wrong box and tick the correct one. is the hospital a network hospital yes no is the hospitalisation due to an accident oo yes no was any pre-existing disease declared at inception oo yes ano is any other health policy held oo yes wa no rules: cashless is allowed only if the hospital is a network hospital and the claimant has signed below. if an accident is declared, an fir mlc copy is mandatory. signature of claimant signature of witness",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "t29",
+  "ocr_text": "claim form - part a te be filled by the insured te esage an anaes, semntee over pet wore bom and tok the coteet gee is the hosyntal a network hospilar a ves co ne is the hosplahgation due ia an accident af ves ro was any pwe-eaisting disease deciared af incephan ml yes 0 aig is any other health paticy held cl ves it ne i rules, cashless is atewed ny the homfital 4 network ropa and the oo : taonan has speed bein. wt are argent 3 declared, ar feral caogsy 8 cnanchaley signalure of clarmeant sugnature of witness lyypanals me oe sc",
+  "question": "Is an FIR/MLC copy mandatory for this claim? Answer Yes or No."
+ },
+ {
+  "id": "t30",
+  "ocr_text": "final hospital bill - ltemised bill no: sh ip 88213 patient: r. venkatesh tpa review: struck-through items and items stamped non-payable are disallowed. no. particulars amount inr 1 room rent 3 days 13,500 2 icu charges non -payable 18,000 3 surgeon fee 25,000 4 consumables - gloves, masks 1,850 5 -pragreeeyy rama 642 6- 6 diagnostics - mri 7,800 7 attendant food 1,200 gross total: 73,770",
+  "question": "Following the TPA review note, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "t31",
+  "ocr_text": "final hospital bill - ltemised bill no: sh ip 88213 patient: r. venkatesh tpa review: the highlighted item is under query. no. particulars amount inr 1 room rent 3 days 13,500 2 icu charges 18,000 3 surgeon fee 25,000 4 consumables - gloves, masks 1,850 6 diagnostics - mri 7,800 7 attendant food 1,200 gross total: 73,770",
+  "question": "Which item number is under TPA query?"
+ },
+ {
+  "id": "t32",
+  "ocr_text": "claim form - part a te be filled by the insured te a an amswe: scebiie quer the wrong has and flee the curleet see, is the hoagntal a network hospital res ma no is the hospitalization due fo an accident cl ves w ne was any pre-existing disease ueriarad al inception c ves ww no ls any other healin policy head ci ves hal ne rane. castiens ated cety a the nespital wa neticrk hespilat and phe oe pekan has syeext belner. ip an ascents decaned. an firmlg tony 6 mandakiey i signature of claimant segnature of witness ak a eae se eer",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "t33",
+  "ocr_text": "claim form - part a to be filled by the insured ta chasge an aseeey sliding over the woes bow and tox the comet rat ig the hospital a network hosprlal fa yes ll na is the hospitalisation due to an accoient 7 ves la he was any pre-existing disease declared at inception ia es uw ka is any other health policy held ci ves la ne fauiee castiess 9 alloared aroy te hospilal my a network heel and tie - 7 i: magnani has pases below. har acide oy dedared, arr firaalc copy 8 mandatory 3 signature of claimant signature of witress ct we on ae",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "t34",
+  "ocr_text": "claim form - part a te be filled by the insured te esage an anaes, semntee over pet wore bom and tok the coteet gee is the hosyntal a network hospilar a ves co ne is the hosplahsation due ig an accedert mt es wf no was any pwe-eaisting disease deciared af incephan ml yes 0 aig is any other health paticy held cl ves it ne i rules, cashless is atewed ny the homfital 4 network ropa and the oo : taonan has speed bein. wt are argent 3 declared, ar feral caogsy 8 cnanchaley signalure of clarmeant sugnature of witness lyypanals me oe sc",
+  "question": "Is an FIR/MLC copy mandatory for this claim? Answer Yes or No."
+ },
+ {
+  "id": "t35",
+  "ocr_text": "pre-existing disease declaration proposal no: pr-99120 tick all that apply diabetes ww hypertension oo thyroid v0 asthma oo heart disease oo kidney disease oo epilepsy oo arthritis oo liver disease oo cancer oo stroke oo depression oo rule: a 24-month waiting period applies if hypertension or heart disease is declared.",
+  "question": "Does the 24-month waiting period apply? Answer Yes or No."
+ }
+]

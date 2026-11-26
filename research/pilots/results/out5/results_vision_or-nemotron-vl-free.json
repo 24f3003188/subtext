@@ -1,0 +1,242 @@
+[
+ {
+  "id": "q000",
+  "answer": "73858",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"73858\", \"confidence\": 0.9}, {\"id\": \"q001\", \"answer\": \"1, 2, 10, 13, 24\", \"confidence\": 0.9}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 0.95}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q001",
+  "answer": "1, 2, 10, 13, 24",
+  "confidence": 0.9,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"73858\", \"confidence\": 0.9}, {\"id\": \"q001\", \"answer\": \"1, 2, 10, 13, 24\", \"confidence\": 0.9}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 0.95}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q002",
+  "answer": "Yes",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"73858\", \"confidence\": 0.9}, {\"id\": \"q001\", \"answer\": \"1, 2, 10, 13, 24\", \"confidence\": 0.9}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 0.95}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q003",
+  "answer": "3 or more beds per room",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"73858\", \"confidence\": 0.9}, {\"id\": \"q001\", \"answer\": \"1, 2, 10, 13, 24\", \"confidence\": 0.9}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 0.95}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q004",
+  "answer": "17/10/26",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q000\", \"answer\": \"73858\", \"confidence\": 0.9}, {\"id\": \"q001\", \"answer\": \"1, 2, 10, 13, 24\", \"confidence\": 0.9}, {\"id\": \"q002\", \"answer\": \"Yes\", \"confidence\": 0.95}, {\"id\": \"q003\", "
+ },
+ {
+  "id": "q005",
+  "answer": "64451",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"64451\", \"confidence\": 0.95}, {\"id\": \"q006\", \"answer\": \"5, 9, 10, 13, 16, 24\", \"confidence\": 0.95}, {\"id\": \"q007\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q0"
+ },
+ {
+  "id": "q006",
+  "answer": "5, 9, 10, 13, 16, 24",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"64451\", \"confidence\": 0.95}, {\"id\": \"q006\", \"answer\": \"5, 9, 10, 13, 16, 24\", \"confidence\": 0.95}, {\"id\": \"q007\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q0"
+ },
+ {
+  "id": "q007",
+  "answer": "No",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"64451\", \"confidence\": 0.95}, {\"id\": \"q006\", \"answer\": \"5, 9, 10, 13, 16, 24\", \"confidence\": 0.95}, {\"id\": \"q007\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q0"
+ },
+ {
+  "id": "q008",
+  "answer": "Single occupancy",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"64451\", \"confidence\": 0.95}, {\"id\": \"q006\", \"answer\": \"5, 9, 10, 13, 16, 24\", \"confidence\": 0.95}, {\"id\": \"q007\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q0"
+ },
+ {
+  "id": "q009",
+  "answer": "11/10/26",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q005\", \"answer\": \"64451\", \"confidence\": 0.95}, {\"id\": \"q006\", \"answer\": \"5, 9, 10, 13, 16, 24\", \"confidence\": 0.95}, {\"id\": \"q007\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \"q0"
+ },
+ {
+  "id": "q010",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q011",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q012",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q013",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q014",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q015",
+  "answer": "73842",
+  "confidence": 0.9,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q015\", \"answer\": \"73842\", \"confidence\": 0.9},\n    {\"id\": \"q016\", \"answer\": \"2, 4, 9, 14, 17, 29\", \"confidence\": 0.95},\n    {\"id\": \"q017\", \"answer\": \"Yes\", \"confidence\": 0."
+ },
+ {
+  "id": "q016",
+  "answer": "2, 4, 9, 14, 17, 29",
+  "confidence": 0.95,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q015\", \"answer\": \"73842\", \"confidence\": 0.9},\n    {\"id\": \"q016\", \"answer\": \"2, 4, 9, 14, 17, 29\", \"confidence\": 0.95},\n    {\"id\": \"q017\", \"answer\": \"Yes\", \"confidence\": 0."
+ },
+ {
+  "id": "q017",
+  "answer": "Yes",
+  "confidence": 0.9,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q015\", \"answer\": \"73842\", \"confidence\": 0.9},\n    {\"id\": \"q016\", \"answer\": \"2, 4, 9, 14, 17, 29\", \"confidence\": 0.95},\n    {\"id\": \"q017\", \"answer\": \"Yes\", \"confidence\": 0."
+ },
+ {
+  "id": "q018",
+  "answer": "Twin sharing",
+  "confidence": 0.95,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q015\", \"answer\": \"73842\", \"confidence\": 0.9},\n    {\"id\": \"q016\", \"answer\": \"2, 4, 9, 14, 17, 29\", \"confidence\": 0.95},\n    {\"id\": \"q017\", \"answer\": \"Yes\", \"confidence\": 0."
+ },
+ {
+  "id": "q019",
+  "answer": "11/10/26",
+  "confidence": 0.95,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q015\", \"answer\": \"73842\", \"confidence\": 0.9},\n    {\"id\": \"q016\", \"answer\": \"2, 4, 9, 14, 17, 29\", \"confidence\": 0.95},\n    {\"id\": \"q017\", \"answer\": \"Yes\", \"confidence\": 0."
+ },
+ {
+  "id": "q020",
+  "answer": "105016",
+  "confidence": 0.95,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q020\", \"answer\": \"105016\", \"confidence\": 0.95},\n    {\"id\": \"q021\", \"answer\": \"7, 16, 18, 19, 24, 29, 37\", \"confidence\": 0.95},\n    {\"id\": \"q022\", \"answer\": \"Yes\", \"confide"
+ },
+ {
+  "id": "q021",
+  "answer": "7, 16, 18, 19, 24, 29, 37",
+  "confidence": 0.95,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q020\", \"answer\": \"105016\", \"confidence\": 0.95},\n    {\"id\": \"q021\", \"answer\": \"7, 16, 18, 19, 24, 29, 37\", \"confidence\": 0.95},\n    {\"id\": \"q022\", \"answer\": \"Yes\", \"confide"
+ },
+ {
+  "id": "q022",
+  "answer": "Yes",
+  "confidence": 0.9,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q020\", \"answer\": \"105016\", \"confidence\": 0.95},\n    {\"id\": \"q021\", \"answer\": \"7, 16, 18, 19, 24, 29, 37\", \"confidence\": 0.95},\n    {\"id\": \"q022\", \"answer\": \"Yes\", \"confide"
+ },
+ {
+  "id": "q023",
+  "answer": "3 or more beds per room",
+  "confidence": 0.95,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q020\", \"answer\": \"105016\", \"confidence\": 0.95},\n    {\"id\": \"q021\", \"answer\": \"7, 16, 18, 19, 24, 29, 37\", \"confidence\": 0.95},\n    {\"id\": \"q022\", \"answer\": \"Yes\", \"confide"
+ },
+ {
+  "id": "q024",
+  "answer": "06/10/26",
+  "confidence": 0.95,
+  "raw": "{\n  \"answers\": [\n    {\"id\": \"q020\", \"answer\": \"105016\", \"confidence\": 0.95},\n    {\"id\": \"q021\", \"answer\": \"7, 16, 18, 19, 24, 29, 37\", \"confidence\": 0.95},\n    {\"id\": \"q022\", \"answer\": \"Yes\", \"confide"
+ },
+ {
+  "id": "q025",
+  "answer": "70487",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"70487\", \"confidence\": 0.95}, {\"id\": \"q026\", \"answer\": \"13, 22, 23, 27, 31, 32\", \"confidence\": 0.95}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \""
+ },
+ {
+  "id": "q026",
+  "answer": "13, 22, 23, 27, 31, 32",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"70487\", \"confidence\": 0.95}, {\"id\": \"q026\", \"answer\": \"13, 22, 23, 27, 31, 32\", \"confidence\": 0.95}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \""
+ },
+ {
+  "id": "q027",
+  "answer": "No",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"70487\", \"confidence\": 0.95}, {\"id\": \"q026\", \"answer\": \"13, 22, 23, 27, 31, 32\", \"confidence\": 0.95}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \""
+ },
+ {
+  "id": "q028",
+  "answer": "Twin sharing",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"70487\", \"confidence\": 0.95}, {\"id\": \"q026\", \"answer\": \"13, 22, 23, 27, 31, 32\", \"confidence\": 0.95}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \""
+ },
+ {
+  "id": "q029",
+  "answer": "11/10/26",
+  "confidence": 0.95,
+  "raw": "{\"answers\": [{\"id\": \"q025\", \"answer\": \"70487\", \"confidence\": 0.95}, {\"id\": \"q026\", \"answer\": \"13, 22, 23, 27, 31, 32\", \"confidence\": 0.95}, {\"id\": \"q027\", \"answer\": \"No\", \"confidence\": 0.95}, {\"id\": \""
+ },
+ {
+  "id": "q030",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q031",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q032",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q033",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q034",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q035",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q036",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q037",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q038",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ },
+ {
+  "id": "q039",
+  "answer": "ERROR parse",
+  "confidence": null,
+  "raw": ""
+ }
+]

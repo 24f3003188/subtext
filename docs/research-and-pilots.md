@@ -185,7 +185,7 @@ Everything is seeded and reproducible: `make all SEED=42` regenerates the datase
 
 ---
 
-## 7. Pilot results (19 Nov, kill test: `pilot/check1_twins.py`, `pilot/score.py`)
+## 7. Pilot results (19 Nov, kill test: `research/pilots/check1_twins.py`, `research/pilots/score.py`)
 10 twin pairs (C1–C5), clean and fax levels, 40 images. Blind subjects saw only images or OCR text plus questions.
 
 | Subject | Clean pair acc | Fax pair acc | Notes |
@@ -203,7 +203,7 @@ Everything is seeded and reproducible: `make all SEED=42` regenerates the datase
 
 **Caveats:** n = 10 pairs, Claude-family models only, a single run each. Treat this as a direction, not a result.
 
-### Pilot 2: claims niche with multi-cue questions (`pilot/check2_claims.py`, 7 twin pairs, 9 questions, 36 items)
+### Pilot 2: claims niche with multi-cue questions (`research/pilots/check2_claims.py`, 7 twin pairs, 9 questions, 36 items)
 | Subject | Clean pair acc | Fax pair acc | Notes |
 |---|---|---|---|
 | Text-only on Tesseract OCR | 67% | 56% | Symmetric ink did **not** stop leakage: ticks become "ww"/"v0", empty boxes "oo", highlighted rows vanish |
@@ -215,7 +215,7 @@ Everything is seeded and reproducible: `make all SEED=42` regenerates the datase
 - **Difficulty is still too low for the frontier model.** Next lever: realistic density and subtlety, i.e. 25–40-row bills, multi-page claim files, faint pencil ticks, partial stamps, phone-photo capture, and questions that need 3+ cues.
 - **Render validation** must use glyph bboxes. A guessed strike position became an underline (Q8), and the blind model correctly flagged it as ambiguous.
 
-### Pilot 3: multi-page claim files and variant families (`pilot/claims3.py`, `score3.py`)
+### Pilot 3: multi-page claim files and variant families (`research/pilots/claims3.py`, `score3.py`)
 4 families × 4 variants = 16 files (3 A4 pages, 36–48 bill lines, scanned). 48 questions covering the cross-page total, the disallowed set and the multi-hop cashless rule. Decoys: struck lines initialled "valid" (reinstated) and underlines.
 
 | Subject | Item acc | Worst-case family acc |
@@ -227,7 +227,7 @@ Integrity: each subagent made exactly 26 tool calls (24 page reads, 1 question f
 
 **Lesson:** length, cross-page rules, decoys and worst-case scoring are **not** enough when marks are bold and high-contrast. Difficulty has to come from **mark subtlety and capture quality**. Next: a parameterised *subtlety ladder* (strike width, opacity and partial length; pencil vs pen; faded or partial stamps; tick size and position; page dpi; phone capture), plus a search for each model's breaking point, with a human-solvability audit at every rung. Also untested: the Claude Code image path may pass higher resolution than a real API, so confirm via `run_models.py` on real endpoints, including small open models.
 
-### Pilot 4: realistic claim-file layout (`pilot/claims4.py`)
+### Pilot 4: realistic claim-file layout (`research/pilots/claims4.py`)
 Rebuilt from public copies of the IRDAI-standard **Claim Form Part A/Part B** and a TPA **standard provider-bill format** (summary bill with heads 100000–900000; detailed break-up with Sl No / Date / Code / Particulars / Rate / Nos / Amount, including returns). Six pages per file: Part A (2 pages, handwritten block letters in box grids, inline ☐ options, corrected ticks, declaration and signature), Part B (dashed grid, Network/Non Network, seal), summary bill and detailed break-up on letterhead, with TPA marks (strike, NON-PAYABLE, handwritten "NME", "valid-RK" reinstatement, underline decoy). All names are fictional, and every page carries a "SYNTHETIC SPECIMEN" footer.
 
 | Subject | Item acc (60 questions, 12 files) | Worst-case family acc |

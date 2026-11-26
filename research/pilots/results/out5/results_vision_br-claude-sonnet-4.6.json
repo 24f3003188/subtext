@@ -1,0 +1,362 @@
+[
+ {
+  "id": "q000",
+  "answer": "73988",
+  "confidence": 0.72,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl No 1: RMO charges - stamped NON-PAYABLE \u2192 **DISALLOWED** (3,080.00)\n- Sl No 2: Nu"
+ },
+ {
+  "id": "q001",
+  "answer": "1, 2, 10, 13, 24",
+  "confidence": 0.78,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl No 1: RMO charges - stamped NON-PAYABLE \u2192 **DISALLOWED** (3,080.00)\n- Sl No 2: Nu"
+ },
+ {
+  "id": "q002",
+  "answer": "Yes",
+  "confidence": 0.82,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl No 1: RMO charges - stamped NON-PAYABLE \u2192 **DISALLOWED** (3,080.00)\n- Sl No 2: Nu"
+ },
+ {
+  "id": "q003",
+  "answer": "3 or more beds per room",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl No 1: RMO charges - stamped NON-PAYABLE \u2192 **DISALLOWED** (3,080.00)\n- Sl No 2: Nu"
+ },
+ {
+  "id": "q004",
+  "answer": "17/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl No 1: RMO charges - stamped NON-PAYABLE \u2192 **DISALLOWED** (3,080.00)\n- Sl No 2: Nu"
+ },
+ {
+  "id": "q005",
+  "answer": "64487",
+  "confidence": 0.4,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line on Page 5:**\n\n- Sl 1: Normal \u2192 Admissible: 3,480\n- Sl 2: Normal \u2192 Admissible: 1,780\n-"
+ },
+ {
+  "id": "q006",
+  "answer": "5, 9, 10, 12, 16, 23, 24",
+  "confidence": 0.5,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line on Page 5:**\n\n- Sl 1: Normal \u2192 Admissible: 3,480\n- Sl 2: Normal \u2192 Admissible: 1,780\n-"
+ },
+ {
+  "id": "q007",
+  "answer": "No",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line on Page 5:**\n\n- Sl 1: Normal \u2192 Admissible: 3,480\n- Sl 2: Normal \u2192 Admissible: 1,780\n-"
+ },
+ {
+  "id": "q008",
+  "answer": "Single occupancy",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line on Page 5:**\n\n- Sl 1: Normal \u2192 Admissible: 3,480\n- Sl 2: Normal \u2192 Admissible: 1,780\n-"
+ },
+ {
+  "id": "q009",
+  "answer": "11/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line on Page 5:**\n\n- Sl 1: Normal \u2192 Admissible: 3,480\n- Sl 2: Normal \u2192 Admissible: 1,780\n-"
+ },
+ {
+  "id": "q010",
+  "answer": "69216",
+  "confidence": 0.72,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n\n- **Sl No 4**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (11,210.00)\n- **Sl "
+ },
+ {
+  "id": "q011",
+  "answer": "4, 7, 10, 13, 20, 22",
+  "confidence": 0.75,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n\n- **Sl No 4**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (11,210.00)\n- **Sl "
+ },
+ {
+  "id": "q012",
+  "answer": "No",
+  "confidence": 0.72,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n\n- **Sl No 4**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (11,210.00)\n- **Sl "
+ },
+ {
+  "id": "q013",
+  "answer": "Single occupancy",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n\n- **Sl No 4**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (11,210.00)\n- **Sl "
+ },
+ {
+  "id": "q014",
+  "answer": "17/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n\n- **Sl No 4**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (11,210.00)\n- **Sl "
+ },
+ {
+  "id": "q015",
+  "answer": "73842",
+  "confidence": 0.88,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Nursing charges 3,480 - normal \u2713\n- Sl 2: RMO char"
+ },
+ {
+  "id": "q016",
+  "answer": "2, 4, 9, 14, 17, 29",
+  "confidence": 0.88,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Nursing charges 3,480 - normal \u2713\n- Sl 2: RMO char"
+ },
+ {
+  "id": "q017",
+  "answer": "Yes",
+  "confidence": 0.92,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Nursing charges 3,480 - normal \u2713\n- Sl 2: RMO char"
+ },
+ {
+  "id": "q018",
+  "answer": "Twin sharing",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Nursing charges 3,480 - normal \u2713\n- Sl 2: RMO char"
+ },
+ {
+  "id": "q019",
+  "answer": "11/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Nursing charges 3,480 - normal \u2713\n- Sl 2: RMO char"
+ },
+ {
+  "id": "q020",
+  "answer": "111226",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line:**\n\n- Sl 8: annotated 'NME' \u2192 DISALLOWED (76.00)\n- Sl 16: stamped 'NON-PAYABLE' \u2192 DIS"
+ },
+ {
+  "id": "q021",
+  "answer": "8, 16, 19, 24, 29, 38",
+  "confidence": 0.88,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line:**\n\n- Sl 8: annotated 'NME' \u2192 DISALLOWED (76.00)\n- Sl 16: stamped 'NON-PAYABLE' \u2192 DIS"
+ },
+ {
+  "id": "q022",
+  "answer": "Yes",
+  "confidence": 0.92,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line:**\n\n- Sl 8: annotated 'NME' \u2192 DISALLOWED (76.00)\n- Sl 16: stamped 'NON-PAYABLE' \u2192 DIS"
+ },
+ {
+  "id": "q023",
+  "answer": "3 or more beds per room",
+  "confidence": 0.92,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line:**\n\n- Sl 8: annotated 'NME' \u2192 DISALLOWED (76.00)\n- Sl 16: stamped 'NON-PAYABLE' \u2192 DIS"
+ },
+ {
+  "id": "q024",
+  "answer": "06/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed lines.\n\n**Analyzing each line:**\n\n- Sl 8: annotated 'NME' \u2192 DISALLOWED (76.00)\n- Sl 16: stamped 'NON-PAYABLE' \u2192 DIS"
+ },
+ {
+  "id": "q025",
+  "answer": "70487",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Struck-through line: Sl 11 (Sutures-vicryl) BUT initialled \"Valid-RK"
+ },
+ {
+  "id": "q026",
+  "answer": "13, 22, 23, 27, 31, 32",
+  "confidence": 0.88,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Struck-through line: Sl 11 (Sutures-vicryl) BUT initialled \"Valid-RK"
+ },
+ {
+  "id": "q027",
+  "answer": "No",
+  "confidence": 0.75,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Struck-through line: Sl 11 (Sutures-vicryl) BUT initialled \"Valid-RK"
+ },
+ {
+  "id": "q028",
+  "answer": "Twin sharing",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Struck-through line: Sl 11 (Sutures-vicryl) BUT initialled \"Valid-RK"
+ },
+ {
+  "id": "q029",
+  "answer": "11/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Struck-through line: Sl 11 (Sutures-vicryl) BUT initialled \"Valid-RK"
+ },
+ {
+  "id": "q030",
+  "answer": "62351",
+  "confidence": 0.82,
+  "raw": "I need to carefully analyze the detailed bill pages (pages 5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl 1: RMO charges - 3,080.00 \u2713 admissible\n- Sl 2: Nursing charges - stamped NO"
+ },
+ {
+  "id": "q031",
+  "answer": "2, 5, 7, 10, 28, 29, 37",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill pages (pages 5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl 1: RMO charges - 3,080.00 \u2713 admissible\n- Sl 2: Nursing charges - stamped NO"
+ },
+ {
+  "id": "q032",
+  "answer": "Yes",
+  "confidence": 0.92,
+  "raw": "I need to carefully analyze the detailed bill pages (pages 5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl 1: RMO charges - 3,080.00 \u2713 admissible\n- Sl 2: Nursing charges - stamped NO"
+ },
+ {
+  "id": "q033",
+  "answer": "Twin sharing",
+  "confidence": 0.97,
+  "raw": "I need to carefully analyze the detailed bill pages (pages 5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl 1: RMO charges - 3,080.00 \u2713 admissible\n- Sl 2: Nursing charges - stamped NO"
+ },
+ {
+  "id": "q034",
+  "answer": "17/10/26",
+  "confidence": 0.97,
+  "raw": "I need to carefully analyze the detailed bill pages (pages 5 and 6) to identify disallowed lines.\n\n**Page 5 analysis:**\n- Sl 1: RMO charges - 3,080.00 \u2713 admissible\n- Sl 2: Nursing charges - stamped NO"
+ },
+ {
+  "id": "q035",
+  "answer": "65337",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis:**\n- Sl 6: OT charges - major, annotated 'NME' \u2192 **DISALLOWED** (13,765.00"
+ },
+ {
+  "id": "q036",
+  "answer": "6, 17, 18, 24, 25, 37",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis:**\n- Sl 6: OT charges - major, annotated 'NME' \u2192 **DISALLOWED** (13,765.00"
+ },
+ {
+  "id": "q037",
+  "answer": "No",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis:**\n- Sl 6: OT charges - major, annotated 'NME' \u2192 **DISALLOWED** (13,765.00"
+ },
+ {
+  "id": "q038",
+  "answer": "Twin sharing",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis:**\n- Sl 6: OT charges - major, annotated 'NME' \u2192 **DISALLOWED** (13,765.00"
+ },
+ {
+  "id": "q039",
+  "answer": "17/10/26",
+  "confidence": 0.97,
+  "raw": "I need to carefully analyze the detailed bill pages (5 and 6) to identify disallowed and reinstated lines.\n\n**Page 5 analysis:**\n- Sl 6: OT charges - major, annotated 'NME' \u2192 **DISALLOWED** (13,765.00"
+ },
+ {
+  "id": "q040",
+  "answer": "83533",
+  "confidence": 0.82,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Sl No 4: Stamped NON-PAYABLE \u2192 disallowed (2,880.00)\n- Sl No 22: Str"
+ },
+ {
+  "id": "q041",
+  "answer": "4, 22, 27, 28, 32, 40",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Sl No 4: Stamped NON-PAYABLE \u2192 disallowed (2,880.00)\n- Sl No 22: Str"
+ },
+ {
+  "id": "q042",
+  "answer": "No",
+  "confidence": 0.8,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Sl No 4: Stamped NON-PAYABLE \u2192 disallowed (2,880.00)\n- Sl No 22: Str"
+ },
+ {
+  "id": "q043",
+  "answer": "Twin sharing",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Sl No 4: Stamped NON-PAYABLE \u2192 disallowed (2,880.00)\n- Sl No 22: Str"
+ },
+ {
+  "id": "q044",
+  "answer": "06/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed lines:**\n- Sl No 4: Stamped NON-PAYABLE \u2192 disallowed (2,880.00)\n- Sl No 22: Str"
+ },
+ {
+  "id": "q045",
+  "answer": "91594",
+  "confidence": 0.72,
+  "raw": "I need to carefully analyze the detailed bill on pages 5 and 6, applying the TPA review conventions.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Struck-through (Nursing charges) \u2192 DISALLOWED (4,180.00"
+ },
+ {
+  "id": "q046",
+  "answer": "1, 6, 10, 15, 27, 34",
+  "confidence": 0.82,
+  "raw": "I need to carefully analyze the detailed bill on pages 5 and 6, applying the TPA review conventions.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Struck-through (Nursing charges) \u2192 DISALLOWED (4,180.00"
+ },
+ {
+  "id": "q047",
+  "answer": "No",
+  "confidence": 0.8,
+  "raw": "I need to carefully analyze the detailed bill on pages 5 and 6, applying the TPA review conventions.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Struck-through (Nursing charges) \u2192 DISALLOWED (4,180.00"
+ },
+ {
+  "id": "q048",
+  "answer": "3 or more beds per room",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill on pages 5 and 6, applying the TPA review conventions.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Struck-through (Nursing charges) \u2192 DISALLOWED (4,180.00"
+ },
+ {
+  "id": "q049",
+  "answer": "06/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill on pages 5 and 6, applying the TPA review conventions.\n\n**Page 5 analysis (Sl No 1-30):**\n\n- Sl 1: Struck-through (Nursing charges) \u2192 DISALLOWED (4,180.00"
+ },
+ {
+  "id": "q050",
+  "answer": "96539",
+  "confidence": 0.82,
+  "raw": "I need to carefully analyze the detailed bill across pages 5 and 6.\n\n**Identifying disallowed lines:**\n- Sl No 3: annotated 'NME' \u2192 DISALLOWED (2,880.00)\n- Sl No 33: annotated 'NME' \u2192 DISALLOWED (11,4"
+ },
+ {
+  "id": "q051",
+  "answer": "3, 33, 35, 36, 38, 40",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill across pages 5 and 6.\n\n**Identifying disallowed lines:**\n- Sl No 3: annotated 'NME' \u2192 DISALLOWED (2,880.00)\n- Sl No 33: annotated 'NME' \u2192 DISALLOWED (11,4"
+ },
+ {
+  "id": "q052",
+  "answer": "No",
+  "confidence": 0.92,
+  "raw": "I need to carefully analyze the detailed bill across pages 5 and 6.\n\n**Identifying disallowed lines:**\n- Sl No 3: annotated 'NME' \u2192 DISALLOWED (2,880.00)\n- Sl No 33: annotated 'NME' \u2192 DISALLOWED (11,4"
+ },
+ {
+  "id": "q053",
+  "answer": "Single occupancy",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill across pages 5 and 6.\n\n**Identifying disallowed lines:**\n- Sl No 3: annotated 'NME' \u2192 DISALLOWED (2,880.00)\n- Sl No 33: annotated 'NME' \u2192 DISALLOWED (11,4"
+ },
+ {
+  "id": "q054",
+  "answer": "06/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill across pages 5 and 6.\n\n**Identifying disallowed lines:**\n- Sl No 3: annotated 'NME' \u2192 DISALLOWED (2,880.00)\n- Sl No 33: annotated 'NME' \u2192 DISALLOWED (11,4"
+ },
+ {
+  "id": "q055",
+  "answer": "46760",
+  "confidence": 0.82,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed and reinstated lines:**\n\n- **Sl No 3**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (16,"
+ },
+ {
+  "id": "q056",
+  "answer": "3, 5, 7, 12, 15, 28",
+  "confidence": 0.85,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed and reinstated lines:**\n\n- **Sl No 3**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (16,"
+ },
+ {
+  "id": "q057",
+  "answer": "No",
+  "confidence": 0.72,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed and reinstated lines:**\n\n- **Sl No 3**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (16,"
+ },
+ {
+  "id": "q058",
+  "answer": "Twin sharing",
+  "confidence": 0.97,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed and reinstated lines:**\n\n- **Sl No 3**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (16,"
+ },
+ {
+  "id": "q059",
+  "answer": "11/10/26",
+  "confidence": 0.95,
+  "raw": "I need to carefully analyze the detailed bill (pages 5-6) applying the TPA review conventions.\n\n**Identifying disallowed and reinstated lines:**\n\n- **Sl No 3**: Stamped \"NON-PAYABLE\" \u2192 DISALLOWED (16,"
+ }
+]

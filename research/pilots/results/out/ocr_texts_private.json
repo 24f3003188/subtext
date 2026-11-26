@@ -1,0 +1,362 @@
+[
+ {
+  "pid": "P4",
+  "twin": "A",
+  "level": "fax",
+  "question": "What is the total payable amount in INR, following the note on the bill?",
+  "ocr": "hospital claim itemised bill hate siruk-ihteg lines are tol payable, no. description amount inr 4 geonsutlahon fee 1.800 2 baelserae teat eg 0 nr a physiotieiapy a4 raid 4 pramacy san total payable:",
+  "answer": "5640",
+  "id": "t00"
+ },
+ {
+  "pid": "P4",
+  "twin": "B",
+  "level": "fax",
+  "question": "What is the total payable amount in INR, following the note on the bill?",
+  "ocr": "hospital claim itemised bill hate siruk-ihteg lines are tol payable, no. description amount inr 4 geonsutlahon fee 1.800 2 mri scan - lumbar 7800 q poarmacy 940 total payable:",
+  "answer": "10240",
+  "id": "t01"
+ },
+ {
+  "pid": "P4",
+  "twin": "B",
+  "level": "clean",
+  "question": "What is the total payable amount in INR, following the note on the bill?",
+  "ocr": "hospital claim - itemised bill invoice no: inv-30917 date: 04 11 2026 note: struck-through lines are not payable. no. description amount inr 1 consultation fee 1,500 2 mri scan - lumbar 7,800 3 -physietherapy9 3, 26 4 pharmacy 940 total payable:",
+  "answer": "10240",
+  "id": "t02"
+ },
+ {
+  "pid": "P1",
+  "twin": "A",
+  "level": "clean",
+  "question": "Has the applicant used tobacco in the last 12 months? Answer Yes or No.",
+  "ocr": "health insurance proposal - section 3: lifestyle form id: hx-2291 page 1 of 1 tobacco use in the last 12 months a ves no alcohol more than 14 units per week oo yes a no hazardous occupation or hobby oo yes w no applicant: priya sharma policy no: hp-448120",
+  "answer": "Yes",
+  "id": "t03"
+ },
+ {
+  "pid": "P9",
+  "twin": "A",
+  "level": "clean",
+  "question": "Which transaction ID is disputed?",
+  "ocr": "card statement - transaction review statement period: 01 10 2026 - 31 10 2026 legend: highlighted rows are disputed by the cardholder. tx-1041 grocery mart 2,340 a tx-1043 online electronics 18,999 tx-1044 cafe aroma 460 tx-1045 airline tickets 12,750",
+  "answer": "TX-1042",
+  "id": "t04"
+ },
+ {
+  "pid": "P4",
+  "twin": "A",
+  "level": "clean",
+  "question": "What is the total payable amount in INR, following the note on the bill?",
+  "ocr": "hospital claim - itemised bill invoice no: inv-30917 date: 04 11 2026 note: struck-through lines are not payable. no. description amount inr 1 consultation fee 1,500 2 amr bese 8 tm iii iii eb 3 physiotherapy x4 3,200 4 pharmacy 940 total payable:",
+  "answer": "5640",
+  "id": "t05"
+ },
+ {
+  "pid": "P7",
+  "twin": "B",
+  "level": "fax",
+  "question": "Has the claimant signed the declaration? Answer Yes or No.",
+  "ocr": "claim declaration eee eee ct ep i declare that the infoymaben peowded is rue and compleie signature of clairiart bate. 329 12026 ee",
+  "answer": "No",
+  "id": "t06"
+ },
+ {
+  "pid": "P3",
+  "twin": "A",
+  "level": "clean",
+  "question": "Following the form's instructions, has the applicant consented to data sharing with partner institutions? Answer Yes or No.",
+  "ocr": "account opening - data sharing consent form id: hx-2291 page 1 of 1 instructions: to cancel a selection, scribble over it completely. consent to my data being shared with partner institutions vif consent to receive marketing communication oo",
+  "answer": "Yes",
+  "id": "t07"
+ },
+ {
+  "pid": "P7",
+  "twin": "B",
+  "level": "clean",
+  "question": "Has the claimant signed the declaration? Answer Yes or No.",
+  "ocr": "claim declaration form id: hx-2291 page 1 of 1 declare that the information provided is true and complete. signature of claimant: date: 12 11 2026",
+  "answer": "No",
+  "id": "t08"
+ },
+ {
+  "pid": "P8",
+  "twin": "A",
+  "level": "fax",
+  "question": "Which medical condition is ticked?",
+  "ocr": "medical history - conditions tick al that apply asthma oo diabetes va hypeniansion ch thynud ci epilepsy arthritis ime kidney disease o liver disease ml heart disease ry cancer oo stroke depeessiat im",
+  "answer": "Diabetes",
+  "id": "t09"
+ },
+ {
+  "pid": "P8",
+  "twin": "B",
+  "level": "fax",
+  "question": "Which medical condition is ticked?",
+  "ocr": "medical history - conditions tick al that apply asthma oo diabetes oo hyperiansion ch thynud a epilepsy arthritis ime kidney disease o liver disease ml heart disease ry cancer oo stroke depeessiat im",
+  "answer": "Thyroid",
+  "id": "t10"
+ },
+ {
+  "pid": "P3",
+  "twin": "A",
+  "level": "fax",
+  "question": "Following the form's instructions, has the applicant consented to data sharing with partner institutions? Answer Yes or No.",
+  "ocr": "account opening - data sharing consent eoennn ene ss i i ingtnathons, to cancel a sasechor, sotdstae coast lf goenpletiny i consent to my data being shared with parler institutions wt consent fo receive marketing conmimunication a",
+  "answer": "Yes",
+  "id": "t11"
+ },
+ {
+  "pid": "P10",
+  "twin": "B",
+  "level": "clean",
+  "question": "Which region had the highest revenue?",
+  "ocr": "quarterly review - revenue by region inr cr form id: hx-2291 page 1 of 1 60 50 40 30 20 10 0 north south east west",
+  "answer": "East",
+  "id": "t12"
+ },
+ {
+  "pid": "P2",
+  "twin": "A",
+  "level": "clean",
+  "question": "List every optional benefit the employee has opted into.",
+  "ocr": "group cover enrolment - optional benefits form id: hx-2291 page 1 of 1 tick all benefits the employee opts into: re hospitalisation wm dental 1 vision wi maternity 1 critical iliness j personal accident",
+  "answer": "Hospitalisation, Dental, Maternity",
+  "id": "t13"
+ },
+ {
+  "pid": "P6",
+  "twin": "B",
+  "level": "fax",
+  "question": "Which line item number has been cancelled?",
+  "ocr": "vendor invoice accounts payable role stayed lites. are carntant no. description amount inr 1 consultation fee la z mr scan - lumbar 7.800 a physiotherapy x4 2200 4 pharmacy 940 total payable",
+  "answer": "3",
+  "id": "t14"
+ },
+ {
+  "pid": "P1",
+  "twin": "B",
+  "level": "fax",
+  "question": "Has the applicant used tobacco in the last 12 months? Answer Yes or No.",
+  "ocr": "health insurance proposal - section 3: lifestyle tobacco use in the last 12 months 1 ves ff no aicohal more than 14 unils per week 0 ves ca no hazardous oceupation or hobby 0 ves 7 no aagicant priya sharma paticy ne. hp448 120",
+  "answer": "No",
+  "id": "t15"
+ },
+ {
+  "pid": "P8",
+  "twin": "A",
+  "level": "clean",
+  "question": "Which medical condition is ticked?",
+  "ocr": "medical history - conditions tick all that apply form id: hx-2291 page 1 of 1 asthma oo diabetes va hypertension oo thyroid oo epilepsy oo arthritis oo kidney disease oo liver disease oo heart disease oo cancer oo stroke oo depression oo",
+  "answer": "Diabetes",
+  "id": "t16"
+ },
+ {
+  "pid": "P6",
+  "twin": "B",
+  "level": "clean",
+  "question": "Which line item number has been cancelled?",
+  "ocr": "vendor invoice - accounts payable invoice no: inv-30917 date: 04 11 2026 note: stamped lines are cancelled. no. description amount inr 1 consultation fee 1,500 2 mri scan - lumbar 7,800 3 physiotherapy x4 3,200 4 pharmacy 940 total payable:",
+  "answer": "3",
+  "id": "t17"
+ },
+ {
+  "pid": "P9",
+  "twin": "B",
+  "level": "fax",
+  "question": "Which transaction ID is disputed?",
+  "ocr": "card statement - transaction review legend: hiyhtighhet rows aor diss ted sy the cardhrdrer tr-4044 grecery mart 2,40 ts-1042 fuei slaton 2 3400 ta-1043 online electrons 18.999 tx. 1044, cafe aroma 460 thos aarne tickets 2.750",
+  "answer": "TX-1044",
+  "id": "t18"
+ },
+ {
+  "pid": "P9",
+  "twin": "B",
+  "level": "clean",
+  "question": "Which transaction ID is disputed?",
+  "ocr": "card statement - transaction review statement period: 01 10 2026 - 31 10 2026 legend: highlighted rows are disputed by the cardholder. tx-1041 grocery mart 2,340 tx-1042 fuel station 21 3,100 tx-1043 online electronics 18,999 ese tx-1045 airline tickets 12,750",
+  "answer": "TX-1044",
+  "id": "t19"
+ },
+ {
+  "pid": "P1",
+  "twin": "B",
+  "level": "clean",
+  "question": "Has the applicant used tobacco in the last 12 months? Answer Yes or No.",
+  "ocr": "health insurance proposal - section 3: lifestyle form id: hx-2291 page 1 of 1 tobacco use in the last 12 months oo yes x no alcohol more than 14 units per week oo yes a no hazardous occupation or hobby oo yes w no applicant: priya sharma policy no: hp-448120",
+  "answer": "No",
+  "id": "t20"
+ },
+ {
+  "pid": "P10",
+  "twin": "A",
+  "level": "clean",
+  "question": "Which region had the highest revenue?",
+  "ocr": "quarterly review - revenue by region inr cr form id: hx-2291 page 1 of 1 60 50 40 30 20 10 0 north south east west",
+  "answer": "South",
+  "id": "t21"
+ },
+ {
+  "pid": "P10",
+  "twin": "A",
+  "level": "fax",
+  "question": "Which region had the highest revenue?",
+  "ocr": "quarterly review - revenue by region inr cr bend ag ba fa y thi north south east wiest",
+  "answer": "South",
+  "id": "t22"
+ },
+ {
+  "pid": "P2",
+  "twin": "A",
+  "level": "fax",
+  "question": "List every optional benefit the employee has opted into.",
+  "ocr": "group cever enrolment - optional benefits tick all benefits he empliyes apts iia ga hospitansation w denial c vision bd matermty gritea: tines l personal accident",
+  "answer": "Hospitalisation, Dental, Maternity",
+  "id": "t23"
+ },
+ {
+  "pid": "P5",
+  "twin": "A",
+  "level": "fax",
+  "question": "What is the current sum insured in INR?",
+  "ocr": "policy endorsement - sum insured correction oh ered sum insured nre fe sae rule a strucisthrouyh value i supersedes by the cemigireng valae",
+  "answer": "41900",
+  "id": "t24"
+ },
+ {
+  "pid": "P3",
+  "twin": "B",
+  "level": "fax",
+  "question": "Following the form's instructions, has the applicant consented to data sharing with partner institutions? Answer Yes or No.",
+  "ocr": "account opening - data sharing consent eoennn ene ss i i fngtractions, to cancel a aeachon, secbbie chet goenpletany i consent to my data being shared with parler institutions i consent fo receive marketing conmimunication a",
+  "answer": "No",
+  "id": "t25"
+ },
+ {
+  "pid": "P5",
+  "twin": "B",
+  "level": "fax",
+  "question": "What is the current sum insured in INR?",
+  "ocr": "policy endorsement - sum insured correction oh vere sum insured nre 42 200 eee rule a strucisthrouyh value i supersedes by the cemigireng valae",
+  "answer": "48200",
+  "id": "t26"
+ },
+ {
+  "pid": "P6",
+  "twin": "A",
+  "level": "clean",
+  "question": "Which line item number has been cancelled?",
+  "ocr": "vendor invoice - accounts payable invoice no: inv-30917 date: 04 11 2026 note: stamped lines are cancelled. no. description amount inr 1 consultation fee 1,500 2 mri scan - lumbar 7,800 3 physiotherapy x4 3,200 4 pharmacy 940 total payable:",
+  "answer": "1",
+  "id": "t27"
+ },
+ {
+  "pid": "P7",
+  "twin": "A",
+  "level": "fax",
+  "question": "Has the claimant signed the declaration? Answer Yes or No.",
+  "ocr": "claim declaration eee eee ct ep i declare that the infoymaben peowded is rue and compleie signature of claimant parabray bate 124 02028 plan i e",
+  "answer": "Yes",
+  "id": "t28"
+ },
+ {
+  "pid": "P3",
+  "twin": "B",
+  "level": "clean",
+  "question": "Following the form's instructions, has the applicant consented to data sharing with partner institutions? Answer Yes or No.",
+  "ocr": "account opening - data sharing consent form id: hx-2291 page 1 of 1 instructions: to cancel a selection, scribble over it completely. consent to my data being shared with partner institutions a consent to receive marketing communication oo",
+  "answer": "No",
+  "id": "t29"
+ },
+ {
+  "pid": "P5",
+  "twin": "B",
+  "level": "clean",
+  "question": "What is the current sum insured in INR?",
+  "ocr": "policy endorsement - sum insured correction form id: hx-2291 page 1 of 1 sum insured inr : 48,200 ala0d. rule: a struck-through value is superseded by the remaining value.",
+  "answer": "48200",
+  "id": "t30"
+ },
+ {
+  "pid": "P2",
+  "twin": "B",
+  "level": "clean",
+  "question": "List every optional benefit the employee has opted into.",
+  "ocr": "group cover enrolment - optional benefits form id: hx-2291 page 1 of 1 tick all benefits the employee opts into: re hospitalisation cd dental wm vision wi maternity 1 critical iliness j personal accident",
+  "answer": "Hospitalisation, Vision, Maternity",
+  "id": "t31"
+ },
+ {
+  "pid": "P7",
+  "twin": "A",
+  "level": "clean",
+  "question": "Has the claimant signed the declaration? Answer Yes or No.",
+  "ocr": "claim declaration form id: hx-2291 page 1 of 1 declare that the information provided is true and complete. signature of claimant a a. aas date: 12 11 2026",
+  "answer": "Yes",
+  "id": "t32"
+ },
+ {
+  "pid": "P2",
+  "twin": "B",
+  "level": "fax",
+  "question": "List every optional benefit the employee has opted into.",
+  "ocr": "group cever enrolment - optional benefits tick all benefits he empliyes apts iia ga hospitansation ll dental ff vision bd matermty gritea: tines l personal accident",
+  "answer": "Hospitalisation, Vision, Maternity",
+  "id": "t33"
+ },
+ {
+  "pid": "P9",
+  "twin": "A",
+  "level": "fax",
+  "question": "Which transaction ID is disputed?",
+  "ocr": "card statement - transaction review legend: hiyhtighhet rows aor diss ted sy the cardhrdrer tr-4044 grecery mart 2,40 fr 1082 fuel stabon 27 3.100 ta-1043 online electrons 18.999 tr ada gate arts 400 thos aarne tickets 2.750",
+  "answer": "TX-1042",
+  "id": "t34"
+ },
+ {
+  "pid": "P8",
+  "twin": "B",
+  "level": "clean",
+  "question": "Which medical condition is ticked?",
+  "ocr": "medical history - conditions tick all that apply form id: hx-2291 page 1 of 1 asthma oo diabetes oo hypertension oo thyroid va epilepsy oo arthritis oo kidney disease oo liver disease oo heart disease oo cancer oo stroke oo depression oo",
+  "answer": "Thyroid",
+  "id": "t35"
+ },
+ {
+  "pid": "P1",
+  "twin": "A",
+  "level": "fax",
+  "question": "Has the applicant used tobacco in the last 12 months? Answer Yes or No.",
+  "ocr": "health insurance proposal - section 3: lifestyle tobacco use in the last 12 months i ves 0 ne aicohal more than 14 unils per week 0 ves ca no hazardous oceupation or hobby 0 ves 7 no aagicant priya sharma paticy ne. hp448 120",
+  "answer": "Yes",
+  "id": "t36"
+ },
+ {
+  "pid": "P5",
+  "twin": "A",
+  "level": "clean",
+  "question": "What is the current sum insured in INR?",
+  "ocr": "policy endorsement - sum insured correction form id: hx-2291 page 1 of 1 sum insured inr : -48.200- 41,400 rule: a struck-through value is superseded by the remaining value.",
+  "answer": "41900",
+  "id": "t37"
+ },
+ {
+  "pid": "P10",
+  "twin": "B",
+  "level": "fax",
+  "question": "Which region had the highest revenue?",
+  "ocr": "quarterly review - revenue by region inr cr bend ag ba fa y ull north south east wiest",
+  "answer": "East",
+  "id": "t38"
+ },
+ {
+  "pid": "P6",
+  "twin": "A",
+  "level": "fax",
+  "question": "Which line item number has been cancelled?",
+  "ocr": "vendor invoice accounts payable rete sharpen lites are cariaat no. description amount inr 1 consultation fee cwoe 1.800 z mri scan - lumbar 7.200 3 physiotherapy 4 32 4 pharmacy 940 total payable",
+  "answer": "1",
+  "id": "t39"
+ }
+]

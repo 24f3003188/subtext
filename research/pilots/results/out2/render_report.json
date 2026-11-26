@@ -1,0 +1,100 @@
+[
+ {
+  "pair": "BILL",
+  "level": "clean",
+  "evidence": 4.19,
+  "destroyed": false,
+  "ocr_sim": 0.869
+ },
+ {
+  "pair": "BILL",
+  "level": "fax",
+  "evidence": 3.07,
+  "destroyed": false,
+  "ocr_sim": 0.795
+ },
+ {
+  "pair": "FORM-NET",
+  "level": "clean",
+  "evidence": 11.54,
+  "destroyed": false,
+  "ocr_sim": 0.989
+ },
+ {
+  "pair": "FORM-NET",
+  "level": "fax",
+  "evidence": 11.11,
+  "destroyed": false,
+  "ocr_sim": 0.978
+ },
+ {
+  "pair": "FORM-SIGN",
+  "level": "clean",
+  "evidence": 5.65,
+  "destroyed": false,
+  "ocr_sim": 1.0
+ },
+ {
+  "pair": "FORM-SIGN",
+  "level": "fax",
+  "evidence": 6.14,
+  "destroyed": false,
+  "ocr_sim": 0.115
+ },
+ {
+  "pair": "FORM-ACC",
+  "level": "clean",
+  "evidence": 10.84,
+  "destroyed": false,
+  "ocr_sim": 0.993
+ },
+ {
+  "pair": "FORM-ACC",
+  "level": "fax",
+  "evidence": 10.23,
+  "destroyed": false,
+  "ocr_sim": 0.77
+ },
+ {
+  "pair": "AILMENT",
+  "level": "clean",
+  "evidence": 1.81,
+  "destroyed": false,
+  "ocr_sim": 0.966
+ },
+ {
+  "pair": "AILMENT",
+  "level": "fax",
+  "evidence": 1.79,
+  "destroyed": false,
+  "ocr_sim": 0.389
+ },
+ {
+  "pair": "ROOM",
+  "level": "clean",
+  "evidence": 3.72,
+  "destroyed": false,
+  "ocr_sim": 0.984
+ },
+ {
+  "pair": "ROOM",
+  "level": "fax",
+  "evidence": 4.85,
+  "destroyed": false,
+  "ocr_sim": 0.955
+ },
+ {
+  "pair": "QUERY",
+  "level": "clean",
+  "evidence": 34.46,
+  "destroyed": false,
+  "ocr_sim": 0.803
+ },
+ {
+  "pair": "QUERY",
+  "level": "fax",
+  "evidence": 0.32,
+  "destroyed": true,
+  "ocr_sim": 0.974
+ }
+]

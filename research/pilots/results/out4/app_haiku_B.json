@@ -1,0 +1,22 @@
+[
+ {"id": "q020", "answer": "111226", "confidence": 0.8},
+ {"id": "q021", "answer": "8, 16, 19, 24, 29, 38", "confidence": 0.75},
+ {"id": "q022", "answer": "Yes", "confidence": 0.85},
+ {"id": "q023", "answer": "3 or more beds per room", "confidence": 0.9},
+ {"id": "q024", "answer": "06/10/26", "confidence": 0.9},
+ {"id": "q025", "answer": "70487", "confidence": 0.8},
+ {"id": "q026", "answer": "13, 22, 23, 27, 31, 32", "confidence": 0.75},
+ {"id": "q027", "answer": "No", "confidence": 0.85},
+ {"id": "q028", "answer": "Twin sharing", "confidence": 0.9},
+ {"id": "q029", "answer": "11/10/26", "confidence": 0.9},
+ {"id": "q030", "answer": "62621", "confidence": 0.8},
+ {"id": "q031", "answer": "2, 5, 7, 10, 29, 37", "confidence": 0.75},
+ {"id": "q032", "answer": "Yes", "confidence": 0.85},
+ {"id": "q033", "answer": "Twin sharing", "confidence": 0.9},
+ {"id": "q034", "answer": "17/10/26", "confidence": 0.9},
+ {"id": "q035", "answer": "65937", "confidence": 0.8},
+ {"id": "q036", "answer": "6, 17, 18, 24, 25, 37", "confidence": 0.75},
+ {"id": "q037", "answer": "No", "confidence": 0.85},
+ {"id": "q038", "answer": "Twin sharing", "confidence": 0.9},
+ {"id": "q039", "answer": "17/10/26", "confidence": 0.9}
+]

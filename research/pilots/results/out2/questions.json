@@ -1,0 +1,182 @@
+[
+ {
+  "id": "q00",
+  "image": "doc_10.png",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q01",
+  "image": "doc_22.png",
+  "question": "Does the 24-month waiting period apply? Answer Yes or No."
+ },
+ {
+  "id": "q02",
+  "image": "doc_16.png",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q03",
+  "image": "doc_24.png",
+  "question": "Which item number is under TPA query?"
+ },
+ {
+  "id": "q04",
+  "image": "doc_02.png",
+  "question": "Which item number is under TPA query?"
+ },
+ {
+  "id": "q05",
+  "image": "doc_09.png",
+  "question": "What is the admissible total room rent in INR for the whole stay?"
+ },
+ {
+  "id": "q06",
+  "image": "doc_22.png",
+  "question": "Which conditions are declared?"
+ },
+ {
+  "id": "q07",
+  "image": "doc_04.png",
+  "question": "List the item numbers that are disallowed."
+ },
+ {
+  "id": "q08",
+  "image": "doc_07.png",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q09",
+  "image": "doc_05.png",
+  "question": "What is the admissible total room rent in INR for the whole stay?"
+ },
+ {
+  "id": "q10",
+  "image": "doc_26.png",
+  "question": "Following the TPA review note, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q11",
+  "image": "doc_23.png",
+  "question": "Which conditions are declared?"
+ },
+ {
+  "id": "q12",
+  "image": "doc_26.png",
+  "question": "List the item numbers that are disallowed."
+ },
+ {
+  "id": "q13",
+  "image": "doc_03.png",
+  "question": "Is an FIR/MLC copy mandatory for this claim? Answer Yes or No."
+ },
+ {
+  "id": "q14",
+  "image": "doc_08.png",
+  "question": "What is the admissible total room rent in INR for the whole stay?"
+ },
+ {
+  "id": "q15",
+  "image": "doc_14.png",
+  "question": "Which conditions are declared?"
+ },
+ {
+  "id": "q16",
+  "image": "doc_12.png",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q17",
+  "image": "doc_04.png",
+  "question": "Following the TPA review note, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q18",
+  "image": "doc_19.png",
+  "question": "Is an FIR/MLC copy mandatory for this claim? Answer Yes or No."
+ },
+ {
+  "id": "q19",
+  "image": "doc_17.png",
+  "question": "Which item number is under TPA query?"
+ },
+ {
+  "id": "q20",
+  "image": "doc_20.png",
+  "question": "Which conditions are declared?"
+ },
+ {
+  "id": "q21",
+  "image": "doc_01.png",
+  "question": "List the item numbers that are disallowed."
+ },
+ {
+  "id": "q22",
+  "image": "doc_14.png",
+  "question": "Does the 24-month waiting period apply? Answer Yes or No."
+ },
+ {
+  "id": "q23",
+  "image": "doc_20.png",
+  "question": "Does the 24-month waiting period apply? Answer Yes or No."
+ },
+ {
+  "id": "q24",
+  "image": "doc_11.png",
+  "question": "What is the admissible total room rent in INR for the whole stay?"
+ },
+ {
+  "id": "q25",
+  "image": "doc_00.png",
+  "question": "Is an FIR/MLC copy mandatory for this claim? Answer Yes or No."
+ },
+ {
+  "id": "q26",
+  "image": "doc_13.png",
+  "question": "Which item number is under TPA query?"
+ },
+ {
+  "id": "q27",
+  "image": "doc_27.png",
+  "question": "Is an FIR/MLC copy mandatory for this claim? Answer Yes or No."
+ },
+ {
+  "id": "q28",
+  "image": "doc_01.png",
+  "question": "Following the TPA review note, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q29",
+  "image": "doc_18.png",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q30",
+  "image": "doc_06.png",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q31",
+  "image": "doc_25.png",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q32",
+  "image": "doc_15.png",
+  "question": "Following the TPA review note, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q33",
+  "image": "doc_21.png",
+  "question": "Following the rules on the form, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q34",
+  "image": "doc_15.png",
+  "question": "List the item numbers that are disallowed."
+ },
+ {
+  "id": "q35",
+  "image": "doc_23.png",
+  "question": "Does the 24-month waiting period apply? Answer Yes or No."
+ }
+]

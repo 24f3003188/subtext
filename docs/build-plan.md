@@ -89,7 +89,7 @@ Each template has `id, answer_type ∈ {bool, enum, number, set, date, cannot_de
 
 Paraphrase variety comes from 3 hand-written phrasings per template, chosen by seed. There are no LLM paraphrases, so there's no drift.
 
-### 3.4 `render/`: page templates (extend `pilot/claims4.py`)
+### 3.4 `render/`: page templates (extend `research/pilots/claims4.py`)
 Existing: Part A p1/p2, Part B, summary bill, detailed break-up.
 To add (priority order):
 1. **Handwritten pharmacy bill** (small-chemist style: hand-filled rows, carbon-copy look). This is the realistic hard case where handwriting carries the amounts.
@@ -99,7 +99,7 @@ To add (priority order):
 Handwriting engine: 3 fonts (Ink Free, Segoe Print, a handwriting TTF under SIL OFL from Google Fonts), per-glyph jitter, slant, pen colours (blue/black ballpoint), stroke-weight variance. Mark styles carry *subtlety* parameters (§5): stroke width, opacity, length fraction, angle, pencil vs pen.
 Every page carries the "SYNTHETIC SPECIMEN" footer and uses only fictional entities. This is non-negotiable (§10).
 
-### 3.5 `capture/`: capture profiles (extend `pilot/capture.py`)
+### 3.5 `capture/`: capture profiles (extend `research/pilots/capture.py`)
 `clean`, `scan` (rotation, blur, lamp shading, JPEG), `fax` (binarise, 200 dpi), `phone(strength 0–1)` (desk, keystone, hotspot, hand shadow, defocus, noise, JPEG), plus to add: `fold/crumple`, `low_light`, `partial_crop` (edge cut, which tests abstention), `rot90`. Geometry is separated from photometry so mark bounding boxes can be warped exactly (already implemented).
 
 ### 3.6 `validate/`: validity gates (the 25% criterion)
@@ -147,7 +147,7 @@ For set answers, every extra or missing Sl is classified by the mark type on tha
 
 **Difficulty calibration:** fit 2PL IRT across all models; report items by difficulty band; keep a frontier slice where ≤2 models succeed.
 
-### 3.9 `eval/`: model runner (extend `pilot/run_models.py`)
+### 3.9 `eval/`: model runner (extend `research/pilots/run_models.py`)
 - **Providers:** OpenAI-compatible (OpenRouter, organiser, Ollama), **Bedrock Converse** (done), native Anthropic and Gemini (optional).
 - **Protocol (versioned):** temperature 0; one call per document containing all its questions (5× cheaper; validated in pilot 5); fixed system prompt; JSON answers `{id, answer, confidence}`; tolerant parser (fixed after Nova returned a different shape). A *per-question mode* is kept for an ablation on a subset (does batching change accuracy?).
 - **Cache** keyed by sha256(model, prompt version, image hashes, questions) → re-runs are free and the results are reproducible.

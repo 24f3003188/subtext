@@ -29,7 +29,7 @@ from subtext.questions.templates import make_questions
 from subtext.render.pages import render_claim
 from subtext.rules.solver import load_pack
 from subtext.spec.models import MarkKind
-from subtext.spec.sampler import VariantKnobs, sample_claim_family
+from subtext.spec.sampler import FamilyKnobs, VariantKnobs, sample_claim_family
 from subtext.validate import gates as G
 
 VERSION = "0.1.0"
@@ -48,13 +48,30 @@ class RunConfig:
     image_quality: int = 88
     on_g4_fail: str = "relabel"  # relabel | drop
     workers: int = 4
+    family_knobs: dict = field(default_factory=dict)  # FamilyKnobs overrides: min_lines, max_lines, return_rate...
+    variant_knobs: dict = field(default_factory=dict)  # VariantKnobs overrides: correction_rate, p_injury...
     raw: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: str | Path) -> RunConfig:
-        d = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        return cls.from_dict(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
+
+    @classmethod
+    def from_dict(cls, d: dict) -> RunConfig:
         known = {k: d[k] for k in cls.__dataclass_fields__ if k in d and k != "raw"}
         return cls(**known, raw=d)
+
+    def resolved(self) -> dict:
+        """Every setting that affects the output, so a run can be reproduced exactly from its manifest."""
+        from dataclasses import asdict
+
+        from subtext.spec.sampler import FamilyKnobs
+
+        d = {k: v for k, v in asdict(self).items() if k not in ("raw", "workers")}
+        d["family_knobs"] = asdict(FamilyKnobs(**self.family_knobs))
+        d["family_knobs"]["stay_days"] = list(d["family_knobs"]["stay_days"])
+        d["variant_knobs"] = {k: v for k, v in asdict(VariantKnobs(**self.variant_knobs)).items() if k != "mark_mix"}
+        return d
 
 
 def derive(*parts) -> int:
@@ -93,8 +110,16 @@ def build_file(cfg: RunConfig, fi: int, vi: int, out: Path) -> dict:
     pack_id = _pack_for(cfg, fi)
     pack = load_pack(pack_id)
     mix = {MarkKind(k): v for k, v in cfg.mark_mix[pack_id].items()}
+    fk = dict(cfg.family_knobs)
+    if "stay_days" in fk:
+        fk["stay_days"] = tuple(fk["stay_days"])
     cfs = sample_claim_family(  # cheap (no rendering) and deterministic, so each worker re-derives the family
-        fid, derive(cfg.seed, "family", fi), cfg.variants, vknobs=VariantKnobs(mark_mix=mix), pack=pack_id
+        fid,
+        derive(cfg.seed, "family", fi),
+        cfg.variants,
+        fknobs=FamilyKnobs(**fk),
+        vknobs=VariantKnobs(mark_mix=mix, **cfg.variant_knobs),
+        pack=pack_id,
     )
     cf = cfs[vi]
     file_id = f"{fid}-{cf.variant.vid}"
@@ -228,7 +253,7 @@ def generate(cfg: RunConfig, out: Path, workers: int | None = None, progress=pri
         "git": _git_sha(),
         "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "seconds": round(time.time() - t0, 1),
-        "config": cfg.raw,
+        "config": cfg.resolved(),
         "pack_sha": {p: load_pack(p).sha for p in packs},
         "counts": {
             "families": cfg.families,

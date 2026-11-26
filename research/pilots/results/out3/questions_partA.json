@@ -1,0 +1,218 @@
+[
+ {
+  "id": "q000",
+  "images": [
+   "file01_p1.jpg",
+   "file01_p2.jpg",
+   "file01_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1 to the itemised bill, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q001",
+  "images": [
+   "file01_p1.jpg",
+   "file01_p2.jpg",
+   "file01_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1, list the bill item numbers that are disallowed."
+ },
+ {
+  "id": "q002",
+  "images": [
+   "file01_p1.jpg",
+   "file01_p2.jpg",
+   "file01_p3.jpg"
+  ],
+  "question": "Following the cashless rules on page 1, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q003",
+  "images": [
+   "file02_p1.jpg",
+   "file02_p2.jpg",
+   "file02_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1 to the itemised bill, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q004",
+  "images": [
+   "file02_p1.jpg",
+   "file02_p2.jpg",
+   "file02_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1, list the bill item numbers that are disallowed."
+ },
+ {
+  "id": "q005",
+  "images": [
+   "file02_p1.jpg",
+   "file02_p2.jpg",
+   "file02_p3.jpg"
+  ],
+  "question": "Following the cashless rules on page 1, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q006",
+  "images": [
+   "file03_p1.jpg",
+   "file03_p2.jpg",
+   "file03_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1 to the itemised bill, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q007",
+  "images": [
+   "file03_p1.jpg",
+   "file03_p2.jpg",
+   "file03_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1, list the bill item numbers that are disallowed."
+ },
+ {
+  "id": "q008",
+  "images": [
+   "file03_p1.jpg",
+   "file03_p2.jpg",
+   "file03_p3.jpg"
+  ],
+  "question": "Following the cashless rules on page 1, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q009",
+  "images": [
+   "file04_p1.jpg",
+   "file04_p2.jpg",
+   "file04_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1 to the itemised bill, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q010",
+  "images": [
+   "file04_p1.jpg",
+   "file04_p2.jpg",
+   "file04_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1, list the bill item numbers that are disallowed."
+ },
+ {
+  "id": "q011",
+  "images": [
+   "file04_p1.jpg",
+   "file04_p2.jpg",
+   "file04_p3.jpg"
+  ],
+  "question": "Following the cashless rules on page 1, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q012",
+  "images": [
+   "file05_p1.jpg",
+   "file05_p2.jpg",
+   "file05_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1 to the itemised bill, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q013",
+  "images": [
+   "file05_p1.jpg",
+   "file05_p2.jpg",
+   "file05_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1, list the bill item numbers that are disallowed."
+ },
+ {
+  "id": "q014",
+  "images": [
+   "file05_p1.jpg",
+   "file05_p2.jpg",
+   "file05_p3.jpg"
+  ],
+  "question": "Following the cashless rules on page 1, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q015",
+  "images": [
+   "file06_p1.jpg",
+   "file06_p2.jpg",
+   "file06_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1 to the itemised bill, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q016",
+  "images": [
+   "file06_p1.jpg",
+   "file06_p2.jpg",
+   "file06_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1, list the bill item numbers that are disallowed."
+ },
+ {
+  "id": "q017",
+  "images": [
+   "file06_p1.jpg",
+   "file06_p2.jpg",
+   "file06_p3.jpg"
+  ],
+  "question": "Following the cashless rules on page 1, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q018",
+  "images": [
+   "file07_p1.jpg",
+   "file07_p2.jpg",
+   "file07_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1 to the itemised bill, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q019",
+  "images": [
+   "file07_p1.jpg",
+   "file07_p2.jpg",
+   "file07_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1, list the bill item numbers that are disallowed."
+ },
+ {
+  "id": "q020",
+  "images": [
+   "file07_p1.jpg",
+   "file07_p2.jpg",
+   "file07_p3.jpg"
+  ],
+  "question": "Following the cashless rules on page 1, is this claim eligible for cashless processing? Answer Yes or No."
+ },
+ {
+  "id": "q021",
+  "images": [
+   "file08_p1.jpg",
+   "file08_p2.jpg",
+   "file08_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1 to the itemised bill, what is the total admissible amount in INR?"
+ },
+ {
+  "id": "q022",
+  "images": [
+   "file08_p1.jpg",
+   "file08_p2.jpg",
+   "file08_p3.jpg"
+  ],
+  "question": "Applying the TPA review legend on page 1, list the bill item numbers that are disallowed."
+ },
+ {
+  "id": "q023",
+  "images": [
+   "file08_p1.jpg",
+   "file08_p2.jpg",
+   "file08_p3.jpg"
+  ],
+  "question": "Following the cashless rules on page 1, is this claim eligible for cashless processing? Answer Yes or No."
+ }
+]

@@ -1,0 +1,182 @@
+[
+ {
+  "file": "file01",
+  "family": "F1",
+  "variant": "v3",
+  "pages": 6,
+  "lines": 37,
+  "min_mark_survival_pct": 6.54,
+  "answers": {
+   "total": "73463",
+   "disallowed": "1,2,11,14,24,25",
+   "cashless": "Yes",
+   "room": "3 or more beds per room",
+   "doa": "17/10/26"
+  }
+ },
+ {
+  "file": "file02",
+  "family": "F2",
+  "variant": "v2",
+  "pages": 6,
+  "lines": 35,
+  "min_mark_survival_pct": 6.49,
+  "answers": {
+   "total": "64457",
+   "disallowed": "5,9,10,13,16,24",
+   "cashless": "No",
+   "room": "Single occupancy",
+   "doa": "11/10/26"
+  }
+ },
+ {
+  "file": "file03",
+  "family": "F1",
+  "variant": "v1",
+  "pages": 6,
+  "lines": 37,
+  "min_mark_survival_pct": 6.65,
+  "answers": {
+   "total": "69216",
+   "disallowed": "4,7,10,14,21,23",
+   "cashless": "No",
+   "room": "Single occupancy",
+   "doa": "17/10/26"
+  }
+ },
+ {
+  "file": "file04",
+  "family": "F2",
+  "variant": "v3",
+  "pages": 6,
+  "lines": 35,
+  "min_mark_survival_pct": 6.12,
+  "answers": {
+   "total": "73834",
+   "disallowed": "2,4,9,14,17,29",
+   "cashless": "Yes",
+   "room": "Twin sharing",
+   "doa": "11/10/26"
+  }
+ },
+ {
+  "file": "file05",
+  "family": "F3",
+  "variant": "v3",
+  "pages": 6,
+  "lines": 40,
+  "min_mark_survival_pct": 6.74,
+  "answers": {
+   "total": "111226",
+   "disallowed": "8,16,19,24,29,38",
+   "cashless": "Yes",
+   "room": "3 or more beds per room",
+   "doa": "06/10/26"
+  }
+ },
+ {
+  "file": "file06",
+  "family": "F2",
+  "variant": "v1",
+  "pages": 6,
+  "lines": 35,
+  "min_mark_survival_pct": 6.37,
+  "answers": {
+   "total": "70487",
+   "disallowed": "13,22,23,27,31,32",
+   "cashless": "No",
+   "room": "Twin sharing",
+   "doa": "11/10/26"
+  }
+ },
+ {
+  "file": "file07",
+  "family": "F1",
+  "variant": "v2",
+  "pages": 6,
+  "lines": 37,
+  "min_mark_survival_pct": 6.07,
+  "answers": {
+   "total": "62621",
+   "disallowed": "2,5,7,10,29,37",
+   "cashless": "Yes",
+   "room": "Twin sharing",
+   "doa": "17/10/26"
+  }
+ },
+ {
+  "file": "file08",
+  "family": "F1",
+  "variant": "v4",
+  "pages": 6,
+  "lines": 37,
+  "min_mark_survival_pct": 6.49,
+  "answers": {
+   "total": "65937",
+   "disallowed": "6,17,18,24,25,37",
+   "cashless": "No",
+   "room": "Twin sharing",
+   "doa": "17/10/26"
+  }
+ },
+ {
+  "file": "file09",
+  "family": "F3",
+  "variant": "v2",
+  "pages": 6,
+  "lines": 40,
+  "min_mark_survival_pct": 6.23,
+  "answers": {
+   "total": "78387",
+   "disallowed": "4,22,28,29,32,40",
+   "cashless": "No",
+   "room": "Twin sharing",
+   "doa": "06/10/26"
+  }
+ },
+ {
+  "file": "file10",
+  "family": "F3",
+  "variant": "v4",
+  "pages": 6,
+  "lines": 40,
+  "min_mark_survival_pct": 7.0,
+  "answers": {
+   "total": "91534",
+   "disallowed": "1,6,10,15,27,34",
+   "cashless": "No",
+   "room": "3 or more beds per room",
+   "doa": "06/10/26"
+  }
+ },
+ {
+  "file": "file11",
+  "family": "F3",
+  "variant": "v1",
+  "pages": 6,
+  "lines": 40,
+  "min_mark_survival_pct": 6.58,
+  "answers": {
+   "total": "91924",
+   "disallowed": "4,33,35,36,38,40",
+   "cashless": "No",
+   "room": "Single occupancy",
+   "doa": "06/10/26"
+  }
+ },
+ {
+  "file": "file12",
+  "family": "F2",
+  "variant": "v4",
+  "pages": 6,
+  "lines": 35,
+  "min_mark_survival_pct": 6.58,
+  "answers": {
+   "total": "46760",
+   "disallowed": "3,5,7,12,15,28",
+   "cashless": "No",
+   "room": "Twin sharing",
+   "doa": "11/10/26"
+  }
+ }
+]

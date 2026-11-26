@@ -1,0 +1,352 @@
+[
+ {
+  "pair": "P1",
+  "channel": "C1 mark",
+  "reasoning": "R1 read",
+  "clean_text_equal": false,
+  "clean_text_sim": 0.9747,
+  "clean_diff": [
+   [
+    "a ves",
+    "oo yes x"
+   ]
+  ],
+  "clean_evidence": 3.35,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.9756,
+  "fax_diff": [
+   [
+    "i",
+    "1"
+   ],
+   [
+    "0 ne",
+    "ff no"
+   ]
+  ],
+  "fax_evidence": 3.34
+ },
+ {
+  "pair": "P2",
+  "channel": "C1 mark",
+  "reasoning": "R2 bind(set)",
+  "clean_text_equal": false,
+  "clean_text_sim": 0.9531,
+  "clean_diff": [
+   [
+    "",
+    "cd dental "
+   ],
+   [
+    "dental 1 ",
+    ""
+   ]
+  ],
+  "clean_evidence": 0.59,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.9755,
+  "fax_diff": [
+   [
+    "w",
+    "ll"
+   ],
+   [
+    "i",
+    "t"
+   ],
+   [
+    "c",
+    "ff"
+   ]
+  ],
+  "fax_evidence": 0.59
+ },
+ {
+  "pair": "P3",
+  "channel": "C1 mark",
+  "reasoning": "R4 rule",
+  "clean_text_equal": false,
+  "clean_text_sim": 0.9208,
+  "clean_diff": [
+   [
+    "",
+    "a consent to recei"
+   ],
+   [
+    "if consent to receiv",
+    ""
+   ]
+  ],
+  "clean_evidence": 16.57,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.859,
+  "fax_diff": [
+   [
+    "ingtnath",
+    "fngtracti"
+   ],
+   [
+    "sasechor",
+    "aeachon"
+   ],
+   [
+    "otdstae coast lf",
+    "ecbbie chet"
+   ],
+   [
+    "i",
+    "a"
+   ]
+  ],
+  "fax_evidence": 15.72
+ },
+ {
+  "pair": "P4",
+  "channel": "C2 edit",
+  "reasoning": "R3 aggregate",
+  "clean_text_equal": false,
+  "clean_text_sim": 0.8333,
+  "clean_diff": [
+   [
+    "amr bese ",
+    "mri scan - lumbar 7,"
+   ],
+   [
+    " tm iii iii eb",
+    "00"
+   ],
+   [
+    "physiotherapy x4",
+    "-physietherapy9"
+   ],
+   [
+    "200",
+    " 26"
+   ]
+  ],
+  "clean_evidence": 4.42,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.8257,
+  "fax_diff": [
+   [
+    "",
+    "mri scan - lum"
+   ],
+   [
+    "else",
+    ""
+   ],
+   [
+    "ae",
+    ""
+   ],
+   [
+    "teat eg ",
+    "780"
+   ]
+  ],
+  "fax_evidence": 4.52
+ },
+ {
+  "pair": "P5",
+  "channel": "C2 edit",
+  "reasoning": "R4 rule",
+  "clean_text_equal": false,
+  "clean_text_sim": 0.9593,
+  "clean_diff": [
+   [
+    "-",
+    ""
+   ],
+   [
+    ".",
+    ","
+   ],
+   [
+    "-",
+    ""
+   ],
+   [
+    "41,4",
+    "ala"
+   ]
+  ],
+  "clean_evidence": 4.08,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.9504,
+  "fax_diff": [
+   [
+    "",
+    "v"
+   ],
+   [
+    "d",
+    ""
+   ],
+   [
+    "f",
+    "42 200 "
+   ],
+   [
+    " sa",
+    "e"
+   ]
+  ],
+  "fax_evidence": 5.05
+ },
+ {
+  "pair": "P6",
+  "channel": "C3 overlay",
+  "reasoning": "R2 bind",
+  "clean_text_equal": true,
+  "clean_text_sim": 1.0,
+  "clean_evidence": 12.6,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.8987,
+  "fax_diff": [
+   [
+    "et",
+    "ol"
+   ],
+   [
+    "h",
+    "t"
+   ],
+   [
+    "rp",
+    "y"
+   ],
+   [
+    "n",
+    "d"
+   ]
+  ],
+  "fax_evidence": 8.49
+ },
+ {
+  "pair": "P7",
+  "channel": "C3 overlay",
+  "reasoning": "R1 read",
+  "clean_text_equal": false,
+  "clean_text_sim": 0.9667,
+  "clean_diff": [
+   [
+    " a a. aas",
+    ":"
+   ]
+  ],
+  "clean_evidence": 8.03,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.88,
+  "fax_diff": [
+   [
+    "mant p",
+    "ri"
+   ],
+   [
+    "abray",
+    "t"
+   ],
+   [
+    "",
+    ". 329"
+   ],
+   [
+    "4 ",
+    ""
+   ]
+  ],
+  "fax_evidence": 8.65
+ },
+ {
+  "pair": "P8",
+  "channel": "C4 binding",
+  "reasoning": "R2 bind",
+  "clean_text_equal": false,
+  "clean_text_sim": 0.8861,
+  "clean_diff": [
+   [
+    "",
+    "oo hypertension oo thyroid "
+   ],
+   [
+    "hypertension oo thyroid oo ",
+    ""
+   ]
+  ],
+  "clean_evidence": 0.89,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.9774,
+  "fax_diff": [
+   [
+    "va",
+    "oo"
+   ],
+   [
+    "n",
+    "r"
+   ],
+   [
+    "ci",
+    "a"
+   ]
+  ],
+  "fax_evidence": 0.89
+ },
+ {
+  "pair": "P9",
+  "channel": "C4 encoding",
+  "reasoning": "R2 bind",
+  "clean_text_equal": false,
+  "clean_text_sim": 0.8924,
+  "clean_diff": [
+   [
+    "a",
+    "tx-1042 fuel station 21 3,100"
+   ],
+   [
+    "tx-1044 cafe aroma 460",
+    "ese"
+   ]
+  ],
+  "clean_evidence": 47.84,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.8311,
+  "fax_diff": [
+   [
+    "fr 108",
+    "ts-104"
+   ],
+   [
+    "l stabon 27",
+    "i slaton 2"
+   ],
+   [
+    ".1",
+    "4"
+   ],
+   [
+    "r ada gate arts 40",
+    "x. 1044, cafe aroma 46"
+   ]
+  ],
+  "fax_evidence": 0.63
+ },
+ {
+  "pair": "P10",
+  "channel": "C5 quantity",
+  "reasoning": "R1 read",
+  "clean_text_equal": true,
+  "clean_text_sim": 1.0,
+  "clean_evidence": 57.03,
+  "fax_text_equal": false,
+  "fax_text_sim": 0.9651,
+  "fax_diff": [
+   [
+    "thi",
+    "ull"
+   ]
+  ],
+  "fax_evidence": 56.51
+ }
+]
