@@ -1,0 +1,490 @@
+{
+ "family": {
+  "fid": "F07",
+  "seed": 1011198265,
+  "insurer": "Nirmal General Insurance",
+  "policy_no": "1883/480512/00/36",
+  "policy_start": "2026-01-21",
+  "policy_end": "2027-01-20",
+  "patient": {
+   "name": "Gurpreet Singh",
+   "sex": "M",
+   "age": 32
+  },
+  "hospital": {
+   "name": "Kaveri Lifeline Hospital",
+   "city_line": "8 Ring Road, Mysuru 570023",
+   "regn": "CE/2020/1584",
+   "hospital_id": "HSP-82743"
+  },
+  "doctor": "Dr. S. Patil",
+  "doa": "2026-10-17",
+  "dod": "2026-10-21",
+  "ip_no": "IP/26/19883",
+  "bill_no": "IPB/525753",
+  "lines": [
+   {
+    "sl": 1,
+    "date": "2026-10-17",
+    "code": "103001",
+    "particulars": "RMO charges",
+    "rate": 675,
+    "nos": 4,
+    "head": 1
+   },
+   {
+    "sl": 2,
+    "date": "2026-10-17",
+    "code": "102001",
+    "particulars": "Nursing charges",
+    "rate": 1165,
+    "nos": 4,
+    "head": 1
+   },
+   {
+    "sl": 3,
+    "date": "2026-10-17",
+    "code": "101001",
+    "particulars": "Semi-private room charges",
+    "rate": 2995,
+    "nos": 4,
+    "head": 1
+   },
+   {
+    "sl": 4,
+    "date": "2026-10-18",
+    "code": "202001",
+    "particulars": "Ventilator / monitor charges",
+    "rate": 1990,
+    "nos": 2,
+    "head": 2
+   },
+   {
+    "sl": 5,
+    "date": "2026-10-19",
+    "code": "201001",
+    "particulars": "ICU bed charges",
+    "rate": 7300,
+    "nos": 2,
+    "head": 2
+   },
+   {
+    "sl": 6,
+    "date": "2026-10-19",
+    "code": "301001",
+    "particulars": "OT charges - major",
+    "rate": 16125,
+    "nos": 1,
+    "head": 3
+   },
+   {
+    "sl": 7,
+    "date": "2026-10-20",
+    "code": "302001",
+    "particulars": "Anaesthesia gases & OT consumables",
+    "rate": 3750,
+    "nos": 1,
+    "head": 3
+   },
+   {
+    "sl": 8,
+    "date": "2026-10-17",
+    "code": "401001",
+    "particulars": "Inj. Ceftriaxone 1g",
+    "rate": 125,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 9,
+    "date": "2026-10-18",
+    "code": "401001",
+    "particulars": "Inj. Ceftriaxone 1g",
+    "rate": 125,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 10,
+    "date": "2026-10-18",
+    "code": "401002",
+    "particulars": "Inj. Pantoprazole 40mg",
+    "rate": 90,
+    "nos": 2,
+    "head": 4
+   },
+   {
+    "sl": 11,
+    "date": "2026-10-19",
+    "code": "401002",
+    "particulars": "Inj. Pantoprazole 40mg",
+    "rate": 90,
+    "nos": 2,
+    "head": 4
+   },
+   {
+    "sl": 12,
+    "date": "2026-10-17",
+    "code": "402002",
+    "particulars": "Face masks",
+    "rate": 11,
+    "nos": 6,
+    "head": 4
+   },
+   {
+    "sl": 13,
+    "date": "2026-10-18",
+    "code": "402002",
+    "particulars": "Face masks",
+    "rate": 11,
+    "nos": 6,
+    "head": 4
+   },
+   {
+    "sl": 14,
+    "date": "2026-10-20",
+    "code": "402002",
+    "particulars": "Face masks",
+    "rate": 11,
+    "nos": 6,
+    "head": 4
+   },
+   {
+    "sl": 15,
+    "date": "2026-10-18",
+    "code": "401006",
+    "particulars": "Ringer lactate 500ml",
+    "rate": 83,
+    "nos": 2,
+    "head": 4
+   },
+   {
+    "sl": 16,
+    "date": "2026-10-19",
+    "code": "401006",
+    "particulars": "Ringer lactate 500ml",
+    "rate": 83,
+    "nos": 2,
+    "head": 4
+   },
+   {
+    "sl": 17,
+    "date": "2026-10-20",
+    "code": "401006",
+    "particulars": "Ringer lactate 500ml - return",
+    "rate": 83,
+    "nos": -1,
+    "head": 4
+   },
+   {
+    "sl": 18,
+    "date": "2026-10-17",
+    "code": "401005",
+    "particulars": "Normal saline 500ml",
+    "rate": 87,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 19,
+    "date": "2026-10-19",
+    "code": "401005",
+    "particulars": "Normal saline 500ml",
+    "rate": 87,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 20,
+    "date": "2026-10-20",
+    "code": "401005",
+    "particulars": "Normal saline 500ml",
+    "rate": 87,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 21,
+    "date": "2026-10-19",
+    "code": "401004",
+    "particulars": "Inj. Ondansetron 4mg",
+    "rate": 31,
+    "nos": 4,
+    "head": 4
+   },
+   {
+    "sl": 22,
+    "date": "2026-10-18",
+    "code": "401007",
+    "particulars": "Inj. Enoxaparin 40mg",
+    "rate": 545,
+    "nos": 6,
+    "head": 4
+   },
+   {
+    "sl": 23,
+    "date": "2026-10-18",
+    "code": "402001",
+    "particulars": "Surgical gloves (pair)",
+    "rate": 39,
+    "nos": 9,
+    "head": 4
+   },
+   {
+    "sl": 24,
+    "date": "2026-10-19",
+    "code": "402001",
+    "particulars": "Surgical gloves (pair)",
+    "rate": 39,
+    "nos": 9,
+    "head": 4
+   },
+   {
+    "sl": 25,
+    "date": "2026-10-20",
+    "code": "402001",
+    "particulars": "Surgical gloves (pair)",
+    "rate": 39,
+    "nos": 9,
+    "head": 4
+   },
+   {
+    "sl": 26,
+    "date": "2026-10-18",
+    "code": "504001",
+    "particulars": "Physiotherapy session",
+    "rate": 555,
+    "nos": 4,
+    "head": 5
+   },
+   {
+    "sl": 27,
+    "date": "2026-10-20",
+    "code": "503001",
+    "particulars": "Consultant visit",
+    "rate": 1140,
+    "nos": 6,
+    "head": 5
+   },
+   {
+    "sl": 28,
+    "date": "2026-10-19",
+    "code": "502001",
+    "particulars": "Anaesthetist fee",
+    "rate": 11425,
+    "nos": 1,
+    "head": 5
+   },
+   {
+    "sl": 29,
+    "date": "2026-10-17",
+    "code": "602001",
+    "particulars": "X-ray chest PA",
+    "rate": 700,
+    "nos": 1,
+    "head": 6
+   },
+   {
+    "sl": 30,
+    "date": "2026-10-20",
+    "code": "602002",
+    "particulars": "MRI lumbar spine",
+    "rate": 8880,
+    "nos": 1,
+    "head": 6
+   },
+   {
+    "sl": 31,
+    "date": "2026-10-20",
+    "code": "601002",
+    "particulars": "Liver function test",
+    "rate": 965,
+    "nos": 1,
+    "head": 6
+   },
+   {
+    "sl": 32,
+    "date": "2026-10-18",
+    "code": "603001",
+    "particulars": "ECG",
+    "rate": 350,
+    "nos": 1,
+    "head": 6
+   },
+   {
+    "sl": 33,
+    "date": "2026-10-17",
+    "code": "601003",
+    "particulars": "Kidney function test",
+    "rate": 985,
+    "nos": 1,
+    "head": 6
+   },
+   {
+    "sl": 34,
+    "date": "2026-10-20",
+    "code": "701001",
+    "particulars": "Ambulance - pickup",
+    "rate": 2105,
+    "nos": 1,
+    "head": 7
+   },
+   {
+    "sl": 35,
+    "date": "2026-10-19",
+    "code": "801001",
+    "particulars": "Admission kit",
+    "rate": 1090,
+    "nos": 1,
+    "head": 8
+   },
+   {
+    "sl": 36,
+    "date": "2026-10-20",
+    "code": "803001",
+    "particulars": "Toiletries kit",
+    "rate": 240,
+    "nos": 1,
+    "head": 8
+   },
+   {
+    "sl": 37,
+    "date": "2026-10-19",
+    "code": "802001",
+    "particulars": "Attendant food",
+    "rate": 445,
+    "nos": 6,
+    "head": 8
+   }
+  ],
+  "claimed_written": 103135,
+  "summary_misprint": null,
+  "pharmacy": [
+   {
+    "name": "Cap. Mox 500",
+    "qty": 5,
+    "rate": 8
+   },
+   {
+    "name": "Tab. Ecosprin 75",
+    "qty": 10,
+    "rate": 1
+   },
+   {
+    "name": "Tab. Dolo 650",
+    "qty": 30,
+    "rate": 2
+   },
+   {
+    "name": "Tab. Zerodol SP",
+    "qty": 5,
+    "rate": 12
+   },
+   {
+    "name": "Tab. Pantocid 40",
+    "qty": 10,
+    "rate": 10
+   },
+   {
+    "name": "Tab. Shelcal 500",
+    "qty": 10,
+    "rate": 9
+   },
+   {
+    "name": "Tab. Augmentin 625",
+    "qty": 20,
+    "rate": 18
+   },
+   {
+    "name": "Crepe bandage 10cm",
+    "qty": 2,
+    "rate": 123
+   }
+  ]
+ },
+ "variant": {
+  "fid": "F07",
+  "vid": "v4",
+  "seed": 1011206184,
+  "form": {
+   "other_ins": {
+    "value": "No",
+    "cancelled": []
+   },
+   "hosp_before": {
+    "value": "No",
+    "cancelled": []
+   },
+   "room": {
+    "value": "3 or more beds per room",
+    "cancelled": []
+   },
+   "cause": {
+    "value": "Injury",
+    "cancelled": []
+   },
+   "injury_cause": {
+    "value": "Road Traffic Accident",
+    "cancelled": []
+   },
+   "fir": {
+    "value": "No",
+    "cancelled": []
+   },
+   "hosp_type": {
+    "value": "Network",
+    "cancelled": []
+   }
+  },
+  "insured_signed": true,
+  "witness_signed": false,
+  "docs_ticked": [
+   "Claim form duly signed",
+   "Copy of the claim intimation",
+   "Doctor's Prescriptions",
+   "Hospital Main Bill",
+   "Pharmacy Bill"
+  ],
+  "bill_marks": {
+   "3": [
+    "strike"
+   ],
+   "27": [
+    "x_margin"
+   ],
+   "19": [
+    "circle_query"
+   ],
+   "31": [
+    "strike"
+   ],
+   "33": [
+    "circle_query"
+   ],
+   "25": [
+    "stamp_nonpayable"
+   ],
+   "2": [
+    "nme"
+   ],
+   "20": [
+    "x_margin"
+   ],
+   "18": [
+    "underline"
+   ]
+  },
+  "pharmacy_marks": {
+   "6": [
+    "stamp_nonpayable"
+   ],
+   "8": [
+    "stamp_nonpayable"
+   ]
+  },
+  "mark_style": {
+   "19": "pencil",
+   "31": "partial"
+  }
+ }
+}

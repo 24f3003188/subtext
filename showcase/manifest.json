@@ -1,0 +1,225 @@
+{
+ "run": "showcase",
+ "generator_version": "0.1.0",
+ "git": "9e386f1",
+ "created": "2026-11-26T18:52:39",
+ "seconds": 507.4,
+ "config": {
+  "run_name": "showcase",
+  "seed": 20261206,
+  "families": 16,
+  "variants": 4,
+  "packs": [
+   {
+    "id": "tpa_std",
+    "weight": 2
+   },
+   {
+    "id": "tpa_alt",
+    "weight": 1
+   },
+   {
+    "id": "tpa_roomcap",
+    "weight": 1
+   }
+  ],
+  "mark_mix": {
+   "tpa_std": {
+    "strike": 2,
+    "stamp_nonpayable": 2,
+    "nme": 2,
+    "valid_reinstate": 1,
+    "underline": 2
+   },
+   "tpa_roomcap": {
+    "strike": 2,
+    "stamp_nonpayable": 2,
+    "nme": 1,
+    "valid_reinstate": 1,
+    "underline": 1
+   },
+   "tpa_alt": {
+    "x_margin": 2,
+    "stamp_nonpayable": 1,
+    "nme": 1,
+    "circle_query": 2,
+    "strike": 2,
+    "underline": 1
+   }
+  },
+  "templates": [
+   "total_admissible",
+   "disallowed_lines",
+   "queried_lines",
+   "cashless_eligible",
+   "cashless_failures",
+   "room_category",
+   "hospital_type",
+   "date_of_admission",
+   "claimed_amount",
+   "room_deduction",
+   "claimed_matches_bill",
+   "summary_mismatch_head",
+   "pharmacy_total",
+   "pharmacy_admissible"
+  ],
+  "captures": [
+   {
+    "profile": "clean",
+    "strength": 0.0
+   },
+   {
+    "profile": "phone",
+    "strength": 1.0
+   },
+   {
+    "profile": "fold",
+    "strength": 1.0
+   },
+   {
+    "profile": "lowlight",
+    "strength": 1.0
+   },
+   {
+    "profile": "crop",
+    "strength": 1.0
+   }
+  ],
+  "image_quality": 88,
+  "on_g4_fail": "relabel",
+  "family_knobs": {
+   "min_lines": 30,
+   "max_lines": 48,
+   "return_rate": 0.18,
+   "stay_days": [
+    3,
+    5
+   ],
+   "p_claimed_mismatch": 0.35,
+   "p_summary_mismatch": 0.35,
+   "p_pharmacy": 0.75
+  },
+  "variant_knobs": {
+   "correction_rate": 0.0,
+   "insured_sign_rate": 0.75,
+   "p_injury": 0.35,
+   "p_network": 0.6,
+   "pharmacy_marks": 2,
+   "pencil_rate": 0.12,
+   "partial_strike_rate": 0.15,
+   "faded_stamp_rate": 0.15
+  }
+ },
+ "pack_sha": {
+  "tpa_alt": "fff3597cbe47",
+  "tpa_roomcap": "d76bc1f8c4c4",
+  "tpa_std": "a3bad0275d3b"
+ },
+ "counts": {
+  "families": 16,
+  "files": 64,
+  "tasks": 3840,
+  "relabelled": 167,
+  "by_template": {
+   "total_admissible": 320,
+   "disallowed_lines": 320,
+   "cashless_eligible": 320,
+   "cashless_failures": 320,
+   "room_category": 320,
+   "hospital_type": 320,
+   "date_of_admission": 320,
+   "claimed_amount": 320,
+   "claimed_matches_bill": 320,
+   "summary_mismatch_head": 320,
+   "pharmacy_total": 260,
+   "pharmacy_admissible": 260,
+   "room_deduction": 80,
+   "queried_lines": 40
+  },
+  "by_capture": {
+   "clean0.0": 768,
+   "phone1.0": 768,
+   "fold1.0": 768,
+   "lowlight1.0": 768,
+   "crop1.0": 768
+  },
+  "by_answer_type": {
+   "number": 1240,
+   "set": 680,
+   "bool": 640,
+   "enum": 960,
+   "date": 320
+  }
+ },
+ "gates": {
+  "G3_pass": 16,
+  "G1_pass": 64,
+  "G2_pass": 64,
+  "files": 64,
+  "G4_pass": 3673,
+  "G4_fail": 167
+ },
+ "G5_necessity": {
+  "cashless_eligible": {
+   "n": 320,
+   "printed_only_acc": 0.5469
+  },
+  "cashless_failures": {
+   "n": 320,
+   "printed_only_acc": 0.0625
+  },
+  "claimed_amount": {
+   "n": 316,
+   "printed_only_acc": 1.0
+  },
+  "claimed_matches_bill": {
+   "n": 316,
+   "printed_only_acc": 1.0
+  },
+  "date_of_admission": {
+   "n": 320,
+   "printed_only_acc": 1.0
+  },
+  "disallowed_lines": {
+   "n": 263,
+   "printed_only_acc": 0.0
+  },
+  "hospital_type": {
+   "n": 320,
+   "printed_only_acc": 0.0
+  },
+  "pharmacy_admissible": {
+   "n": 234,
+   "printed_only_acc": 0.0
+  },
+  "pharmacy_total": {
+   "n": 260,
+   "printed_only_acc": 1.0
+  },
+  "queried_lines": {
+   "n": 33,
+   "printed_only_acc": 0.0
+  },
+  "room_category": {
+   "n": 320,
+   "printed_only_acc": 0.0
+  },
+  "room_deduction": {
+   "n": 68,
+   "printed_only_acc": 0.3676
+  },
+  "summary_mismatch_head": {
+   "n": 320,
+   "printed_only_acc": 1.0
+  },
+  "total_admissible": {
+   "n": 263,
+   "printed_only_acc": 0.0
+  },
+  "_all": {
+   "n": 3673,
+   "printed_only_acc": 0.477
+  }
+ },
+ "log": []
+}

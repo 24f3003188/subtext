@@ -1,0 +1,2050 @@
+{
+ "claude-haiku-5.5": {
+  "answered": 1560,
+  "item": {
+   "n": 1560,
+   "acc": 0.8333,
+   "ci95": [
+    0.8005,
+    0.8642
+   ]
+  },
+  "worst_case": {
+   "n": 600,
+   "acc": 0.73,
+   "by_capture": {
+    "clean0": {
+     "n": 120,
+     "acc": 0.975
+    },
+    "crop1": {
+     "n": 120,
+     "acc": 0.6583
+    },
+    "fold1": {
+     "n": 120,
+     "acc": 0.6417
+    },
+    "lowlight1": {
+     "n": 120,
+     "acc": 0.7583
+    },
+    "phone1": {
+     "n": 120,
+     "acc": 0.6167
+    }
+   },
+   "by_template": {
+    "cashless_eligible": {
+     "n": 50,
+     "acc": 0.92
+    },
+    "cashless_failures": {
+     "n": 50,
+     "acc": 0.92
+    },
+    "claimed_amount": {
+     "n": 50,
+     "acc": 0.88
+    },
+    "claimed_matches_bill": {
+     "n": 50,
+     "acc": 0.88
+    },
+    "date_of_admission": {
+     "n": 50,
+     "acc": 0.92
+    },
+    "disallowed_lines": {
+     "n": 50,
+     "acc": 0.32
+    },
+    "hospital_type": {
+     "n": 50,
+     "acc": 0.92
+    },
+    "pharmacy_admissible": {
+     "n": 40,
+     "acc": 0.65
+    },
+    "pharmacy_total": {
+     "n": 40,
+     "acc": 0.85
+    },
+    "queried_lines": {
+     "n": 5,
+     "acc": 0.2
+    },
+    "room_category": {
+     "n": 50,
+     "acc": 0.92
+    },
+    "room_deduction": {
+     "n": 15,
+     "acc": 0.2667
+    },
+    "summary_mismatch_head": {
+     "n": 50,
+     "acc": 0.48
+    },
+    "total_admissible": {
+     "n": 50,
+     "acc": 0.3
+    }
+   }
+  },
+  "by_template": {
+   "cashless_eligible": {
+    "n": 130,
+    "acc": 0.9692
+   },
+   "cashless_failures": {
+    "n": 130,
+    "acc": 0.9692
+   },
+   "claimed_amount": {
+    "n": 130,
+    "acc": 0.9538
+   },
+   "claimed_matches_bill": {
+    "n": 130,
+    "acc": 0.9538
+   },
+   "date_of_admission": {
+    "n": 130,
+    "acc": 0.9692
+   },
+   "disallowed_lines": {
+    "n": 130,
+    "acc": 0.5077
+   },
+   "hospital_type": {
+    "n": 130,
+    "acc": 0.9692
+   },
+   "pharmacy_admissible": {
+    "n": 105,
+    "acc": 0.7905
+   },
+   "pharmacy_total": {
+    "n": 105,
+    "acc": 0.9429
+   },
+   "queried_lines": {
+    "n": 15,
+    "acc": 0.4667
+   },
+   "room_category": {
+    "n": 130,
+    "acc": 0.9692
+   },
+   "room_deduction": {
+    "n": 35,
+    "acc": 0.5714
+   },
+   "summary_mismatch_head": {
+    "n": 130,
+    "acc": 0.6385
+   },
+   "total_admissible": {
+    "n": 130,
+    "acc": 0.4923
+   }
+  },
+  "by_capture": {
+   "clean0": {
+    "n": 312,
+    "acc": 0.9904
+   },
+   "crop1": {
+    "n": 312,
+    "acc": 0.7564
+   },
+   "fold1": {
+    "n": 312,
+    "acc": 0.7692
+   },
+   "lowlight1": {
+    "n": 312,
+    "acc": 0.8526
+   },
+   "phone1": {
+    "n": 312,
+    "acc": 0.7981
+   }
+  },
+  "by_channel": {
+   "C1": {
+    "n": 555,
+    "acc": 0.9441
+   },
+   "C2": {
+    "n": 365,
+    "acc": 0.5836
+   },
+   "C3": {
+    "n": 640,
+    "acc": 0.7375
+   },
+   "C4": {
+    "n": 310,
+    "acc": 0.5065
+   },
+   "H": {
+    "n": 600,
+    "acc": 0.9267
+   },
+   "T": {
+    "n": 260,
+    "acc": 0.7962
+   }
+  },
+  "by_reasoning": {
+   "R1": {
+    "n": 625,
+    "acc": 0.9616
+   },
+   "R2": {
+    "n": 145,
+    "acc": 0.5034
+   },
+   "R3": {
+    "n": 235,
+    "acc": 0.6255
+   },
+   "R4": {
+    "n": 295,
+    "acc": 0.922
+   },
+   "R5": {
+    "n": 260,
+    "acc": 0.7962
+   }
+  },
+  "verdicts": {
+   "wrong": 212,
+   "correct": 1300,
+   "format_error": 48
+  },
+  "set_mean_jaccard": 0.9301,
+  "abstention": {
+   "cannot_determine_items": 66,
+   "correct_abstentions": 3,
+   "false_abstentions": 0
+  },
+  "api_errors": 0,
+  "error_modes": {
+   "disallowed_lines": {
+    "mixed_line_errors": 25,
+    "over_read_some_lines": 10,
+    "missed_some_marks": 4
+   },
+   "queried_lines": {
+    "mixed_line_errors": 4
+   },
+   "room_deduction": {
+    "unexplained": 8,
+    "ignored_room_cap": 1,
+    "room_read_as_3": 1
+   },
+   "summary_mismatch_head": {
+    "consistency_check_failed": 43
+   },
+   "total_admissible": {
+    "unexplained": 38,
+    "arithmetic_error": 35,
+    "consistent_with_own_list": 7,
+    "mixed_line_errors": 2,
+    "over_read_some_lines": 1,
+    "missed_reinstatement": 1
+   }
+  },
+  "mark_recall": {
+   "circle_query": {
+    "all": {
+     "n": 22,
+     "recall": 0.8182
+    },
+    "clean0": {
+     "n": 6,
+     "recall": 1.0
+    },
+    "fold1": {
+     "n": 6,
+     "recall": 0.8333
+    },
+    "lowlight1": {
+     "n": 4,
+     "recall": 0.75
+    },
+    "phone1": {
+     "n": 6,
+     "recall": 0.6667
+    }
+   },
+   "nme": {
+    "all": {
+     "n": 174,
+     "recall": 0.8621
+    },
+    "clean0": {
+     "n": 42,
+     "recall": 0.9762
+    },
+    "crop1": {
+     "n": 10,
+     "recall": 0.9
+    },
+    "fold1": {
+     "n": 42,
+     "recall": 0.8333
+    },
+    "lowlight1": {
+     "n": 38,
+     "recall": 0.8947
+    },
+    "phone1": {
+     "n": 42,
+     "recall": 0.7381
+    }
+   },
+   "stamp_nonpayable": {
+    "all": {
+     "n": 205,
+     "recall": 0.9122
+    },
+    "clean0": {
+     "n": 49,
+     "recall": 1.0
+    },
+    "crop1": {
+     "n": 14,
+     "recall": 0.7857
+    },
+    "fold1": {
+     "n": 49,
+     "recall": 0.898
+    },
+    "lowlight1": {
+     "n": 44,
+     "recall": 0.9545
+    },
+    "phone1": {
+     "n": 49,
+     "recall": 0.8367
+    }
+   },
+   "strike": {
+    "all": {
+     "n": 194,
+     "recall": 0.9072
+    },
+    "clean0": {
+     "n": 46,
+     "recall": 1.0
+    },
+    "crop1": {
+     "n": 14,
+     "recall": 0.8571
+    },
+    "fold1": {
+     "n": 46,
+     "recall": 0.8913
+    },
+    "lowlight1": {
+     "n": 42,
+     "recall": 0.9048
+    },
+    "phone1": {
+     "n": 46,
+     "recall": 0.8478
+    }
+   },
+   "x_margin": {
+    "all": {
+     "n": 22,
+     "recall": 0.8182
+    },
+    "clean0": {
+     "n": 6,
+     "recall": 1.0
+    },
+    "fold1": {
+     "n": 6,
+     "recall": 0.8333
+    },
+    "lowlight1": {
+     "n": 4,
+     "recall": 0.75
+    },
+    "phone1": {
+     "n": 6,
+     "recall": 0.6667
+    }
+   }
+  }
+ },
+ "gpt-4.1-mini": {
+  "answered": 3840,
+  "item": {
+   "n": 3840,
+   "acc": 0.5891,
+   "ci95": [
+    0.5697,
+    0.6075
+   ]
+  },
+  "worst_case": {
+   "n": 960,
+   "acc": 0.4458,
+   "by_capture": {
+    "clean0": {
+     "n": 192,
+     "acc": 0.5208
+    },
+    "crop1": {
+     "n": 192,
+     "acc": 0.4115
+    },
+    "fold1": {
+     "n": 192,
+     "acc": 0.4375
+    },
+    "lowlight1": {
+     "n": 192,
+     "acc": 0.3958
+    },
+    "phone1": {
+     "n": 192,
+     "acc": 0.4635
+    }
+   },
+   "by_template": {
+    "cashless_eligible": {
+     "n": 80,
+     "acc": 0.1625
+    },
+    "cashless_failures": {
+     "n": 80,
+     "acc": 0.025
+    },
+    "claimed_amount": {
+     "n": 80,
+     "acc": 0.875
+    },
+    "claimed_matches_bill": {
+     "n": 80,
+     "acc": 0.9
+    },
+    "date_of_admission": {
+     "n": 80,
+     "acc": 0.9375
+    },
+    "disallowed_lines": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "hospital_type": {
+     "n": 80,
+     "acc": 1.0
+    },
+    "pharmacy_admissible": {
+     "n": 65,
+     "acc": 0.0
+    },
+    "pharmacy_total": {
+     "n": 65,
+     "acc": 0.4923
+    },
+    "queried_lines": {
+     "n": 10,
+     "acc": 0.0
+    },
+    "room_category": {
+     "n": 80,
+     "acc": 0.925
+    },
+    "room_deduction": {
+     "n": 20,
+     "acc": 0.0
+    },
+    "summary_mismatch_head": {
+     "n": 80,
+     "acc": 0.125
+    },
+    "total_admissible": {
+     "n": 80,
+     "acc": 0.0
+    }
+   }
+  },
+  "by_template": {
+   "cashless_eligible": {
+    "n": 320,
+    "acc": 0.6844
+   },
+   "cashless_failures": {
+    "n": 320,
+    "acc": 0.4094
+   },
+   "claimed_amount": {
+    "n": 320,
+    "acc": 0.9563
+   },
+   "claimed_matches_bill": {
+    "n": 320,
+    "acc": 0.9688
+   },
+   "date_of_admission": {
+    "n": 320,
+    "acc": 0.9844
+   },
+   "disallowed_lines": {
+    "n": 320,
+    "acc": 0.0
+   },
+   "hospital_type": {
+    "n": 320,
+    "acc": 1.0
+   },
+   "pharmacy_admissible": {
+    "n": 260,
+    "acc": 0.0423
+   },
+   "pharmacy_total": {
+    "n": 260,
+    "acc": 0.7346
+   },
+   "queried_lines": {
+    "n": 40,
+    "acc": 0.1
+   },
+   "room_category": {
+    "n": 320,
+    "acc": 0.9812
+   },
+   "room_deduction": {
+    "n": 80,
+    "acc": 0.2375
+   },
+   "summary_mismatch_head": {
+    "n": 320,
+    "acc": 0.3812
+   },
+   "total_admissible": {
+    "n": 320,
+    "acc": 0.0
+   }
+  },
+  "by_capture": {
+   "clean0": {
+    "n": 768,
+    "acc": 0.6276
+   },
+   "crop1": {
+    "n": 768,
+    "acc": 0.5703
+   },
+   "fold1": {
+    "n": 768,
+    "acc": 0.5833
+   },
+   "lowlight1": {
+    "n": 768,
+    "acc": 0.5638
+   },
+   "phone1": {
+    "n": 768,
+    "acc": 0.6003
+   }
+  },
+  "by_channel": {
+   "C1": {
+    "n": 1360,
+    "acc": 0.7375
+   },
+   "C2": {
+    "n": 900,
+    "acc": 0.0122
+   },
+   "C3": {
+    "n": 1580,
+    "acc": 0.231
+   },
+   "C4": {
+    "n": 760,
+    "acc": 0.0303
+   },
+   "H": {
+    "n": 1480,
+    "acc": 0.7655
+   },
+   "T": {
+    "n": 640,
+    "acc": 0.675
+   }
+  },
+  "by_reasoning": {
+   "R1": {
+    "n": 1540,
+    "acc": 0.939
+   },
+   "R2": {
+    "n": 360,
+    "acc": 0.0111
+   },
+   "R3": {
+    "n": 580,
+    "acc": 0.019
+   },
+   "R4": {
+    "n": 720,
+    "acc": 0.5125
+   },
+   "R5": {
+    "n": 640,
+    "acc": 0.675
+   }
+  },
+  "verdicts": {
+   "wrong": 1577,
+   "correct": 2262,
+   "format_error": 1
+  },
+  "set_mean_jaccard": 0.442,
+  "abstention": {
+   "cannot_determine_items": 167,
+   "correct_abstentions": 0,
+   "false_abstentions": 0
+  },
+  "api_errors": 0,
+  "error_modes": {
+   "cashless_eligible": {
+    "signature_misread": 100,
+    "network_misread": 99,
+    "fir_tick_misread": 4,
+    "witness_counted_as_insured": 2
+   },
+   "cashless_failures": {
+    "unexplained": 148,
+    "signature_misread": 38,
+    "witness_counted_as_insured": 10,
+    "network_misread": 3
+   },
+   "claimed_amount": {
+    "misread_handwriting": 10
+   },
+   "claimed_matches_bill": {
+    "consistency_check_failed": 6
+   },
+   "date_of_admission": {
+    "misread_handwriting": 5
+   },
+   "disallowed_lines": {
+    "mixed_line_errors": 222,
+    "missed_some_marks": 30,
+    "ignored_margin_x": 4,
+    "over_read_some_lines": 3,
+    "ignored_strikes": 3,
+    "ignored_nme": 1
+   },
+   "queried_lines": {
+    "mixed_line_errors": 17,
+    "missed_some_marks": 7,
+    "ignored_all_marks": 4,
+    "circle_as_disallow": 4,
+    "rows_shifted_down": 1
+   },
+   "room_category": {
+    "misread_tick": 6
+   },
+   "room_deduction": {
+    "ignored_room_cap": 31,
+    "room_read_as_3": 31,
+    "unexplained": 18,
+    "room_read_as_twin": 15
+   },
+   "summary_mismatch_head": {
+    "consistency_check_failed": 197
+   },
+   "total_admissible": {
+    "arithmetic_error": 263,
+    "unexplained": 148,
+    "ignored_all_marks": 108,
+    "mixed_line_errors": 4,
+    "missed_some_marks": 3
+   }
+  },
+  "mark_recall": {
+   "circle_query": {
+    "all": {
+     "n": 66,
+     "recall": 0.3939
+    },
+    "clean0": {
+     "n": 16,
+     "recall": 0.5625
+    },
+    "crop1": {
+     "n": 6,
+     "recall": 0.1667
+    },
+    "fold1": {
+     "n": 16,
+     "recall": 0.375
+    },
+    "lowlight1": {
+     "n": 12,
+     "recall": 0.4167
+    },
+    "phone1": {
+     "n": 16,
+     "recall": 0.3125
+    }
+   },
+   "nme": {
+    "all": {
+     "n": 425,
+     "recall": 0.32
+    },
+    "clean0": {
+     "n": 104,
+     "recall": 0.2981
+    },
+    "crop1": {
+     "n": 21,
+     "recall": 0.2857
+    },
+    "fold1": {
+     "n": 104,
+     "recall": 0.3462
+    },
+    "lowlight1": {
+     "n": 92,
+     "recall": 0.3804
+    },
+    "phone1": {
+     "n": 104,
+     "recall": 0.2692
+    }
+   },
+   "stamp_nonpayable": {
+    "all": {
+     "n": 493,
+     "recall": 0.7302
+    },
+    "clean0": {
+     "n": 120,
+     "recall": 0.9417
+    },
+    "crop1": {
+     "n": 27,
+     "recall": 0.6296
+    },
+    "fold1": {
+     "n": 120,
+     "recall": 0.65
+    },
+    "lowlight1": {
+     "n": 106,
+     "recall": 0.7075
+    },
+    "phone1": {
+     "n": 120,
+     "recall": 0.6417
+    }
+   },
+   "strike": {
+    "all": {
+     "n": 460,
+     "recall": 0.3261
+    },
+    "clean0": {
+     "n": 112,
+     "recall": 0.4732
+    },
+    "crop1": {
+     "n": 24,
+     "recall": 0.375
+    },
+    "fold1": {
+     "n": 112,
+     "recall": 0.2768
+    },
+    "lowlight1": {
+     "n": 100,
+     "recall": 0.26
+    },
+    "phone1": {
+     "n": 112,
+     "recall": 0.2768
+    }
+   },
+   "x_margin": {
+    "all": {
+     "n": 66,
+     "recall": 0.2121
+    },
+    "clean0": {
+     "n": 16,
+     "recall": 0.125
+    },
+    "crop1": {
+     "n": 6,
+     "recall": 0.0
+    },
+    "fold1": {
+     "n": 16,
+     "recall": 0.1875
+    },
+    "lowlight1": {
+     "n": 12,
+     "recall": 0.25
+    },
+    "phone1": {
+     "n": 16,
+     "recall": 0.375
+    }
+   }
+  }
+ },
+ "gpt-4.1": {
+  "answered": 3840,
+  "item": {
+   "n": 3840,
+   "acc": 0.613,
+   "ci95": [
+    0.5941,
+    0.6296
+   ]
+  },
+  "worst_case": {
+   "n": 960,
+   "acc": 0.4458,
+   "by_capture": {
+    "clean0": {
+     "n": 192,
+     "acc": 0.6042
+    },
+    "crop1": {
+     "n": 192,
+     "acc": 0.4062
+    },
+    "fold1": {
+     "n": 192,
+     "acc": 0.3906
+    },
+    "lowlight1": {
+     "n": 192,
+     "acc": 0.4219
+    },
+    "phone1": {
+     "n": 192,
+     "acc": 0.4062
+    }
+   },
+   "by_template": {
+    "cashless_eligible": {
+     "n": 80,
+     "acc": 0.4875
+    },
+    "cashless_failures": {
+     "n": 80,
+     "acc": 0.3125
+    },
+    "claimed_amount": {
+     "n": 80,
+     "acc": 0.9125
+    },
+    "claimed_matches_bill": {
+     "n": 80,
+     "acc": 0.8375
+    },
+    "date_of_admission": {
+     "n": 80,
+     "acc": 1.0
+    },
+    "disallowed_lines": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "hospital_type": {
+     "n": 80,
+     "acc": 0.625
+    },
+    "pharmacy_admissible": {
+     "n": 65,
+     "acc": 0.0
+    },
+    "pharmacy_total": {
+     "n": 65,
+     "acc": 0.4462
+    },
+    "queried_lines": {
+     "n": 10,
+     "acc": 0.0
+    },
+    "room_category": {
+     "n": 80,
+     "acc": 0.4
+    },
+    "room_deduction": {
+     "n": 20,
+     "acc": 0.0
+    },
+    "summary_mismatch_head": {
+     "n": 80,
+     "acc": 0.4125
+    },
+    "total_admissible": {
+     "n": 80,
+     "acc": 0.0
+    }
+   }
+  },
+  "by_template": {
+   "cashless_eligible": {
+    "n": 320,
+    "acc": 0.8375
+   },
+   "cashless_failures": {
+    "n": 320,
+    "acc": 0.7781
+   },
+   "claimed_amount": {
+    "n": 320,
+    "acc": 0.9625
+   },
+   "claimed_matches_bill": {
+    "n": 320,
+    "acc": 0.9062
+   },
+   "date_of_admission": {
+    "n": 320,
+    "acc": 1.0
+   },
+   "disallowed_lines": {
+    "n": 320,
+    "acc": 0.0
+   },
+   "hospital_type": {
+    "n": 320,
+    "acc": 0.8938
+   },
+   "pharmacy_admissible": {
+    "n": 260,
+    "acc": 0.0615
+   },
+   "pharmacy_total": {
+    "n": 260,
+    "acc": 0.7192
+   },
+   "queried_lines": {
+    "n": 40,
+    "acc": 0.2
+   },
+   "room_category": {
+    "n": 320,
+    "acc": 0.7625
+   },
+   "room_deduction": {
+    "n": 80,
+    "acc": 0.0375
+   },
+   "summary_mismatch_head": {
+    "n": 320,
+    "acc": 0.5469
+   },
+   "total_admissible": {
+    "n": 320,
+    "acc": 0.0
+   }
+  },
+  "by_capture": {
+   "clean0": {
+    "n": 768,
+    "acc": 0.6862
+   },
+   "crop1": {
+    "n": 768,
+    "acc": 0.5924
+   },
+   "fold1": {
+    "n": 768,
+    "acc": 0.5846
+   },
+   "lowlight1": {
+    "n": 768,
+    "acc": 0.5951
+   },
+   "phone1": {
+    "n": 768,
+    "acc": 0.6068
+   }
+  },
+  "by_channel": {
+   "C1": {
+    "n": 1360,
+    "acc": 0.7721
+   },
+   "C2": {
+    "n": 900,
+    "acc": 0.0178
+   },
+   "C3": {
+    "n": 1580,
+    "acc": 0.3424
+   },
+   "C4": {
+    "n": 760,
+    "acc": 0.0145
+   },
+   "H": {
+    "n": 1480,
+    "acc": 0.7574
+   },
+   "T": {
+    "n": 640,
+    "acc": 0.7266
+   }
+  },
+  "by_reasoning": {
+   "R1": {
+    "n": 1540,
+    "acc": 0.8734
+   },
+   "R2": {
+    "n": 360,
+    "acc": 0.0222
+   },
+   "R3": {
+    "n": 580,
+    "acc": 0.0276
+   },
+   "R4": {
+    "n": 720,
+    "acc": 0.7222
+   },
+   "R5": {
+    "n": 640,
+    "acc": 0.7266
+   }
+  },
+  "verdicts": {
+   "wrong": 1486,
+   "correct": 2354
+  },
+  "set_mean_jaccard": 0.5903,
+  "abstention": {
+   "cannot_determine_items": 167,
+   "correct_abstentions": 0,
+   "false_abstentions": 0
+  },
+  "api_errors": 0,
+  "error_modes": {
+   "cashless_eligible": {
+    "network_misread": 36,
+    "signature_misread": 19,
+    "fir_tick_misread": 15,
+    "skipped_fir_rule": 10,
+    "witness_counted_as_insured": 2,
+    "unexplained": 1
+   },
+   "cashless_failures": {
+    "network_misread": 31,
+    "fir_tick_misread": 20,
+    "skipped_fir_rule": 19,
+    "signature_misread": 16,
+    "unexplained": 4,
+    "witness_counted_as_insured": 4
+   },
+   "claimed_amount": {
+    "misread_handwriting": 8
+   },
+   "claimed_matches_bill": {
+    "consistency_check_failed": 26
+   },
+   "disallowed_lines": {
+    "mixed_line_errors": 247,
+    "missed_some_marks": 7,
+    "unexplained": 3,
+    "ignored_strikes": 2,
+    "over_read_some_lines": 1,
+    "rows_shifted_down": 1,
+    "missed_reinstatement": 1,
+    "ignored_nme": 1
+   },
+   "hospital_type": {
+    "misread_tick": 34
+   },
+   "queried_lines": {
+    "mixed_line_errors": 17,
+    "missed_some_marks": 4,
+    "over_read_some_lines": 3,
+    "rows_shifted_down": 1
+   },
+   "room_category": {
+    "misread_tick": 76
+   },
+   "room_deduction": {
+    "unexplained": 65
+   },
+   "summary_mismatch_head": {
+    "consistency_check_failed": 145
+   },
+   "total_admissible": {
+    "arithmetic_error": 260,
+    "unexplained": 247,
+    "ignored_all_marks": 9,
+    "mixed_line_errors": 6,
+    "missed_some_marks": 1
+   }
+  },
+  "mark_recall": {
+   "circle_query": {
+    "all": {
+     "n": 66,
+     "recall": 0.5455
+    },
+    "clean0": {
+     "n": 16,
+     "recall": 0.875
+    },
+    "crop1": {
+     "n": 6,
+     "recall": 0.3333
+    },
+    "fold1": {
+     "n": 16,
+     "recall": 0.375
+    },
+    "lowlight1": {
+     "n": 12,
+     "recall": 0.4167
+    },
+    "phone1": {
+     "n": 16,
+     "recall": 0.5625
+    }
+   },
+   "nme": {
+    "all": {
+     "n": 425,
+     "recall": 0.2941
+    },
+    "clean0": {
+     "n": 104,
+     "recall": 0.1442
+    },
+    "crop1": {
+     "n": 21,
+     "recall": 0.381
+    },
+    "fold1": {
+     "n": 104,
+     "recall": 0.3365
+    },
+    "lowlight1": {
+     "n": 92,
+     "recall": 0.3152
+    },
+    "phone1": {
+     "n": 104,
+     "recall": 0.3654
+    }
+   },
+   "stamp_nonpayable": {
+    "all": {
+     "n": 493,
+     "recall": 0.643
+    },
+    "clean0": {
+     "n": 120,
+     "recall": 0.9333
+    },
+    "crop1": {
+     "n": 27,
+     "recall": 0.4074
+    },
+    "fold1": {
+     "n": 120,
+     "recall": 0.575
+    },
+    "lowlight1": {
+     "n": 106,
+     "recall": 0.5849
+    },
+    "phone1": {
+     "n": 120,
+     "recall": 0.525
+    }
+   },
+   "strike": {
+    "all": {
+     "n": 460,
+     "recall": 0.4587
+    },
+    "clean0": {
+     "n": 112,
+     "recall": 0.8929
+    },
+    "crop1": {
+     "n": 24,
+     "recall": 0.2083
+    },
+    "fold1": {
+     "n": 112,
+     "recall": 0.3214
+    },
+    "lowlight1": {
+     "n": 100,
+     "recall": 0.28
+    },
+    "phone1": {
+     "n": 112,
+     "recall": 0.375
+    }
+   },
+   "x_margin": {
+    "all": {
+     "n": 66,
+     "recall": 0.2727
+    },
+    "clean0": {
+     "n": 16,
+     "recall": 0.4375
+    },
+    "crop1": {
+     "n": 6,
+     "recall": 0.0
+    },
+    "fold1": {
+     "n": 16,
+     "recall": 0.3125
+    },
+    "lowlight1": {
+     "n": 12,
+     "recall": 0.25
+    },
+    "phone1": {
+     "n": 16,
+     "recall": 0.1875
+    }
+   }
+  }
+ },
+ "~printed-only": {
+  "answered": 3840,
+  "item": {
+   "n": 3840,
+   "acc": 0.4562,
+   "ci95": [
+    0.4443,
+    0.468
+   ]
+  },
+  "worst_case": {
+   "n": 960,
+   "acc": 0.3948,
+   "by_capture": {
+    "clean0": {
+     "n": 192,
+     "acc": 0.401
+    },
+    "crop1": {
+     "n": 192,
+     "acc": 0.3698
+    },
+    "fold1": {
+     "n": 192,
+     "acc": 0.401
+    },
+    "lowlight1": {
+     "n": 192,
+     "acc": 0.401
+    },
+    "phone1": {
+     "n": 192,
+     "acc": 0.401
+    }
+   },
+   "by_template": {
+    "cashless_eligible": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "cashless_failures": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "claimed_amount": {
+     "n": 80,
+     "acc": 0.9625
+    },
+    "claimed_matches_bill": {
+     "n": 80,
+     "acc": 0.9625
+    },
+    "date_of_admission": {
+     "n": 80,
+     "acc": 1.0
+    },
+    "disallowed_lines": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "hospital_type": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "pharmacy_admissible": {
+     "n": 65,
+     "acc": 0.0
+    },
+    "pharmacy_total": {
+     "n": 65,
+     "acc": 1.0
+    },
+    "queried_lines": {
+     "n": 10,
+     "acc": 0.0
+    },
+    "room_category": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "room_deduction": {
+     "n": 20,
+     "acc": 0.0
+    },
+    "summary_mismatch_head": {
+     "n": 80,
+     "acc": 1.0
+    },
+    "total_admissible": {
+     "n": 80,
+     "acc": 0.0
+    }
+   }
+  },
+  "by_template": {
+   "cashless_eligible": {
+    "n": 320,
+    "acc": 0.5469
+   },
+   "cashless_failures": {
+    "n": 320,
+    "acc": 0.0625
+   },
+   "claimed_amount": {
+    "n": 320,
+    "acc": 0.9875
+   },
+   "claimed_matches_bill": {
+    "n": 320,
+    "acc": 0.9875
+   },
+   "date_of_admission": {
+    "n": 320,
+    "acc": 1.0
+   },
+   "disallowed_lines": {
+    "n": 320,
+    "acc": 0.0
+   },
+   "hospital_type": {
+    "n": 320,
+    "acc": 0.0
+   },
+   "pharmacy_admissible": {
+    "n": 260,
+    "acc": 0.0
+   },
+   "pharmacy_total": {
+    "n": 260,
+    "acc": 1.0
+   },
+   "queried_lines": {
+    "n": 40,
+    "acc": 0.0
+   },
+   "room_category": {
+    "n": 320,
+    "acc": 0.0
+   },
+   "room_deduction": {
+    "n": 80,
+    "acc": 0.3125
+   },
+   "summary_mismatch_head": {
+    "n": 320,
+    "acc": 1.0
+   },
+   "total_admissible": {
+    "n": 320,
+    "acc": 0.0
+   }
+  },
+  "by_capture": {
+   "clean0": {
+    "n": 768,
+    "acc": 0.4596
+   },
+   "crop1": {
+    "n": 768,
+    "acc": 0.444
+   },
+   "fold1": {
+    "n": 768,
+    "acc": 0.4596
+   },
+   "lowlight1": {
+    "n": 768,
+    "acc": 0.4583
+   },
+   "phone1": {
+    "n": 768,
+    "acc": 0.4596
+   }
+  },
+  "by_channel": {
+   "C1": {
+    "n": 1360,
+    "acc": 0.1618
+   },
+   "C2": {
+    "n": 900,
+    "acc": 0.0
+   },
+   "C3": {
+    "n": 1580,
+    "acc": 0.1234
+   },
+   "C4": {
+    "n": 760,
+    "acc": 0.0329
+   },
+   "H": {
+    "n": 1480,
+    "acc": 0.8189
+   },
+   "T": {
+    "n": 640,
+    "acc": 0.9938
+   }
+  },
+  "by_reasoning": {
+   "R1": {
+    "n": 1540,
+    "acc": 0.5818
+   },
+   "R2": {
+    "n": 360,
+    "acc": 0.0
+   },
+   "R3": {
+    "n": 580,
+    "acc": 0.0
+   },
+   "R4": {
+    "n": 720,
+    "acc": 0.3056
+   },
+   "R5": {
+    "n": 640,
+    "acc": 0.9938
+   }
+  },
+  "verdicts": {
+   "wrong": 1768,
+   "format_error": 320,
+   "correct": 1752
+  },
+  "set_mean_jaccard": 0.2408,
+  "abstention": {
+   "cannot_determine_items": 167,
+   "correct_abstentions": 0,
+   "false_abstentions": 0
+  },
+  "api_errors": 0,
+  "error_modes": {
+   "cashless_eligible": {
+    "network_misread": 145,
+    "signature_misread": 145,
+    "fir_tick_misread": 25
+   },
+   "cashless_failures": {
+    "unexplained": 180,
+    "signature_misread": 75,
+    "network_misread": 45
+   },
+   "hospital_type": {
+    "misread_tick": 320
+   },
+   "queried_lines": {
+    "ignored_all_marks": 33,
+    "circle_as_disallow": 33
+   },
+   "room_category": {
+    "misread_tick": 320
+   },
+   "room_deduction": {
+    "ignored_room_cap": 43,
+    "room_read_as_3": 43,
+    "room_read_as_twin": 22
+   },
+   "total_admissible": {
+    "consistent_with_own_list": 263,
+    "ignored_all_marks": 220,
+    "unexplained": 43
+   }
+  },
+  "mark_recall": {
+   "circle_query": {
+    "all": {
+     "n": 66,
+     "recall": 0.0
+    },
+    "clean0": {
+     "n": 16,
+     "recall": 0.0
+    },
+    "crop1": {
+     "n": 6,
+     "recall": 0.0
+    },
+    "fold1": {
+     "n": 16,
+     "recall": 0.0
+    },
+    "lowlight1": {
+     "n": 12,
+     "recall": 0.0
+    },
+    "phone1": {
+     "n": 16,
+     "recall": 0.0
+    }
+   },
+   "nme": {
+    "all": {
+     "n": 425,
+     "recall": 0.0
+    },
+    "clean0": {
+     "n": 104,
+     "recall": 0.0
+    },
+    "crop1": {
+     "n": 21,
+     "recall": 0.0
+    },
+    "fold1": {
+     "n": 104,
+     "recall": 0.0
+    },
+    "lowlight1": {
+     "n": 92,
+     "recall": 0.0
+    },
+    "phone1": {
+     "n": 104,
+     "recall": 0.0
+    }
+   },
+   "stamp_nonpayable": {
+    "all": {
+     "n": 493,
+     "recall": 0.0
+    },
+    "clean0": {
+     "n": 120,
+     "recall": 0.0
+    },
+    "crop1": {
+     "n": 27,
+     "recall": 0.0
+    },
+    "fold1": {
+     "n": 120,
+     "recall": 0.0
+    },
+    "lowlight1": {
+     "n": 106,
+     "recall": 0.0
+    },
+    "phone1": {
+     "n": 120,
+     "recall": 0.0
+    }
+   },
+   "strike": {
+    "all": {
+     "n": 460,
+     "recall": 0.0
+    },
+    "clean0": {
+     "n": 112,
+     "recall": 0.0
+    },
+    "crop1": {
+     "n": 24,
+     "recall": 0.0
+    },
+    "fold1": {
+     "n": 112,
+     "recall": 0.0
+    },
+    "lowlight1": {
+     "n": 100,
+     "recall": 0.0
+    },
+    "phone1": {
+     "n": 112,
+     "recall": 0.0
+    }
+   },
+   "x_margin": {
+    "all": {
+     "n": 66,
+     "recall": 0.0
+    },
+    "clean0": {
+     "n": 16,
+     "recall": 0.0
+    },
+    "crop1": {
+     "n": 6,
+     "recall": 0.0
+    },
+    "fold1": {
+     "n": 16,
+     "recall": 0.0
+    },
+    "lowlight1": {
+     "n": 12,
+     "recall": 0.0
+    },
+    "phone1": {
+     "n": 16,
+     "recall": 0.0
+    }
+   }
+  }
+ },
+ "~majority": {
+  "answered": 3840,
+  "item": {
+   "n": 3840,
+   "acc": 0.3122,
+   "ci95": [
+    0.2868,
+    0.3379
+   ]
+  },
+  "worst_case": {
+   "n": 960,
+   "acc": 0.1458,
+   "by_capture": {
+    "clean0": {
+     "n": 192,
+     "acc": 0.1458
+    },
+    "crop1": {
+     "n": 192,
+     "acc": 0.1458
+    },
+    "fold1": {
+     "n": 192,
+     "acc": 0.1458
+    },
+    "lowlight1": {
+     "n": 192,
+     "acc": 0.1458
+    },
+    "phone1": {
+     "n": 192,
+     "acc": 0.1458
+    }
+   },
+   "by_template": {
+    "cashless_eligible": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "cashless_failures": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "claimed_amount": {
+     "n": 80,
+     "acc": 0.0625
+    },
+    "claimed_matches_bill": {
+     "n": 80,
+     "acc": 0.625
+    },
+    "date_of_admission": {
+     "n": 80,
+     "acc": 0.1875
+    },
+    "disallowed_lines": {
+     "n": 80,
+     "acc": 0.0
+    },
+    "hospital_type": {
+     "n": 80,
+     "acc": 0.1875
+    },
+    "pharmacy_admissible": {
+     "n": 65,
+     "acc": 0.0
+    },
+    "pharmacy_total": {
+     "n": 65,
+     "acc": 0.0769
+    },
+    "queried_lines": {
+     "n": 10,
+     "acc": 0.0
+    },
+    "room_category": {
+     "n": 80,
+     "acc": 0.0625
+    },
+    "room_deduction": {
+     "n": 20,
+     "acc": 0.0
+    },
+    "summary_mismatch_head": {
+     "n": 80,
+     "acc": 0.5625
+    },
+    "total_admissible": {
+     "n": 80,
+     "acc": 0.0
+    }
+   }
+  },
+  "by_template": {
+   "cashless_eligible": {
+    "n": 320,
+    "acc": 0.5469
+   },
+   "cashless_failures": {
+    "n": 320,
+    "acc": 0.4531
+   },
+   "claimed_amount": {
+    "n": 320,
+    "acc": 0.0625
+   },
+   "claimed_matches_bill": {
+    "n": 320,
+    "acc": 0.625
+   },
+   "date_of_admission": {
+    "n": 320,
+    "acc": 0.1875
+   },
+   "disallowed_lines": {
+    "n": 320,
+    "acc": 0.0156
+   },
+   "hospital_type": {
+    "n": 320,
+    "acc": 0.6875
+   },
+   "pharmacy_admissible": {
+    "n": 260,
+    "acc": 0.0346
+   },
+   "pharmacy_total": {
+    "n": 260,
+    "acc": 0.0769
+   },
+   "queried_lines": {
+    "n": 40,
+    "acc": 0.125
+   },
+   "room_category": {
+    "n": 320,
+    "acc": 0.4062
+   },
+   "room_deduction": {
+    "n": 80,
+    "acc": 0.3125
+   },
+   "summary_mismatch_head": {
+    "n": 320,
+    "acc": 0.5625
+   },
+   "total_admissible": {
+    "n": 320,
+    "acc": 0.0156
+   }
+  },
+  "by_capture": {
+   "clean0": {
+    "n": 768,
+    "acc": 0.3138
+   },
+   "crop1": {
+    "n": 768,
+    "acc": 0.3073
+   },
+   "fold1": {
+    "n": 768,
+    "acc": 0.3138
+   },
+   "lowlight1": {
+    "n": 768,
+    "acc": 0.3125
+   },
+   "phone1": {
+    "n": 768,
+    "acc": 0.3138
+   }
+  },
+  "by_channel": {
+   "C1": {
+    "n": 1360,
+    "acc": 0.511
+   },
+   "C2": {
+    "n": 900,
+    "acc": 0.0211
+   },
+   "C3": {
+    "n": 1580,
+    "acc": 0.2177
+   },
+   "C4": {
+    "n": 760,
+    "acc": 0.0526
+   },
+   "H": {
+    "n": 1480,
+    "acc": 0.2088
+   },
+   "T": {
+    "n": 640,
+    "acc": 0.5938
+   }
+  },
+  "by_reasoning": {
+   "R1": {
+    "n": 1540,
+    "acc": 0.2922
+   },
+   "R2": {
+    "n": 360,
+    "acc": 0.0278
+   },
+   "R3": {
+    "n": 580,
+    "acc": 0.0241
+   },
+   "R4": {
+    "n": 720,
+    "acc": 0.4792
+   },
+   "R5": {
+    "n": 640,
+    "acc": 0.5938
+   }
+  },
+  "verdicts": {
+   "wrong": 2641,
+   "correct": 1199
+  },
+  "set_mean_jaccard": 0.2877,
+  "abstention": {
+   "cannot_determine_items": 167,
+   "correct_abstentions": 0,
+   "false_abstentions": 0
+  },
+  "api_errors": 0,
+  "error_modes": {
+   "cashless_eligible": {
+    "network_misread": 145,
+    "signature_misread": 145,
+    "fir_tick_misread": 25
+   },
+   "cashless_failures": {
+    "network_misread": 75,
+    "signature_misread": 45,
+    "unexplained": 35,
+    "skipped_fir_rule": 20,
+    "fir_tick_misread": 20,
+    "witness_counted_as_insured": 20
+   },
+   "claimed_amount": {
+    "misread_handwriting": 296
+   },
+   "claimed_matches_bill": {
+    "consistency_check_failed": 116
+   },
+   "date_of_admission": {
+    "misread_handwriting": 260
+   },
+   "disallowed_lines": {
+    "mixed_line_errors": 258
+   },
+   "hospital_type": {
+    "misread_tick": 100
+   },
+   "queried_lines": {
+    "mixed_line_errors": 28
+   },
+   "room_category": {
+    "misread_tick": 190
+   },
+   "room_deduction": {
+    "ignored_room_cap": 43,
+    "room_read_as_3": 43,
+    "room_read_as_twin": 22
+   },
+   "summary_mismatch_head": {
+    "consistency_check_failed": 140
+   },
+   "total_admissible": {
+    "unexplained": 258,
+    "arithmetic_error": 247,
+    "consistent_with_own_list": 11
+   }
+  },
+  "mark_recall": {
+   "circle_query": {
+    "all": {
+     "n": 66,
+     "recall": 0.2121
+    },
+    "clean0": {
+     "n": 16,
+     "recall": 0.1875
+    },
+    "crop1": {
+     "n": 6,
+     "recall": 0.3333
+    },
+    "fold1": {
+     "n": 16,
+     "recall": 0.1875
+    },
+    "lowlight1": {
+     "n": 12,
+     "recall": 0.25
+    },
+    "phone1": {
+     "n": 16,
+     "recall": 0.1875
+    }
+   },
+   "nme": {
+    "all": {
+     "n": 425,
+     "recall": 0.2235
+    },
+    "clean0": {
+     "n": 104,
+     "recall": 0.2115
+    },
+    "crop1": {
+     "n": 21,
+     "recall": 0.3333
+    },
+    "fold1": {
+     "n": 104,
+     "recall": 0.2115
+    },
+    "lowlight1": {
+     "n": 92,
+     "recall": 0.2391
+    },
+    "phone1": {
+     "n": 104,
+     "recall": 0.2115
+    }
+   },
+   "stamp_nonpayable": {
+    "all": {
+     "n": 493,
+     "recall": 0.1826
+    },
+    "clean0": {
+     "n": 120,
+     "recall": 0.175
+    },
+    "crop1": {
+     "n": 27,
+     "recall": 0.2593
+    },
+    "fold1": {
+     "n": 120,
+     "recall": 0.175
+    },
+    "lowlight1": {
+     "n": 106,
+     "recall": 0.1887
+    },
+    "phone1": {
+     "n": 120,
+     "recall": 0.175
+    }
+   },
+   "strike": {
+    "all": {
+     "n": 460,
+     "recall": 0.1239
+    },
+    "clean0": {
+     "n": 112,
+     "recall": 0.125
+    },
+    "crop1": {
+     "n": 24,
+     "recall": 0.0833
+    },
+    "fold1": {
+     "n": 112,
+     "recall": 0.125
+    },
+    "lowlight1": {
+     "n": 100,
+     "recall": 0.13
+    },
+    "phone1": {
+     "n": 112,
+     "recall": 0.125
+    }
+   },
+   "x_margin": {
+    "all": {
+     "n": 66,
+     "recall": 0.0
+    },
+    "clean0": {
+     "n": 16,
+     "recall": 0.0
+    },
+    "crop1": {
+     "n": 6,
+     "recall": 0.0
+    },
+    "fold1": {
+     "n": 16,
+     "recall": 0.0
+    },
+    "lowlight1": {
+     "n": 12,
+     "recall": 0.0
+    },
+    "phone1": {
+     "n": 16,
+     "recall": 0.0
+    }
+   }
+  }
+ }
+}

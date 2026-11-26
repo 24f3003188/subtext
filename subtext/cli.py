@@ -364,10 +364,8 @@ def cmd_budget(args) -> int:
     cfg = EvalConfig.load(args.models)
     led = Ledger(cfg.ledger, cfg.max_usd)
     by: dict[str, float] = {}
-    if led.path.exists():
-        for line in led.path.read_text(encoding="utf-8").splitlines():
-            r = json.loads(line)
-            by[r["model"]] = by.get(r["model"], 0) + r["usd"]
+    for r in led.rows():
+        by[r["model"]] = by.get(r["model"], 0) + r["usd"]
     if by:
         ui.table(
             "spend by model",

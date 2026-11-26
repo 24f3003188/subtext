@@ -55,7 +55,9 @@ def score_model(tasks: list[dict], results: dict[str, dict], specs: dict | None 
     rows = []
     for t in tasks:
         r = results.get(t["id"])
-        if r is None:
+        # no reply at all (network/rate-limit/API error) is not the model's answer: leave it out. An unreadable
+        # reply ("parse") is the model's fault and is scored as wrong.
+        if r is None or (r.get("error") and r.get("error") != "parse"):
             continue
         v = check(r.get("answer"), t["answer"], t["answer_type"], t.get("options"))
         rows.append(

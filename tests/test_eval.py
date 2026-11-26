@@ -147,3 +147,26 @@ def test_shared_subsets():
     assert len(sub) == 1 and sub[0]["basis"] == "small" and sub[0]["items"] == 2
     assert sub[0]["scores"]["big"]["acc"] == 1.0 and sub[0]["scores"]["small"]["acc"] == 0.0
     assert "~base" in sub[0]["scores"]
+
+
+def test_api_errors_are_not_scored_but_parse_errors_are():
+    from subtext.score.metrics import score_model
+
+    base = {
+        "file_id": "f",
+        "family": "F",
+        "variant": "v",
+        "template": "t",
+        "answer_type": "number",
+        "reasoning": "R1",
+        "relabelled": False,
+        "capture": {"profile": "clean", "strength": 0.0},
+        "channels": [],
+        "answer": "5",
+        "pack": "tpa_std",
+        "options": None,
+    }
+    tasks = [{**base, "id": "a"}, {**base, "id": "b"}, {**base, "id": "c"}]
+    res = {"a": {"answer": "5"}, "b": {"answer": "", "error": "URLError: reset"}, "c": {"answer": "", "error": "parse"}}
+    s = score_model(tasks, res)
+    assert s["answered"] == 2 and s["item"]["acc"] == 0.5

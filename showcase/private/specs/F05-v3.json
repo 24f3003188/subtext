@@ -1,0 +1,451 @@
+{
+ "family": {
+  "fid": "F05",
+  "seed": 3528181781,
+  "insurer": "Sahyog Health Insurance",
+  "policy_no": "6870/621975/00/25",
+  "policy_start": "2026-01-23",
+  "policy_end": "2027-01-22",
+  "patient": {
+   "name": "Meera Nair",
+   "sex": "F",
+   "age": 41
+  },
+  "hospital": {
+   "name": "Kaveri Lifeline Hospital",
+   "city_line": "8 Ring Road, Mysuru 570023",
+   "regn": "CE/2017/3218",
+   "hospital_id": "HSP-81488"
+  },
+  "doctor": "Dr. R. Menon",
+  "doa": "2026-10-11",
+  "dod": "2026-10-15",
+  "ip_no": "IP/26/99342",
+  "bill_no": "IPB/547657",
+  "lines": [
+   {
+    "sl": 1,
+    "date": "2026-10-11",
+    "code": "101001",
+    "particulars": "Semi-private room charges",
+    "rate": 3780,
+    "nos": 4,
+    "head": 1
+   },
+   {
+    "sl": 2,
+    "date": "2026-10-11",
+    "code": "102001",
+    "particulars": "Nursing charges",
+    "rate": 1010,
+    "nos": 4,
+    "head": 1
+   },
+   {
+    "sl": 3,
+    "date": "2026-10-11",
+    "code": "103001",
+    "particulars": "RMO charges",
+    "rate": 770,
+    "nos": 4,
+    "head": 1
+   },
+   {
+    "sl": 4,
+    "date": "2026-10-12",
+    "code": "202001",
+    "particulars": "Ventilator / monitor charges",
+    "rate": 2640,
+    "nos": 2,
+    "head": 2
+   },
+   {
+    "sl": 5,
+    "date": "2026-10-14",
+    "code": "302001",
+    "particulars": "Anaesthesia gases & OT consumables",
+    "rate": 3435,
+    "nos": 1,
+    "head": 3
+   },
+   {
+    "sl": 6,
+    "date": "2026-10-12",
+    "code": "301001",
+    "particulars": "OT charges - major",
+    "rate": 16505,
+    "nos": 1,
+    "head": 3
+   },
+   {
+    "sl": 7,
+    "date": "2026-10-11",
+    "code": "401006",
+    "particulars": "Ringer lactate 500ml",
+    "rate": 50,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 8,
+    "date": "2026-10-13",
+    "code": "401006",
+    "particulars": "Ringer lactate 500ml",
+    "rate": 50,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 9,
+    "date": "2026-10-12",
+    "code": "402002",
+    "particulars": "Face masks",
+    "rate": 16,
+    "nos": 22,
+    "head": 4
+   },
+   {
+    "sl": 10,
+    "date": "2026-10-14",
+    "code": "402005",
+    "particulars": "Sutures - vicryl",
+    "rate": 720,
+    "nos": 1,
+    "head": 4
+   },
+   {
+    "sl": 11,
+    "date": "2026-10-11",
+    "code": "401002",
+    "particulars": "Inj. Pantoprazole 40mg",
+    "rate": 65,
+    "nos": 7,
+    "head": 4
+   },
+   {
+    "sl": 12,
+    "date": "2026-10-13",
+    "code": "401008",
+    "particulars": "Tab. Amoxiclav 625",
+    "rate": 45,
+    "nos": 13,
+    "head": 4
+   },
+   {
+    "sl": 13,
+    "date": "2026-10-14",
+    "code": "402003",
+    "particulars": "Syringes 5ml",
+    "rate": 14,
+    "nos": 24,
+    "head": 4
+   },
+   {
+    "sl": 14,
+    "date": "2026-10-11",
+    "code": "401001",
+    "particulars": "Inj. Ceftriaxone 1g",
+    "rate": 145,
+    "nos": 4,
+    "head": 4
+   },
+   {
+    "sl": 15,
+    "date": "2026-10-11",
+    "code": "401005",
+    "particulars": "Normal saline 500ml",
+    "rate": 83,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 16,
+    "date": "2026-10-12",
+    "code": "401005",
+    "particulars": "Normal saline 500ml",
+    "rate": 83,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 17,
+    "date": "2026-10-13",
+    "code": "401005",
+    "particulars": "Normal saline 500ml",
+    "rate": 83,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 18,
+    "date": "2026-10-11",
+    "code": "401007",
+    "particulars": "Inj. Enoxaparin 40mg",
+    "rate": 575,
+    "nos": 1,
+    "head": 4
+   },
+   {
+    "sl": 19,
+    "date": "2026-10-12",
+    "code": "401007",
+    "particulars": "Inj. Enoxaparin 40mg",
+    "rate": 575,
+    "nos": 1,
+    "head": 4
+   },
+   {
+    "sl": 20,
+    "date": "2026-10-13",
+    "code": "401007",
+    "particulars": "Inj. Enoxaparin 40mg",
+    "rate": 575,
+    "nos": 1,
+    "head": 4
+   },
+   {
+    "sl": 21,
+    "date": "2026-10-12",
+    "code": "401004",
+    "particulars": "Inj. Ondansetron 4mg",
+    "rate": 63,
+    "nos": 2,
+    "head": 4
+   },
+   {
+    "sl": 22,
+    "date": "2026-10-14",
+    "code": "401004",
+    "particulars": "Inj. Ondansetron 4mg",
+    "rate": 63,
+    "nos": 2,
+    "head": 4
+   },
+   {
+    "sl": 23,
+    "date": "2026-10-11",
+    "code": "402006",
+    "particulars": "Crepe bandage",
+    "rate": 120,
+    "nos": 3,
+    "head": 4
+   },
+   {
+    "sl": 24,
+    "date": "2026-10-14",
+    "code": "402006",
+    "particulars": "Crepe bandage - return",
+    "rate": 120,
+    "nos": -1,
+    "head": 4
+   },
+   {
+    "sl": 25,
+    "date": "2026-10-11",
+    "code": "504001",
+    "particulars": "Physiotherapy session",
+    "rate": 555,
+    "nos": 4,
+    "head": 5
+   },
+   {
+    "sl": 26,
+    "date": "2026-10-11",
+    "code": "503001",
+    "particulars": "Consultant visit",
+    "rate": 1330,
+    "nos": 3,
+    "head": 5
+   },
+   {
+    "sl": 27,
+    "date": "2026-10-13",
+    "code": "603001",
+    "particulars": "ECG",
+    "rate": 255,
+    "nos": 2,
+    "head": 6
+   },
+   {
+    "sl": 28,
+    "date": "2026-10-11",
+    "code": "602001",
+    "particulars": "X-ray chest PA",
+    "rate": 755,
+    "nos": 1,
+    "head": 6
+   },
+   {
+    "sl": 29,
+    "date": "2026-10-11",
+    "code": "601002",
+    "particulars": "Liver function test",
+    "rate": 1075,
+    "nos": 1,
+    "head": 6
+   },
+   {
+    "sl": 30,
+    "date": "2026-10-14",
+    "code": "602002",
+    "particulars": "MRI lumbar spine",
+    "rate": 6745,
+    "nos": 1,
+    "head": 6
+   },
+   {
+    "sl": 31,
+    "date": "2026-10-14",
+    "code": "601001",
+    "particulars": "CBC",
+    "rate": 380,
+    "nos": 3,
+    "head": 6
+   },
+   {
+    "sl": 32,
+    "date": "2026-10-11",
+    "code": "701001",
+    "particulars": "Ambulance - pickup",
+    "rate": 3200,
+    "nos": 1,
+    "head": 7
+   },
+   {
+    "sl": 33,
+    "date": "2026-10-12",
+    "code": "804001",
+    "particulars": "Medical records charges",
+    "rate": 325,
+    "nos": 1,
+    "head": 8
+   },
+   {
+    "sl": 34,
+    "date": "2026-10-13",
+    "code": "802001",
+    "particulars": "Attendant food",
+    "rate": 305,
+    "nos": 5,
+    "head": 8
+   },
+   {
+    "sl": 35,
+    "date": "2026-10-14",
+    "code": "801001",
+    "particulars": "Admission kit",
+    "rate": 1055,
+    "nos": 1,
+    "head": 8
+   }
+  ],
+  "claimed_written": 76412,
+  "summary_misprint": {
+   "1": 18200
+  },
+  "pharmacy": [
+   {
+    "name": "Oint. Soframycin",
+    "qty": 2,
+    "rate": 63
+   },
+   {
+    "name": "Tab. Shelcal 500",
+    "qty": 20,
+    "rate": 7
+   },
+   {
+    "name": "Tab. Augmentin 625",
+    "qty": 10,
+    "rate": 21
+   },
+   {
+    "name": "Cap. Mox 500",
+    "qty": 30,
+    "rate": 8
+   },
+   {
+    "name": "Tab. Pantocid 40",
+    "qty": 15,
+    "rate": 11
+   }
+  ]
+ },
+ "variant": {
+  "fid": "F05",
+  "vid": "v3",
+  "seed": 3528181781,
+  "form": {
+   "other_ins": {
+    "value": "No",
+    "cancelled": []
+   },
+   "hosp_before": {
+    "value": "No",
+    "cancelled": []
+   },
+   "room": {
+    "value": "Single occupancy",
+    "cancelled": []
+   },
+   "cause": {
+    "value": "Injury",
+    "cancelled": []
+   },
+   "injury_cause": {
+    "value": "Road Traffic Accident",
+    "cancelled": []
+   },
+   "fir": {
+    "value": "Yes",
+    "cancelled": []
+   },
+   "hosp_type": {
+    "value": "Non Network",
+    "cancelled": []
+   }
+  },
+  "insured_signed": true,
+  "witness_signed": false,
+  "docs_ticked": [
+   "Doctor's Prescriptions",
+   "Hospital Break-up Bill",
+   "Hospital Discharge Summary",
+   "Pharmacy Bill"
+  ],
+  "bill_marks": {
+   "8": [
+    "underline"
+   ],
+   "23": [
+    "stamp_nonpayable"
+   ],
+   "30": [
+    "strike"
+   ],
+   "18": [
+    "strike"
+   ],
+   "14": [
+    "stamp_nonpayable"
+   ],
+   "3": [
+    "valid_reinstate"
+   ],
+   "29": [
+    "nme"
+   ]
+  },
+  "pharmacy_marks": {
+   "2": [
+    "strike"
+   ],
+   "5": [
+    "stamp_nonpayable"
+   ]
+  },
+  "mark_style": {
+   "18": "pencil"
+  }
+ }
+}

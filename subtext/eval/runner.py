@@ -15,6 +15,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -92,34 +93,77 @@ class EvalConfig:
 
 
 # ----------------------------------------------------------------------------- ledger
+@contextmanager
+def _file_lock(path: Path, timeout: float = 30.0):
+    """Cross-process lock via an exclusive lock file, so parallel `subtext eval` runs (one per model) can share
+    one cost ledger without interleaving writes. A lock older than the timeout is treated as stale."""
+    lock = path.with_name(path.name + ".lock")
+    t0 = time.time()
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            if time.time() - t0 > timeout:
+                lock.unlink(missing_ok=True)
+                t0 = time.time()
+            time.sleep(0.005)
+    try:
+        yield
+    finally:
+        os.close(fd)
+        lock.unlink(missing_ok=True)
+
+
+def _ledger_rows(text: str) -> list[dict]:
+    """Parse ledger lines; a damaged line (e.g. from an older unlocked parallel write) is skipped, but any whole
+    records glued onto one line are still recovered."""
+    rows, dec = [], json.JSONDecoder()
+    for line in text.splitlines():
+        i = 0
+        while i < len(line):
+            j = line.find("{", i)
+            if j < 0:
+                break
+            try:
+                obj, end = dec.raw_decode(line, j)
+            except ValueError:
+                i = j + 1
+                continue
+            if isinstance(obj, dict) and "usd" in obj:
+                rows.append(obj)
+            i = end
+    return rows
+
+
 class Ledger:
     def __init__(self, path: Path, cap: float):
         self.path, self.cap = path, cap
         self.lock = threading.Lock()
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
-    def spent(self) -> float:
+    def rows(self) -> list[dict]:
         if not self.path.exists():
-            return 0.0
-        return sum(json.loads(x)["usd"] for x in self.path.read_text(encoding="utf-8").splitlines() if x.strip())
+            return []
+        with self.lock, _file_lock(self.path):
+            return _ledger_rows(self.path.read_text(encoding="utf-8"))
+
+    def spent(self) -> float:
+        return sum(r["usd"] for r in self.rows())
 
     def add(self, model: str, run: str, tin: int, tout: int, usd: float) -> float:
-        with self.lock:
+        rec = {
+            "t": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "model": model,
+            "run": run,
+            "in": tin,
+            "out": tout,
+            "usd": round(usd, 6),
+        }
+        with self.lock, _file_lock(self.path):
             with self.path.open("a", encoding="utf-8") as f:
-                f.write(
-                    json.dumps(
-                        {
-                            "t": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                            "model": model,
-                            "run": run,
-                            "in": tin,
-                            "out": tout,
-                            "usd": round(usd, 6),
-                        }
-                    )
-                    + "\n"
-                )
-            return self.spent()
+                f.write(json.dumps(rec) + "\n")
+        return self.spent()
 
 
 class BudgetExceeded(RuntimeError):
