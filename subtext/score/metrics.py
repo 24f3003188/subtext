@@ -209,6 +209,35 @@ def load_specs(run: Path) -> dict:
     )
 
 
+def shared_subsets(out: dict) -> list[dict]:
+    """Fair comparisons when models answered different amounts (e.g. a pricier model on a sample): for every
+    model that covered fewer questions than the widest one, score all models on exactly that model's questions."""
+    sets = {m: {r["id"] for r in s.get("rows", [])} for m, s in out.items() if s.get("rows")}
+    real = {m: v for m, v in sets.items() if not m.startswith("~")}
+    if not real:
+        return []
+    widest = max(len(v) for v in real.values())
+    res, seen = [], set()
+    for basis, ids in sorted(real.items(), key=lambda kv: len(kv[1])):
+        if len(ids) == widest or frozenset(ids) in seen:
+            continue
+        seen.add(frozenset(ids))
+        scores = {}
+        for m, v in sets.items():
+            if ids <= v:
+                rows = [r for r in out[m]["rows"] if r["id"] in ids]
+                caps = defaultdict(list)
+                for r in rows:
+                    caps[r["capture"]].append(r["correct"])
+                scores[m] = {
+                    **_acc(rows),
+                    "ci95": _bootstrap(rows),
+                    "by_capture": {c: round(sum(x) / len(x), 4) for c, x in sorted(caps.items())},
+                }
+        res.append({"basis": basis, "items": len(ids), "scores": scores})
+    return res
+
+
 def score_run(run: Path) -> dict:
     run = Path(run)
     tasks = load_tasks(run)
@@ -224,6 +253,7 @@ def score_run(run: Path) -> dict:
         for name, res in baseline_results(tasks, specs).items():
             out[name] = score_model(same, {i: r for i, r in res.items() if i in answered}, specs)
     (run / "findings").mkdir(exist_ok=True)
+    (run / "findings" / "shared_subsets.json").write_text(json.dumps(shared_subsets(out), indent=1), encoding="utf-8")
     slim = {m: {k: v for k, v in s.items() if k != "rows"} for m, s in out.items()}
     (run / "findings" / "scores.json").write_text(json.dumps(slim, indent=1), encoding="utf-8")
     (run / "findings" / "verdicts.jsonl").write_text(

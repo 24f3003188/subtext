@@ -25,5 +25,16 @@ models:
   - {name: claude-haiku-4.5,  provider: bedrock, enabled: false, model_id: global.anthropic.claude-haiku-4-5-20251001-v1:0, price_in: 1.10, price_out: 5.50, concurrency: 3}
   - {name: claude-sonnet-4.6, provider: bedrock, enabled: false, model_id: global.anthropic.claude-sonnet-4-6, price_in: 3.30, price_out: 16.50, concurrency: 3}
 
+  # ---- AICredits (aicredits.in): one OpenAI-compatible key for Claude, Gemini and Grok, paid in INR (UPI).
+  # Prices: provider USD list price + ~10% gateway/forex markup, rounded up so the cap errs on the safe side.
+  - {name: claude-sonnet-5.5, provider: openai, key_env: AICREDITS_API_KEY, base_url: "https://api.aicredits.in/v1",
+     model_id: anthropic/claude-sonnet-5.5, price_in: 2.30, price_out: 11.50, concurrency: 3}
+  - {name: claude-haiku-5.5, provider: openai, key_env: AICREDITS_API_KEY, base_url: "https://api.aicredits.in/v1",
+     model_id: anthropic/claude-haiku-5.5, max_tokens: 8000, price_in: 0.12, price_out: 0.60, concurrency: 3}
+  - {name: gemini-3.8-flash, provider: openai, key_env: AICREDITS_API_KEY, base_url: "https://api.aicredits.in/v1",
+     model_id: google/gemini-3.8-flash, max_tokens: 8000, price_in: 0.90, price_out: 4.40, concurrency: 3}
+  - {name: grok-4.20, provider: openai, key_env: AICREDITS_API_KEY, base_url: "https://api.aicredits.in/v1",
+     model_id: x-ai/grok-4.20, price_in: 1.45, price_out: 2.90, concurrency: 3}
+
   # ---- free local models (weak end of the spectrum); start Ollama and `ollama pull <model>` first
   - {name: qwen2.5vl-3b-local, provider: openai, enabled: false, model_id: "qwen2.5vl:3b", base_url: "http://localhost:11434/v1", concurrency: 1}

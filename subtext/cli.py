@@ -254,6 +254,7 @@ def cmd_eval(args) -> int:
                 cfg,
                 args.limit_docs,
                 progress=lambda msg: ui.console.print(f"  [dim]{msg.strip()}[/dim]"),
+                sample=args.sample,
             )
             rows.append([m.name, s.docs, s.called, s.cached, s.errors, f"${s.usd:.4f}"])
             for note in s.notes:
@@ -314,6 +315,18 @@ def cmd_score(args) -> int:
         ],
         rows,
     )
+    from subtext.score.metrics import shared_subsets
+
+    for sub in shared_subsets(scores):
+        sc = sub["scores"]
+        ui.table(
+            f"same {sub['items']} questions that {sub['basis']} answered (fair comparison on its sample)",
+            [("model", "left"), ("accuracy", "right"), ("95% CI", "right")],
+            [
+                [m, ui.pct(v["acc"]), f"{v['ci95'][0] * 100:.0f}-{v['ci95'][1] * 100:.0f}%" if v["ci95"][0] else "-"]
+                for m, v in sorted(sc.items(), key=lambda kv: -(kv[1]["acc"] or 0))
+            ],
+        )
     modes_rows = []
     for m, s in scores.items():
         if m.startswith("~"):
@@ -586,6 +599,9 @@ def main(argv=None) -> int:
     e.add_argument("--only", nargs="*", help="model names (default: all enabled)")
     e.add_argument("--limit-docs", type=int, help="first N documents only (smoke test)")
     e.add_argument("--max-usd", type=float, help="lower the cap for this invocation")
+    e.add_argument(
+        "--sample", type=int, help="spread-out subset of N documents (every capture and claim first; samples nest)"
+    )
     e.set_defaults(fn=cmd_eval)
     s = sub.add_parser("score", help="score model results against the private answers")
     s.add_argument("run")

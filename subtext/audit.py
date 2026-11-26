@@ -94,9 +94,7 @@ def run_audit(run: Path, n: int = 100, seed: int = 0, open_images: bool = True, 
     out.parent.mkdir(exist_ok=True)
     done = load_answers(out)
     todo = [t for t in sample(tasks, n, seed) if t["id"] not in done]
-    say(
-        f"{len(done)} answered, {len(todo)} to go. Type the answer, 'cd' = CANNOT_DETERMINE, 's' = skip, 'q' = quit."
-    )
+    say(f"{len(done)} answered, {len(todo)} to go. Type the answer, 'cd' = CANNOT_DETERMINE, 's' = skip, 'q' = quit.")
     for k, t in enumerate(todo, 1):
         marks = json.loads((run / "private" / "marks" / f"{t['file_id']}.json").read_text(encoding="utf-8"))
         pages = _evidence_pages(t, marks)

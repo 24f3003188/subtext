@@ -159,7 +159,7 @@ def parse_answers(text: str, ids: list[str]) -> dict[str, dict]:
 # ----------------------------------------------------------------------------- caching
 def _cache_key(m: ModelSpec, system: str, user: str, images: list[Path]) -> str:
     h = hashlib.sha256()
-    for part in (m.provider, m.model_id, PROMPT_VERSION, system, user):
+    for part in (m.provider, m.model_id, PROMPT_VERSION, system, user, str(m.max_tokens)):
         h.update(part.encode())
     for p in images:
         h.update(hashlib.sha256(p.read_bytes()).digest())
@@ -211,13 +211,48 @@ def group_documents(questions: list[dict]) -> dict[tuple, list[dict]]:
     return dict(sorted(docs.items()))
 
 
+def sample_documents(docs: dict[tuple, list[dict]], n: int, seed: int = 0) -> dict[tuple, list[dict]]:
+    """A spread-out, deterministic subset of n documents: round-robin over capture profiles, and within each
+    capture over claim families, so every capture and family appears before any repeats. The order is fixed
+    for a package, so smaller samples are prefixes of larger ones (samples nest)."""
+    import random
+    import re
+
+    cells: dict[tuple, list[tuple]] = {}
+    for k in docs:
+        m = re.search(r"(F\d+)-(v\d+)_([a-z]+)\d+_p\d+", Path(k[0]).name)
+        fam, var, cap = m.groups() if m else ("?", "?", "?")
+        cells.setdefault((cap, fam), []).append((var, k))
+    rng = random.Random(seed)
+    for v in cells.values():
+        v.sort()
+        rng.shuffle(v)
+    caps = sorted({c for c, _ in cells})
+    fams = sorted({f for _, f in cells})
+    rng.shuffle(fams)
+    order: list[tuple] = []
+    while any(cells.values()):
+        for f in fams:
+            for c in caps:
+                if cells.get((c, f)):
+                    order.append(cells[(c, f)].pop()[1])
+    return {k: docs[k] for k in order[:n]}
+
+
 def estimate_usd(m: ModelSpec, docs: dict[tuple, list[dict]]) -> float:
     tin = sum(len(pages) * EST_TOKENS_PER_PAGE + 120 * len(qs) for pages, qs in docs.items())
     tout = sum(60 * len(qs) + (m.reasoning_tokens or 0) for qs in docs.values())
     return m.cost(tin, tout)
 
 
-def evaluate(run: Path, m: ModelSpec, cfg: EvalConfig, limit_docs: int | None = None, progress=print) -> RunSummary:
+def evaluate(
+    run: Path,
+    m: ModelSpec,
+    cfg: EvalConfig,
+    limit_docs: int | None = None,
+    progress=print,
+    sample: int | None = None,
+) -> RunSummary:
     load_env()
     run = Path(run)
     out_dir = run / "results"
@@ -226,6 +261,8 @@ def evaluate(run: Path, m: ModelSpec, cfg: EvalConfig, limit_docs: int | None = 
     cache.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(cfg.ledger, cfg.max_usd)
     docs = group_documents(load_blind(run))
+    if sample:
+        docs = sample_documents(docs, sample)
     if limit_docs:
         docs = dict(list(docs.items())[:limit_docs])
     res_f = out_dir / f"{m.name}.jsonl"
@@ -276,7 +313,8 @@ def evaluate(run: Path, m: ModelSpec, cfg: EvalConfig, limit_docs: int | None = 
             usd = m.cost(resp.input_tokens, resp.output_tokens)
             if m.provider != "fake" and (resp.input_tokens or resp.output_tokens):
                 ledger.add(m.name, run.name, resp.input_tokens, resp.output_tokens, usd)
-            if not resp.error:
+            # cache only complete replies: a reply cut off by max_tokens would otherwise be replayed forever
+            if not resp.error and parse_answers(resp.text, [q["id"] for q in qs]):
                 cf.write_text(json.dumps(resp.__dict__), encoding="utf-8")
         return qs, resp, cached, usd
 

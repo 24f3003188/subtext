@@ -114,3 +114,36 @@ def test_access_error_stops_early(run_dir, tmp_path, monkeypatch):
     s = evaluate(run_dir, m, _cfg(tmp_path, [m]), progress=lambda *_: None)
     assert len(calls) == 1 and s.skipped_auth > 0
     assert any("access/quota error" in n for n in s.notes)
+
+
+def test_sample_documents_spreads_and_nests():
+    from subtext.eval.runner import sample_documents
+
+    docs = {}
+    for f in range(1, 5):
+        for v in range(1, 5):
+            for cap in ("clean000", "phone100", "crop100"):
+                docs[(f"images/F0{f}-v{v}_{cap}_p1.jpg",)] = [{"id": f"{f}{v}{cap}"}]
+    s12 = list(sample_documents(docs, 12))
+    assert len(s12) == 12
+    assert {k[0].split("_")[0].split("-")[0] for k in s12} == {"images/F01", "images/F02", "images/F03", "images/F04"}
+    assert {k[0].split("_")[1] for k in s12} == {"clean000", "phone100", "crop100"}
+    assert list(sample_documents(docs, 30))[:12] == s12  # samples nest
+    assert list(sample_documents(docs, 12)) == s12  # deterministic
+
+
+def test_shared_subsets():
+    from subtext.score.metrics import shared_subsets
+
+    def rows(ids, ok):
+        return [{"id": i, "capture": "clean0", "correct": ok, "file_id": i} for i in ids]
+
+    out = {
+        "big": {"rows": rows("abcdef", True)},
+        "small": {"rows": rows("ab", False)},
+        "~base": {"rows": rows("abcdef", False)},
+    }
+    sub = shared_subsets(out)
+    assert len(sub) == 1 and sub[0]["basis"] == "small" and sub[0]["items"] == 2
+    assert sub[0]["scores"]["big"]["acc"] == 1.0 and sub[0]["scores"]["small"]["acc"] == 0.0
+    assert "~base" in sub[0]["scores"]
