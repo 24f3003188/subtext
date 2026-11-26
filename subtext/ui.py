@@ -49,6 +49,7 @@ COMMAND_GROUPS = [
             ("eval", "ask models the questions (batched, cached, capped)"),
             ("score", "accuracy, worst-case, and why answers were wrong"),
             ("budget", "money spent so far against the cap"),
+            ("audit", "human check: answer a blind sample, score agreement"),
         ],
     ),
     (

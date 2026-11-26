@@ -47,6 +47,8 @@ python -m venv .venv
   * Two free baselines a model must beat: `~printed-only`, a perfect reader blind to the reviewer's ink, and
     `~majority`.
 
+**How it works, how answers are validated, and findings:** see [TECHNICAL.md](TECHNICAL.md).
+
 ## Commands
 
 | Group | Command | What it does |
@@ -58,6 +60,7 @@ python -m venv .venv
 | | `eval` | Ask models the blind questions: one call per document, cached, budget-capped |
 | | `score` | Accuracy (with CI), worst-case family accuracy, breakdowns, and counterfactual error attribution |
 | | `budget` | Money spent so far against the cap |
+| | `audit` | Human check (G6): you answer a stratified sample from the images alone; `--report` scores agreement with the reference answers |
 | Share | `snapshot` | Save a run's answers/results (no images) to a git-friendly folder |
 | Setup | `doctor` | Setup check (`--probe` also tests model access) |
 

@@ -7,6 +7,7 @@ subtext eval runs/dev16 [--only nova-lite claude-haiku-4.5] [--limit-docs 2] [--
 subtext score runs/dev16
 subtext budget
 subtext snapshot runs/showcase showcase
+subtext audit runs/showcase [--n 100] [--report]
 """
 
 from __future__ import annotations
@@ -414,7 +415,7 @@ def cmd_snapshot(args) -> int:
     if not (src / "manifest.json").exists():
         raise SystemExit(f"{src} is not a run folder")
     dst.mkdir(parents=True, exist_ok=True)
-    keep = ["manifest.json", "tasks.jsonl", "blind", "results", "findings", "private/specs", "private/marks"]
+    keep = ["manifest.json", "tasks.jsonl", "blind", "results", "findings", "audit", "private/specs", "private/marks"]
     n = 0
     for k in keep:
         a, b = src / k, dst / k
@@ -429,6 +430,34 @@ def cmd_snapshot(args) -> int:
             n += 1
     size = sum(f.stat().st_size for f in dst.rglob("*") if f.is_file()) / 1e6
     ui.ok(f"snapshot: {n} files, {size:.1f} MB -> [bold]{dst}[/bold] (images excluded; regenerate from the preset)")
+    return 0
+
+
+def cmd_audit(args) -> int:
+    """G6: a human answers a stratified sample blind; --report scores agreement with the reference answers."""
+    from subtext.audit import report, run_audit
+
+    run = Path(args.run)
+    if not (run / "tasks.jsonl").exists():
+        raise SystemExit(f"{run} is not a run folder")
+    if not args.report:
+        ui.info("answer from the images only; the reference answers are never shown")
+        run_audit(run, n=args.n, seed=args.seed, open_images=not args.no_open)
+    res = report(run)
+    if not res["n"]:
+        ui.warn("no audit answers yet")
+        return 0
+    ci = res["ci95"]
+    ui.table(
+        "human audit (G6): agreement with reference answers",
+        [("question type", "left"), ("n", "right"), ("agree", "right")],
+        [[t, v["n"], ui.pct(v["agree"])] for t, v in res["by_template"].items()]
+        + [["ALL", res["n"], ui.pct(res["agreement"])]],
+    )
+    ui.info(
+        f"95% CI {ci[0] * 100:.1f}-{ci[1] * 100:.1f}%; {len(res['disagreements'])} disagreements listed in "
+        f"{run / 'findings' / 'audit.json'}"
+    )
     return 0
 
 
@@ -572,6 +601,13 @@ def main(argv=None) -> int:
     sn.add_argument("run")
     sn.add_argument("dest")
     sn.set_defaults(fn=cmd_snapshot)
+    au = sub.add_parser("audit", help="human audit (G6): answer a blind sample; --report scores agreement")
+    au.add_argument("run")
+    au.add_argument("--n", type=int, default=100, help="sample size (stratified by question type and capture)")
+    au.add_argument("--seed", type=int, default=0)
+    au.add_argument("--no-open", action="store_true", help="print image paths instead of opening them")
+    au.add_argument("--report", action="store_true", help="only score the answers given so far")
+    au.set_defaults(fn=cmd_audit)
     dr = sub.add_parser("doctor", help="check fonts, keys (never printed), git safety and model access")
     dr.add_argument("--models", default="configs/models.yaml")
     dr.add_argument("--probe", action="store_true", help="also make near-free access calls")
