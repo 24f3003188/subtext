@@ -387,8 +387,9 @@ no annotator and no judge.
   are real and measurable, not that absolute scores transfer to real claims.
 * **Model coverage.** Three models were evaluated. API access during the hackathon limited us to Azure (two
   deployments) and a prepaid gateway. Claude Haiku 5.5 covers a 126-document sample, so its comparison is made on
-  exactly those questions. Adding a model is one config entry, and cached results mean only the new model's calls
-  are paid for.
+  exactly those questions. Organiser-provided credits come at a later stage of the hackathon, and the organisers
+  confirmed that evaluating the models available to us, with a model-agnostic pipeline, is acceptable for this
+  submission. Adding a model is one config entry, and cached results mean only the new model's calls are paid for.
 * **Gateway billing.** At eight parallel requests the gateway reset connections mid-response and appears to have
   billed some of those requests. Those questions have no answer and are excluded from scoring, not counted wrong.
   Concurrency is now capped at three.
