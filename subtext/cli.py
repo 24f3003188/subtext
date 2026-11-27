@@ -7,6 +7,7 @@ subtext eval runs/dev16 [--only nova-lite claude-haiku-4.5] [--limit-docs 2] [--
 subtext score runs/dev16
 subtext budget
 subtext snapshot runs/showcase showcase
+subtext models [list | add | remove | enable | disable | services]
 subtext audit runs/showcase [--n 100] [--report]
 """
 
@@ -380,6 +381,106 @@ def cmd_budget(args) -> int:
     return 0
 
 
+MODELS_ADD_EXAMPLES = """Add a model to configs/models.yaml. Examples:
+  subtext models add sonnet anthropic/claude-sonnet-5.5 --via openrouter --price-in 3 --price-out 15
+  subtext models add gemini-flash gemini-3.8-flash --via gemini --price-in 0.3 --price-out 2.5
+  subtext models add gpt5 my-gpt5-deployment --via azure --price-in 1.25 --price-out 10
+  subtext models add llava llava:13b --via ollama
+Put the key in .env under the name shown by `subtext models services`."""
+
+
+def cmd_models(args) -> int:
+    """List, add, remove, enable or disable models without editing configs/models.yaml by hand."""
+    import os
+    from types import SimpleNamespace
+
+    from subtext.eval import model_config as MC
+    from subtext.eval.providers import load_env
+
+    path = Path(args.models)
+    action = getattr(args, "mcmd", None) or "list"
+    try:
+        if action == "services":
+            ui.table(
+                "services for --via",
+                [("service", "left"), ("what it is", "left"), ("key in .env", "left")],
+                [[k, MC.PRESET_NOTES[k], v.get("key_env", "-")] for k, v in MC.PRESETS.items()],
+            )
+            return 0
+        if action == "add":
+            entry = MC.build_entry(
+                args.name,
+                args.model_id,
+                via=args.via,
+                provider=args.provider,
+                base_url=args.base_url,
+                key_env=args.key_env,
+                api_version=args.api_version,
+                region=args.region,
+                price_in=args.price_in,
+                price_out=args.price_out,
+                max_tokens=args.max_tokens,
+                concurrency=args.concurrency,
+                tpm=args.tpm,
+                enabled=False if args.disabled else None,
+            )
+            MC.add_model(path, entry, replace=args.replace)
+            ui.ok(f"added {args.name} -> {path}")
+            if entry.get("key_env"):
+                load_env()
+                if not os.environ.get(entry["key_env"]):
+                    ui.warn(f"{entry['key_env']} is not set yet: add it to .env (never committed)")
+            if not entry.get("price_in"):
+                ui.warn("no price given: the spending cap cannot count this model's cost (use --price-in/--price-out)")
+            if args.probe:
+                return cmd_probe(SimpleNamespace(models=str(path), only=[args.name]))
+            ui.info(f"next: subtext probe --only {args.name}   then   subtext eval RUN --only {args.name}")
+            return 0
+        if action == "remove":
+            MC.remove_model(path, args.name)
+            ui.ok(f"removed {args.name}")
+            return 0
+        if action in ("enable", "disable"):
+            changed = MC.set_enabled(path, args.name, action == "enable")
+            ui.ok(f"{args.name} {action}d" if changed else f"{args.name} was already {action}d")
+            return 0
+    except MC.ModelConfigError as e:
+        ui.fail(str(e))
+        return 2
+    # list
+    load_env()
+    rows = []
+    for m in MC.load_entries(path):
+        key = m.get("key_env")
+        key_s = "-" if not key else ("[green]set[/green]" if os.environ.get(key) else "[yellow]missing[/yellow]")
+        on = m.get("enabled", True)
+        rows.append(
+            [
+                m["name"],
+                "[green]on[/green]" if on else "[dim]off[/dim]",
+                m.get("provider", "?"),
+                str(m.get("model_id", ""))[:38],
+                key_s,
+                f"{m.get('price_in', 0):g} / {m.get('price_out', 0):g}",
+            ]
+        )
+    ui.table(
+        f"models ({path})",
+        [
+            ("name", "left"),
+            ("eval", "center"),
+            ("provider", "left"),
+            ("model id", "left"),
+            ("key", "center"),
+            ("USD per 1M in / out", "right"),
+        ],
+        rows,
+    )
+    ui.info("'on' models run by default in `subtext eval`; pick others with --only NAME")
+    ui.info("change with: subtext models add | remove | enable | disable | services   (subtext models add -h)")
+    return 0
+
+
 def cmd_probe(args) -> int:
     """Tiny one-image call per model to check access before spending on a real run."""
     import io
@@ -615,6 +716,41 @@ def main(argv=None) -> int:
     sn.add_argument("run")
     sn.add_argument("dest")
     sn.set_defaults(fn=cmd_snapshot)
+    mp = sub.add_parser("models", help="list, add, remove, enable or disable models (no file editing)")
+    mp.add_argument("--models", default="configs/models.yaml")
+    mp.set_defaults(fn=cmd_models)
+    msub = mp.add_subparsers(dest="mcmd", metavar="ACTION")
+    msub.add_parser("list", help="show all models, whether they run by default, and whether their key is set")
+    msub.add_parser("services", help="known services you can pass to --via")
+    ma = msub.add_parser(
+        "add",
+        help="add a model",
+        description=MODELS_ADD_EXAMPLES,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    ma.add_argument("name", help="short name you will use with --only")
+    ma.add_argument("model_id", help="the model id at the service (Azure: the deployment name)")
+    ma.add_argument("--via", help="known service: openai, openrouter, aicredits, gemini, xai, ollama, azure, bedrock")
+    ma.add_argument("--provider", choices=["openai", "azure", "bedrock"], help="protocol, if not using --via")
+    ma.add_argument("--base-url", help="API endpoint (OpenAI-compatible services)")
+    ma.add_argument("--key-env", help="name of the .env variable holding the key")
+    ma.add_argument("--api-version", help="Azure api-version")
+    ma.add_argument("--region", help="Bedrock region")
+    ma.add_argument("--price-in", type=float, help="USD per 1M input tokens (for the spending cap)")
+    ma.add_argument("--price-out", type=float, help="USD per 1M output tokens")
+    ma.add_argument("--max-tokens", type=int, help="output limit; raise it (e.g. 8000+) for models that reason first")
+    ma.add_argument("--concurrency", type=int, help="parallel requests")
+    ma.add_argument("--tpm", type=int, help="tokens-per-minute pacing budget")
+    ma.add_argument("--disabled", action="store_true", help="add it switched off")
+    ma.add_argument("--replace", action="store_true", help="overwrite an existing model with this name")
+    ma.add_argument("--probe", action="store_true", help="test access right away with a near-free call")
+    for act, hlp in (
+        ("remove", "delete a model"),
+        ("enable", "run it by default"),
+        ("disable", "stop running it by default"),
+    ):
+        x = msub.add_parser(act, help=hlp)
+        x.add_argument("name")
     au = sub.add_parser("audit", help="human audit (G6): answer a blind sample; --report scores agreement")
     au.add_argument("run")
     au.add_argument("--n", type=int, default=100, help="sample size (stratified by question type and capture)")

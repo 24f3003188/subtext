@@ -51,6 +51,7 @@ COMMAND_GROUPS = [
     (
         "EVALUATE",
         [
+            ("models", "list, add, remove, switch models on/off"),
             ("probe", "check model access with a tiny, near-free call"),
             ("eval", "ask models the questions (batched, cached, capped)"),
             ("score", "accuracy, worst-case, and why answers were wrong"),

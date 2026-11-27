@@ -113,6 +113,7 @@ subtext score showcase             # re-scores our saved results, no model neede
 | `subtext generate` | Builds a test set: claim files, questions, correct answers and page images. Every setting is an option (`subtext help generate`) and is saved with the output, so any run can be repeated exactly |
 | `subtext preview` | Draws one claim file so you can look at it |
 | `subtext validate` | Re-checks a test set: answers, images, and that no answer leaks into a question |
+| `subtext models` | Lists, adds, removes and switches models on or off, without editing any file |
 | `subtext probe` | Checks that your model keys work, with a tiny, near-free call |
 | `subtext eval` | Asks models the questions. Answers are cached and spending is capped |
 | `subtext score` | Scores the answers and explains the mistakes |
@@ -135,17 +136,24 @@ The same seed produces the same images on Windows, macOS and Linux, because the 
 
 ## Test your own models
 
-Models are listed in [`configs/models.yaml`](configs/models.yaml). The tool works with Azure AI Foundry, AWS
-Bedrock, any OpenAI-compatible service, or a model running on your own computer. Adding a model is one entry:
+Manage models straight from the command line. No file editing needed.
 
-```yaml
-- {name: my-model, provider: openai, base_url: "https://api.example.com/v1", key_env: MY_API_KEY,
-   model_id: vendor/model-name, price_in: 1.00, price_out: 4.00}
+```powershell
+subtext models                      # show every model, whether it runs by default, and whether its key is set
+subtext models services             # services the tool already knows, and the key name each one needs
+subtext models add sonnet anthropic/claude-sonnet-5.5 --via openrouter --price-in 3 --price-out 15 --probe
+subtext models disable gpt-4.1-mini # stop running a model by default (enable turns it back on)
+subtext models remove sonnet
 ```
+
+Known services include OpenAI, OpenRouter, Google Gemini, xAI, Azure AI Foundry, AWS Bedrock and a model running
+on your own computer through Ollama. Any other OpenAI-compatible service works with `--base-url` and `--key-env`.
+`--probe` checks the new model's access straight away with a near-free call.
 
 Put the key itself in a local `.env` file (copy `.env.example`). That file is never committed, and a test fails if
 a key ever appears in a tracked file. Every answer is cached, so adding a model later costs only that model's calls,
-and a spending cap stops a run before it goes over budget.
+and a spending cap stops a run before it goes over budget. The model list lives in
+[`configs/models.yaml`](configs/models.yaml) if you prefer to edit it directly.
 
 ## Project layout
 
