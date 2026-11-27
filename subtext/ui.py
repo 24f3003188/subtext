@@ -6,6 +6,7 @@ Set NO_COLOR=1 to disable colour everywhere.
 
 from __future__ import annotations
 
+import os
 import sys
 
 from rich.console import Console
@@ -19,7 +20,12 @@ if sys.platform == "win32":  # make box-drawing banner characters safe on Window
         except (AttributeError, ValueError):
             pass
 
-console = Console(highlight=False)
+# FORCE_COLOR=1 keeps colours when output is piped (e.g. recording the README GIFs); NO_COLOR still wins
+console = (
+    Console(highlight=False, force_terminal=True, color_system="truecolor", legacy_windows=False)
+    if os.environ.get("FORCE_COLOR") and not os.environ.get("NO_COLOR")
+    else Console(highlight=False)
+)
 
 VERSION = "0.1.0"
 
