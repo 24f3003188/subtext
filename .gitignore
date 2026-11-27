@@ -12,3 +12,7 @@ __pycache__/
 # generated artifacts (regenerate with `subtext generate`)
 runs/
 research/pilots/out*/
+
+# demo film workspace (source kept locally until delivery)
+subtext-film/
+subtext-launch/

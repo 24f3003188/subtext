@@ -57,7 +57,7 @@ answers every version correctly.
 ## What we found
 
 We built a fixed test set of **320 documents and 3,840 questions** and asked three models. The scores below are on
-the same 1,560 questions (Claude Haiku 5.5 answered a 126-document sample; both GPT models answered everything).
+the same 1,560 questions (Claude Haiku 5.5 answered a 130-document sample; both GPT models answered everything).
 
 | | Accuracy | Bill totals and line lists | Reads handwritten "NME" notes |
 |---|---|---|---|

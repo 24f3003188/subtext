@@ -261,7 +261,7 @@ wrong; a request that got no reply at all (a network or rate-limit error) is exc
 
 **Models:**
 * **GPT-4.1 and GPT-4.1-mini** (Azure AI Foundry) answered all 320 documents.
-* **Claude Haiku 5.5** (through an OpenAI-compatible gateway) answered a spread-out sample of **126 documents
+* **Claude Haiku 5.5** (through an OpenAI-compatible gateway) answered a spread-out sample of **130 documents
   (1,560 questions)**, chosen to cover every capture and claim family. The sample was budget-limited, and the
   gateway's balance ran out mid-run.
 
@@ -276,7 +276,7 @@ of the request, and a global cost ledger enforces a hard budget cap.
 |---|---|---|---|
 | GPT-4.1 | 320 docs | 2.76 M | $6.98 |
 | GPT-4.1-mini | 320 docs | 3.25 M | $1.55 |
-| Claude Haiku 5.5 | 126 docs answered | 3.02 M | $1.00 by our ledger* |
+| Claude Haiku 5.5 | 130 docs answered | 3.02 M | $1.00 by our ledger* |
 
 \* The gateway also billed some requests it dropped mid-response; see Section 7.
 
@@ -386,7 +386,7 @@ no annotator and no judge.
 * **Synthetic documents.** The pages are cleaner and more regular than real archives. We claim that the failure modes
   are real and measurable, not that absolute scores transfer to real claims.
 * **Model coverage.** Three models were evaluated. API access during the hackathon limited us to Azure (two
-  deployments) and a prepaid gateway. Claude Haiku 5.5 covers a 126-document sample, so its comparison is made on
+  deployments) and a prepaid gateway. Claude Haiku 5.5 covers a 130-document sample, so its comparison is made on
   exactly those questions. Organiser-provided credits come at a later stage of the hackathon, and the organisers
   confirmed that evaluating the models available to us, with a model-agnostic pipeline, is acceptable for this
   submission. Adding a model is one config entry, and cached results mean only the new model's calls are paid for.
