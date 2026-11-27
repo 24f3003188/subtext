@@ -212,7 +212,7 @@ analysis (Section 5.3).
 | **G3** twin identity | printed and family layers pixel-identical across a family | family dropped | 16/16 pass |
 | **G4** evidence survives capture | each traced mark still differs visibly from a same-seed capture without it; for bill and memo questions, every row (margins included) is in frame, since an unmarked row is evidence too | answer relabelled `CANNOT_DETERMINE` | 3,673 pass; 167 relabelled (4.3%), all from the crop profile |
 | **G5** blind baselines | printed-only reader and majority guess (Section 4.3) | reported | see Table 1 |
-| **G6** human audit | a person answers a stratified sample from the images alone (`subtext audit`) | reported with a Wilson 95% CI | pending at time of writing |
+| **G6** human audit | a person answers a stratified sample from the images alone (`subtext audit`) | reported with a Wilson 95% CI | tool provided; not run for this submission (see Section 7) |
 | **G7** schema and leakage | strict schemas; the blind file never contains answers; answers never appear in question text | run fails | pass |
 
 G4 compares the captured page against a capture of the same page *without* the relevant ink layer, using the same
@@ -395,8 +395,10 @@ no annotator and no judge.
   Concurrency is now capped at three.
 * **Single sample per question.** Each question was asked once, at default temperature. CIs capture variation across
   claim files, not across repeated calls.
-* **G4 is a pixel test.** It can pass a mark that a person would still find hard to read. The human audit (G6)
-  bounds this; at the time of writing it was still to be run.
+* **G4 is a pixel test, and no human audit was run.** G4 can pass a mark that a person would still find hard to
+  read, for example a faint pencil note on a low-light photo. The audit tool (G6, `subtext audit`) is built to
+  bound this: a person answers a stratified sample from the images alone, scored against the reference answers.
+  It was not run for this submission, so human readability of every item is not independently confirmed.
 * **OCR leakage.** In pilots, OCR plus an LLM recovered some marks from artefacts (a tick read as a stray glyph).
   Visual necessity is therefore established against the clean printed layer (G5), not against every OCR engine.
 * **Templated language.** Templated questions limit linguistic variety. Phrasing is randomised among several
