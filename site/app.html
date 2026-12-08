@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBTEXT app · Build a claim file</title>
+<meta name="description" content="Build a synthetic claim file live, or open any of the 320 showcase documents and compare each model's answer with the correct one.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="stylesheet" href="/app.css?v=6">
+</head>
+<body>
+<div class="page">
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">SUBTEXT</a>
+      <div class="nav-right">
+        <nav class="nav-menu">
+          <a href="/#how">How it works</a>
+          <a href="/app" class="current">App</a>
+          <a href="https://github.com/24f3003188/subtext" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="cta" href="#generator">Build a claim file <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"></button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="hero hero-app">
+      <div class="hero-content">
+        <div class="hero-label">SUBTEXT app</div>
+        <div class="hero-copy">
+          <h1 class="h1">Build a claim file, or open one the models already answered. <span class="dim">Both run on the real generator.</span></h1>
+          <p class="body">The generator samples a claim, solves every question, draws the pages with reviewer ink and photographs them. The explorer redraws any showcase document from its seed and shows what each model said about it. To fully experience SUBTEXT, <a href="#cli" style="color:#fff">use the command line tool</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ honesty note ============ -->
+    <section class="section" id="live">
+      <div class="section-title">What runs live</div>
+      <div class="col stack" style="gap:30px">
+        <div class="stack" style="gap:20px">
+          <p>This page does not call any AI model. The generator, the rule solver, the capture effects and the validity gates run on the server each time you press the button. The model answers in the explorer were recorded once, during the showcase run, and are replayed from the saved results.</p>
+          <p class="gray">Every model call costs money, and we have not been given any model credits for this hackathon so far, so our budget for calls is very limited. The Claude gateway ran out of credit partway through the showcase run, and AWS Bedrock gave our account no model quota. Sending every visitor's file to a paid model would use up what is left, so we recorded the answers once and replay them here.</p>
+        </div>
+        <div>
+          <div class="label gray" style="padding-bottom:20px">Ways to get model answers on new files</div>
+          <div class="rows">
+            <div class="row"><div class="name"><span>Run a model on your own computer</span><span class="sub"><span class="mono">subtext models add llava llava:13b --via ollama</span>, then <span class="mono">subtext eval</span>. Local models cost nothing per call.</span></div><div class="value">Free</div></div>
+            <div class="row"><div class="name"><span>Use your own API key</span><span class="sub">Add any OpenAI-compatible, Azure, Gemini or Bedrock model with <span class="mono">subtext models add</span>. The spending cap stops a run before it passes your budget.</span></div><div class="value">Your key</div></div>
+            <div class="row"><div class="name"><span>Try one file by hand</span><span class="sub">Build a file below, give its pages and the prompt to any chat model, and compare its reply with the solver's answer.</span></div><div class="value">Free</div></div>
+            <div class="row"><div class="name"><span>Re-score our saved answers</span><span class="sub"><span class="mono">subtext score showcase</span> recomputes every number on this site from the committed answers.</span></div><div class="value">Free</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ generator ============ -->
+    <section class="section" id="generator">
+      <div class="section-title">Generator</div>
+      <div class="col">
+        <form class="controls" id="gen-form" autocomplete="off">
+          <label class="field">
+            <span class="label gray">Seed</span>
+            <input class="input" type="number" name="seed" value="7" min="0" max="10000000" step="1">
+            <span class="hint">Any number. The same number always builds the same claim.</span>
+          </label>
+          <label class="field">
+            <span class="label gray">Review rules</span>
+            <select class="input" name="pack"></select>
+            <span class="hint">What the reviewer's marks mean. Details below.</span>
+          </label>
+          <label class="field">
+            <span class="label gray">Photo type</span>
+            <select class="input" name="capture"></select>
+            <span class="hint" id="capture-help"></span>
+          </label>
+          <label class="field">
+            <span class="label gray">Photo strength <span id="strength-val">1.0</span></span>
+            <input class="range" type="range" name="strength" min="0.2" max="1.5" step="0.1" value="1.0">
+            <span class="hint">How strong the photo effects are. Higher is harder to read.</span>
+          </label>
+          <div class="field field-wide">
+            <span class="label gray">Version (twin)</span>
+            <span class="hint" style="margin-top:-4px">All four versions share every printed word. Only the reviewer's pen marks differ, so the answers differ.</span>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="variant" value="1" checked><span>1</span></label>
+              <label><input type="radio" name="variant" value="2"><span>2</span></label>
+              <label><input type="radio" name="variant" value="3"><span>3</span></label>
+              <label><input type="radio" name="variant" value="4"><span>4</span></label>
+            </div>
+          </div>
+          <p class="field-wide gray pack-help" id="pack-help"></p>
+          <div class="field-wide orb-row">
+            <button class="orb-btn" id="gen-btn" type="submit" data-state="idle" aria-live="polite">
+              <span class="orb" aria-hidden="true"><span class="orb-swirl"></span><span class="orb-glint"></span></span>
+              <span class="orb-label" id="gen-label">Build claim file</span>
+            </button>
+            <span class="label gray" id="gen-note">About 20 seconds on a new setting. Repeats are instant.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="output" id="gen-out" hidden>
+      <div class="output-head">
+        <div class="gray" id="gen-title"></div>
+        <p class="gray" id="gen-summary"></p>
+      </div>
+      <div class="pages" id="gen-pages"></div>
+      <p class="gray howto">How to read this: each row is a question a model would be asked about this file. The right column is the correct answer, worked out by the rule solver from the claim data. The tags under a row are the pen marks and printed fields that answer depends on. A yellow tag is a mark the photo destroyed, so the honest answer becomes "cannot determine".</p>
+      <div class="qtable">
+        <div class="qhead label gray"><span>Question</span><span>Solver answer</span></div>
+        <div id="gen-rows"></div>
+      </div>
+      <details class="prompt">
+        <summary class="label gray">The prompt a model receives for the first question</summary>
+        <p class="gray" id="gen-prompt"></p>
+      </details>
+    </section>
+
+    <!-- ============ explorer ============ -->
+    <section class="section" id="explorer">
+      <div class="section-title">Explorer</div>
+      <div class="col stack" style="gap:20px">
+        <p class="gray">The showcase set has 16 claim families, 4 ink twins and 5 captures: 320 documents and 3,840 questions. Pick one to see each model's saved answer next to the correct one.</p>
+        <div class="doc-pick">
+          <select class="input" id="doc-select"></select>
+          <button class="ghost-btn" id="doc-random" type="button">Random</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="output" id="ex-out">
+      <div class="output-head">
+        <div class="gray" id="ex-title">Loading…</div>
+        <div class="score-chips" id="ex-score"></div>
+      </div>
+      <div class="pages" id="ex-pages"></div>
+      <div class="qtable qtable-ex">
+        <div class="qhead label gray"><span>Question</span><span>Correct</span><span>Claude Haiku 5.5</span><span>GPT-4.1</span><span>GPT-4.1-mini</span></div>
+        <div id="ex-rows"></div>
+      </div>
+      <p class="label gray legend">A green dot is a correct answer and a red dot is a wrong one. Under each wrong answer, the grey text says what the model got wrong, worked out by comparing its answer with every mark on the page.</p>
+    </section>
+
+    <!-- ============ results ============ -->
+    <section class="section" id="results">
+      <div class="section-title">Results</div>
+      <div class="col">
+        <div class="rows" id="acc-rows"></div>
+        <p class="rows-note" id="acc-note"></p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="section-title">Marks each model notices</div>
+      <div class="col">
+        <div class="rows" id="mark-rows"></div>
+        <p class="rows-note">Share of decisive marked lines each model listed, across all captures. The number on the right is Claude Haiku 5.5.</p>
+      </div>
+    </section>
+
+    <section class="section" id="cli">
+      <div class="section-title">Command line</div>
+      <div class="col cli-block">
+        <div class="stack" style="gap:20px">
+          <p>To fully experience SUBTEXT, use the command line tool.</p>
+          <p class="gray">This website shows one claim file at a time with saved model answers. The CLI builds whole test sets, runs any vision model on them, checks every answer and explains each mistake, all on your own machine.</p>
+        </div>
+        <div class="code" data-copy="git clone https://github.com/24f3003188/subtext.git
+cd subtext
+python -m venv .venv
+.venv\Scripts\pip install -e &quot;.[dev,eval,docs]&quot;
+.venv\Scripts\subtext"><button class="copy-btn" type="button">Copy</button><span class="c"># Python 3.11 or newer. On macOS or Linux use .venv/bin/</span>
+<span class="p">git clone</span> https://github.com/24f3003188/subtext.git
+<span class="p">cd</span> subtext
+<span class="p">python</span> -m venv .venv
+<span class="p">.venv\Scripts\pip</span> install -e ".[dev,eval,docs]"
+<span class="p">.venv\Scripts\subtext</span></div>
+        <div class="rows cli-rows">
+          <div class="row"><div class="name"><span>Build a test set</span><span class="sub">Any number of claim files, rule sets and photo types, with every answer attached.</span></div><div class="value">subtext generate</div></div>
+          <div class="row"><div class="name"><span>Run your models</span><span class="sub">Add a model in one line, then ask it every question. Answers are cached and a spending cap protects your budget.</span></div><div class="value">subtext eval</div></div>
+          <div class="row"><div class="name"><span>Score and explain</span><span class="sub">Accuracy by photo type and question type, plus the traced cause of every wrong answer.</span></div><div class="value">subtext score</div></div>
+          <div class="row"><div class="name"><span>Check a test set</span><span class="sub">Re-solves every answer, checks the images and makes sure no answer leaks into a question.</span></div><div class="value">subtext validate</div></div>
+        </div>
+        <a class="cta" href="https://github.com/24f3003188/subtext#quick-start" target="_blank" rel="noopener">Full setup guide on GitHub <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="line"></div>
+    <div class="footer-row">
+      <a href="/">SUBTEXT</a>
+      <div class="footer-mid">
+        <div class="footer-menu">
+          <a href="/">Home</a>
+          <a href="https://github.com/24f3003188/subtext" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/24f3003188/subtext/blob/main/TECHNICAL.md" target="_blank" rel="noopener">Technical write-up</a>
+        </div>
+        <div class="footer-right">Team Ajeet: Atharv, Dev<br>All people, hospitals and insurers are invented.<br>For testing AI systems only.</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-bar"><span class="label" id="lb-caption">Scroll to read. Click the page to zoom.</span><button class="lb-close" id="lb-close" type="button" aria-label="Close">×</button></div>
+  <img alt="Page, full size">
+</div>
+
+<script src="/site.js?v=6"></script>
+<script src="/app.js?v=6"></script>
+</body>
+</html>

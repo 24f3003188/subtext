@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBTEXT · Does AI read the ink that decides the money?</title>
+<meta name="description" content="SUBTEXT generates synthetic health-insurance claim files with reviewer ink, photographs them like real paperwork, and tests whether AI models read the marks that decide what gets paid.">
+<meta property="og:title" content="SUBTEXT · Does AI read the ink that decides the money?">
+<meta property="og:description" content="A visual task factory for annotated insurance claim files, with answers computed before any page is drawn.">
+<meta property="og:image" content="/assets/hero.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=6">
+</head>
+<body>
+<div class="page">
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">SUBTEXT</a>
+      <div class="nav-right">
+        <nav class="nav-menu">
+          <a href="#how">How it works</a>
+          <a href="/app">App</a>
+          <a href="https://github.com/24f3003188/subtext" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="cta" href="/app">Open the app <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"></button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-label">About SUBTEXT</div>
+        <div class="hero-copy">
+          <h1 class="h1">The bill says what was charged. The pen decides what gets paid. <span class="dim">SUBTEXT tests whether AI reads the pen.</span></h1>
+          <p class="body">SUBTEXT builds synthetic Indian health-insurance claim files, marks them up the way a claims reviewer does, and photographs them the way they arrive in real life. Every question has an answer a rule solver worked out before the first page was drawn.</p>
+          <a class="cta" href="/app">Open the app <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-image reveal" style="background-image:url('/assets/hero.jpg')" role="img" aria-label="Abstract blurred image of two people facing each other"></div>
+    </section>
+
+    <section class="tiles-section">
+      <div class="label gray">Every claim file is captured seven ways</div>
+      <div class="tiles">
+        <div class="tile"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5"><rect x="6" y="3" width="14" height="20" rx="1.5"/><path d="M9 8h8M9 12h8M9 16h5"/></svg><span class="label">Clean</span></div>
+        <div class="tile"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5"><rect x="6" y="3" width="14" height="20" rx="1.5" transform="rotate(-4 13 13)"/><path d="M3 13h20" stroke-dasharray="2 2"/></svg><span class="label">Scan</span></div>
+        <div class="tile"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5"><rect x="5" y="9" width="16" height="10" rx="1.5"/><path d="M8 9V4h10v5M8 19v3h10v-3"/></svg><span class="label">Fax</span></div>
+        <div class="tile"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5"><rect x="8" y="2.5" width="10" height="21" rx="2"/><circle cx="13" cy="20" r="0.8" fill="#fff"/></svg><span class="label">Phone</span></div>
+        <div class="tile"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5"><path d="M6 3h14v20H6z"/><path d="M6 9.7h14M6 16.3h14" stroke-dasharray="2 1.5"/></svg><span class="label">Fold</span></div>
+        <div class="tile"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5"><path d="M18 15.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 7.5 11.5z"/></svg><span class="label">Low light</span></div>
+        <div class="tile"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5"><path d="M7 2v17h17"/><path d="M2 7h17v17"/></svg><span class="label">Crop</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-title">How it works</div>
+      <div class="col link-list">
+        <div class="link-item reveal">
+          <div class="stack"><a class="cta" href="/app">Answers before pixels <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <p class="text">A rule solver computes every answer from the claim data, then the pages are drawn. No person or model labels an image.</p></div>
+          <div class="line"></div>
+        </div>
+        <div class="link-item reveal">
+          <div class="stack"><a class="cta" href="/app">Twins <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <p class="text">Each claim comes in four versions with the same printed words and different ink. A model scores only if it gets all four right.</p></div>
+          <div class="line"></div>
+        </div>
+        <div class="link-item reveal">
+          <div class="stack"><a class="cta" href="/app">Seven validity gates <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <p class="text">The gates check that marks land on the right rows and survive the photo. When a crop hides a stamp, the answer becomes CANNOT_DETERMINE.</p></div>
+          <div class="line"></div>
+        </div>
+        <div class="link-item reveal">
+          <div class="stack"><a class="cta" href="/app">Mistakes with reasons <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <p class="text">Each wrong answer is traced to its cause. <span class="mono">missed:stamp_nonpayable@6</span> means the model missed the stamp on bill line 6.</p></div>
+          <div class="line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section use-section">
+      <div class="cards">
+        <a class="card reveal" href="/app#generator" style="background-image:url('/assets/card-1.jpg')">
+          <div class="caption"><span class="cta">Build a claim file on the server <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+        </a>
+        <a class="card reveal" href="/app#explorer" style="background-image:url('/assets/card-2.jpg')">
+          <div class="caption"><span class="cta">See what each model answered <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+        </a>
+      </div>
+      <div class="use-intro">
+        <div class="gray">SUBTEXT in use</div>
+        <p class="gray">Pick a seed, a rule pack and a capture, and the app builds a claim file in about 20 seconds. The explorer opens any of the 320 showcase documents and puts each model's answer next to the correct one.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Findings</div>
+      <div class="col updates">
+        <article class="update reveal">
+          <div class="update-body">
+            <div class="update-text">
+              <span class="meta">Accuracy on 1,560 shared questions</span>
+              <span>Claude Haiku 5.5 reads the ink best</span>
+              <p>Haiku scored 83.3% on its 130-document sample. On the same questions GPT-4.1 scored 60.5% and GPT-4.1-mini 59.6%. A reader that sees every printed word and no ink scores 46.0%.</p>
+            </div>
+            <div class="update-image" style="background-image:url('/assets/update.jpg')" role="img" aria-label="Abstract blurred image"></div>
+          </div>
+          <div class="line"></div>
+        </article>
+        <article class="update reveal">
+          <div class="update-body">
+            <div class="update-text">
+              <span class="meta">Bill totals</span>
+              <span>The GPT models got no bill total right</span>
+              <p>Both GPT models missed every bill total and every list of disallowed lines. Haiku got about half of them. GPT-4.1 noticed 29% of the handwritten NME notes; Haiku noticed 86%.</p>
+            </div>
+          </div>
+          <div class="line"></div>
+        </article>
+        <article class="update reveal">
+          <div class="update-body">
+            <div class="update-text">
+              <span class="meta">Abstention</span>
+              <span>No model says "I can't tell"</span>
+              <p>On 167 questions where the photo destroyed the evidence, both GPT models still gave a confident answer every time. Clean scans flatter every model: Haiku drops from 99% to 75-85% on phone, fold, low-light and cropped shots.</p>
+            </div>
+          </div>
+          <div class="line"></div>
+        </article>
+        <div class="updates-cta"><a class="cta" href="https://github.com/24f3003188/subtext/blob/main/TECHNICAL.md" target="_blank" rel="noopener">Read the technical write-up <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="section" id="cli">
+      <div class="section-title">Command line</div>
+      <div class="col cli-block">
+        <div class="stack" style="gap:20px">
+          <p>To fully experience SUBTEXT, use the command line tool.</p>
+          <p class="gray">This website shows one claim file at a time with saved model answers. The CLI builds whole test sets, runs any vision model on them, checks every answer and explains each mistake, all on your own machine.</p>
+        </div>
+        <div class="code" data-copy="git clone https://github.com/24f3003188/subtext.git
+cd subtext
+python -m venv .venv
+.venv\Scripts\pip install -e &quot;.[dev,eval,docs]&quot;
+.venv\Scripts\subtext"><button class="copy-btn" type="button">Copy</button><span class="c"># Python 3.11 or newer. On macOS or Linux use .venv/bin/</span>
+<span class="p">git clone</span> https://github.com/24f3003188/subtext.git
+<span class="p">cd</span> subtext
+<span class="p">python</span> -m venv .venv
+<span class="p">.venv\Scripts\pip</span> install -e ".[dev,eval,docs]"
+<span class="p">.venv\Scripts\subtext</span></div>
+        <div class="rows cli-rows">
+          <div class="row"><div class="name"><span>Build a test set</span><span class="sub">Any number of claim files, rule sets and photo types, with every answer attached.</span></div><div class="value">subtext generate</div></div>
+          <div class="row"><div class="name"><span>Run your models</span><span class="sub">Add a model in one line, then ask it every question. Answers are cached and a spending cap protects your budget.</span></div><div class="value">subtext eval</div></div>
+          <div class="row"><div class="name"><span>Score and explain</span><span class="sub">Accuracy by photo type and question type, plus the traced cause of every wrong answer.</span></div><div class="value">subtext score</div></div>
+          <div class="row"><div class="name"><span>Check a test set</span><span class="sub">Re-solves every answer, checks the images and makes sure no answer leaks into a question.</span></div><div class="value">subtext validate</div></div>
+        </div>
+        <a class="cta" href="https://github.com/24f3003188/subtext#quick-start" target="_blank" rel="noopener">Full setup guide on GitHub <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">FAQ</div>
+      <div class="col faq">
+        <div class="qa open"><div class="qa-q"><span class="qa-icon"></span><span>Is any of this real patient data?</span></div><div class="qa-a"><div>No. Every person, hospital and insurer is invented, and every page carries a SYNTHETIC SPECIMEN footer. SUBTEXT is for testing AI systems and must not be used to make real claims.</div></div></div>
+        <div class="line"></div>
+        <div class="qa"><div class="qa-q"><span class="qa-icon"></span><span>Does the app call AI models live?</span></div><div class="qa-a"><div>No. The generator, solver and gates run live, but model answers are replayed from the showcase run. Every model call costs money, and we have not been given any model credits for this hackathon so far, so we cannot pay for live calls on every visit. You can run your own model with <span class="mono">subtext eval</span>, free with a local Ollama model.</div></div></div>
+        <div class="line"></div>
+        <div class="qa"><div class="qa-q"><span class="qa-icon"></span><span>Why did Claude answer only 130 documents?</span></div><div class="qa-a"><div>We reached Claude through a prepaid gateway, and its balance ran out after 130 documents. All three models are compared on those same 1,560 questions.</div></div></div>
+        <div class="line"></div>
+        <div class="qa"><div class="qa-q"><span class="qa-icon"></span><span>Can I test my own model?</span></div><div class="qa-a"><div>Yes. <span class="mono">subtext models add</span> registers any OpenAI-compatible, Azure, Bedrock or Ollama model, and a spending cap stops a run before it goes over budget.</div></div></div>
+        <div class="line"></div>
+        <div class="qa"><div class="qa-q"><span class="qa-icon"></span><span>Can I rebuild the showcase myself?</span></div><div class="qa-a"><div><span class="mono">subtext generate --preset showcase</span> rebuilds the same 320 documents byte for byte from one seed, on Windows, macOS or Linux. The fonts ship with the project.</div></div></div>
+        <div class="line"></div>
+        <div class="qa"><div class="qa-q"><span class="qa-icon"></span><span>Was a human audit run?</span></div><div class="qa-a"><div>The audit tool is built, but we did not run it for this submission. The technical write-up says so.</div></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="line"></div>
+    <div class="footer-row">
+      <a href="/">SUBTEXT</a>
+      <div class="footer-mid">
+        <div class="footer-menu">
+          <a href="/app">Open the app</a>
+          <a href="https://github.com/24f3003188/subtext" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/24f3003188/subtext/blob/main/TECHNICAL.md" target="_blank" rel="noopener">Technical write-up</a>
+        </div>
+        <div class="footer-right">Team Ajeet: Atharv, Dev<br>Innodata AI Hackathon 2026<br>Track 2: Visual Task Factory</div>
+      </div>
+    </div>
+  </footer>
+</div>
+<script src="/site.js?v=6"></script>
+</body>
+</html>
