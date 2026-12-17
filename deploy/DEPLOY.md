@@ -58,29 +58,50 @@ sudo journalctl -u subtext -n 50                # app errors
 Update to the latest code after a new push:
 
 ```bash
-cd /home/subtext/subtext && sudo -u subtext git pull && sudo systemctl restart subtext
+sudo -u subtext git -C /home/subtext/subtext pull && sudo systemctl restart subtext
 ```
 
 ## Optional: HTTPS link
 
-The plain `http://IP` link works. For an `https://` address with no domain, in a shell on the instance:
+The plain `http://IP` link works. For an `https://` address with no domain, use Caddy and the free `sslip.io`
+name for your IP: the IP with dashes instead of dots, so `13.233.1.2` becomes `13-233-1-2.sslip.io`.
 
-```bash
-sudo apt-get install -y debian-keyring debian-archive-keyring apt-transport-https curl
-curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
-sudo apt-get update && sudo apt-get install -y caddy
-```
+1. Attach an Elastic IP first (step 3 above). The name is tied to the IP, and without one the IP changes when the
+   instance stops.
+2. In the security group, add inbound rule HTTPS, port 443, source `0.0.0.0/0`. Keep port 80 open: Caddy needs it
+   to get the certificate.
+3. Open a shell: EC2 console, select the instance, Connect, EC2 Instance Connect, Connect. If that fails, add an
+   inbound SSH rule (port 22) and try again.
+4. Move the app off port 80 so Caddy can use it:
 
-then move the app to port 7860 (`sudo sed -i 's/PORT=80/PORT=7860/' /etc/systemd/system/subtext.service`), point
-Caddy at it with the free `sslip.io` name for your IP (dashes instead of dots, e.g. `13-233-1-2.sslip.io`):
+   ```bash
+   sudo sed -i 's/PORT=80/PORT=7860/' /etc/systemd/system/subtext.service
+   sudo systemctl daemon-reload && sudo systemctl restart subtext
+   curl -s localhost:7860/api/meta | head -c 100
+   ```
 
-```bash
-echo '13-233-1-2.sslip.io { reverse_proxy localhost:7860 }' | sudo tee /etc/caddy/Caddyfile
-sudo systemctl daemon-reload && sudo systemctl restart subtext caddy
-```
+   The last line should print some JSON.
+5. Install Caddy:
 
-and open port 443 in the security group. The link becomes `https://13-233-1-2.sslip.io/`.
+   ```bash
+   sudo apt-get install -y debian-keyring debian-archive-keyring apt-transport-https curl
+   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+   sudo apt-get update && sudo apt-get install -y caddy
+   ```
+
+6. Point Caddy at the app. This looks up your public IP and builds the name for you:
+
+   ```bash
+   IP=$(curl -s https://checkip.amazonaws.com); NAME=$(echo "$IP" | tr . -).sslip.io
+   printf "$NAME {\n\treverse_proxy localhost:7860\n}\n" | sudo tee /etc/caddy/Caddyfile
+   sudo systemctl restart caddy; echo "Your link: https://$NAME/"
+   ```
+
+7. Open the link it printed. The first load can take up to a minute while Caddy gets the certificate.
+   If it does not load, `sudo journalctl -u caddy -n 50` shows why.
+
+After this the plain `http://IP` address no longer shows the site; use the https link.
 
 ## Cost and shutdown
 
