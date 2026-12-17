@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SUBTEXT walkthrough · One full run, step by step</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=6">
+<style>
+/* Walkthrough page. Uses the site tokens from styles.css. */
+.nav { position: relative; }
+.wt-hero { padding-bottom: 60px; }
+.bar {
+  position: sticky; top: 0; z-index: 6; width: 100%; display: flex; justify-content: center;
+  background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--divider);
+}
+.bar-inner { width: 100%; max-width: var(--max); padding: 12px var(--gutter); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bar button.step {
+  height: 36px; padding: 0 14px; border: 0; border-radius: 100px; background: var(--surface); color: var(--gray);
+  font-size: 14px; cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.bar button.step:hover { background: var(--surface-2); color: #fff; }
+.bar button.step.on { background: #fff; color: #000; }
+.bar .sp { flex: 1; }
+.twin { display: flex; gap: 4px; background: var(--surface); border-radius: 100px; padding: 4px; }
+.twin button { height: 30px; padding: 0 12px; border: 0; border-radius: 100px; background: transparent; color: var(--gray); font-size: 14px; cursor: pointer; }
+.twin button.on { background: #fff; color: #000; }
+
+#main { width: 100%; max-width: var(--max); padding: 60px var(--gutter) 100px; }
+#main section.enter { animation: rise 0.6s var(--ease) both; }
+h2 { font-size: 40px; line-height: 45px; letter-spacing: -0.01em; font-weight: 550; margin: 0 0 16px; text-wrap: balance; }
+.lead { color: var(--gray); margin: 0 0 40px; max-width: 800px; }
+.box { background: var(--surface); border-radius: var(--radius); padding: 24px; margin: 0 0 20px; }
+.box h3 { font-size: 20px; font-weight: 550; margin: 0 0 16px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid2 > .box { margin: 0; }
+.grid2 + .stepnav, .grid2 + .box { margin-top: 20px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 21px; }
+th, td { border-bottom: 1px solid var(--divider); padding: 9px 10px; text-align: left; vertical-align: top; }
+th { color: var(--gray); font-weight: 550; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.marked { background: rgba(255, 255, 255, 0.035); }
+tr.out td { color: #555; text-decoration: line-through; }
+tr.out td.mk { text-decoration: none; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; color: #ccc; }
+
+.pill { display: inline-block; border-radius: 100px; padding: 2px 10px; font-size: 13px; line-height: 19px; font-weight: 550; white-space: nowrap; }
+.k-strike, .k-stamp_nonpayable, .k-nme { background: rgba(255, 90, 79, 0.16); color: #ff8a80; }
+.k-valid_reinstate { background: rgba(32, 227, 160, 0.14); color: #5ef0b8; }
+.k-underline { background: var(--surface-2); color: #aaa; }
+.ok { color: #20e3a0; font-weight: 600; }
+.bad { color: #ff6b6b; font-weight: 600; }
+.big { font-size: 34px; line-height: 38px; font-weight: 550; font-variant-numeric: tabular-nums; }
+
+.btn {
+  height: 44px; padding: 0 20px; border: 0; border-radius: 100px; background: #fff; color: #000; font-size: 16px; font-weight: 600;
+  cursor: pointer; transition: transform 0.25s var(--ease), box-shadow 0.4s var(--ease);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 40px -10px rgba(47, 120, 255, 0.55); }
+.btn.ghost { background: var(--surface); color: #fff; }
+.btn.ghost:hover { background: var(--surface-2); box-shadow: none; }
+.stepnav { display: flex; justify-content: space-between; margin-top: 40px; }
+
+.tools { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 0 0 16px; font-size: 15px; line-height: 21px; }
+.tools input { accent-color: #fff; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; font-size: 14px; color: var(--gray); }
+.legend i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.note { font-size: 15px; line-height: 21px; color: var(--gray); margin-top: 12px; }
+.note b { color: #fff; font-weight: 550; }
+
+.viewer { display: grid; grid-template-columns: 150px 1fr; gap: 16px; }
+.thumbs button {
+  display: block; width: 100%; border: 2px solid transparent; background: transparent; margin: 0 0 10px; padding: 4px; border-radius: 8px;
+  cursor: pointer; text-align: left; font-size: 13px; line-height: 17px; color: var(--gray); transition: border-color 0.2s var(--ease);
+}
+.thumbs button:hover { border-color: var(--divider); }
+.thumbs button.on { border-color: #fff; color: #fff; }
+.thumbs img { width: 100%; display: block; border-radius: 4px; margin-bottom: 6px; }
+.stage { position: relative; border-radius: var(--radius); background: #111; overflow: auto; max-height: 80vh; }
+.stage .wrap { position: relative; width: 100%; }
+.stage img { width: 100%; display: block; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+pre {
+  background: #0a0a0a; color: #ddd; border-radius: var(--radius); padding: 16px; overflow: auto; font-size: 13px; line-height: 20px;
+  white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 450;
+}
+.gates td:first-child { font-weight: 600; width: 60px; }
+.mtabs { display: flex; gap: 6px; margin: 0 0 16px; flex-wrap: wrap; }
+.mtabs button {
+  height: 34px; padding: 0 12px; border: 0; border-radius: 100px; background: var(--surface-2); color: var(--gray); cursor: pointer; font-size: 14px;
+}
+.mtabs button:hover { color: #fff; }
+.mtabs button.on { background: #fff; color: #000; }
+.gt td.cell { text-align: center; cursor: pointer; font-size: 17px; border-radius: 6px; }
+.gt td.cell:hover { background: var(--surface-2); }
+.gt td.cell.sel { box-shadow: inset 0 0 0 2px #fff; }
+.gt td.q { font-size: 14px; }
+.detail { box-shadow: inset 2px 0 0 #fff; }
+.detail table td:first-child { color: var(--gray); width: 150px; }
+.lab { margin: 8px 0; padding: 10px 14px; background: var(--surface-2); border-radius: 8px; font-size: 15px; line-height: 21px; }
+.lab code { background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 4px; margin-right: 6px; }
+.scorebar { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 15px; }
+.scorebar .nm { width: 200px; }
+.scorebar .tr { flex: 1; background: var(--surface-2); border-radius: 100px; height: 10px; overflow: hidden; }
+.scorebar .fl { height: 100%; border-radius: 100px; background: linear-gradient(90deg, #1d4dff, #2fd2ff); transition: width 0.8s var(--ease); }
+.scorebar .fl.base { background: #555; }
+.scorebar .v { width: 70px; text-align: right; font-variant-numeric: tabular-nums; color: var(--gray); }
+.cond { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--divider); font-size: 16px; line-height: 22px; }
+.cond:last-child { border: 0; }
+.cond b { min-width: 74px; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+.flow div { background: var(--surface); border-radius: 100px; padding: 6px 14px; font-size: 14px; color: var(--gray); }
+.flow div.on { background: #fff; color: #000; }
+.box ul { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--gray); }
+.box ul b { color: #fff; font-weight: 550; }
+.box p { margin: 0; }
+.box p + p, .box p + table, .box table + p { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .bar-inner { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 10px var(--gutter); }
+  .bar-inner::-webkit-scrollbar { display: none; }
+  .bar button.step, .twin { flex: none; }
+  .bar .sp { display: none; }
+  .grid2 { grid-template-columns: 1fr; }
+  h2 { font-size: 32px; line-height: 36px; }
+  .viewer { grid-template-columns: 1fr; }
+  .thumbs { display: flex; gap: 8px; overflow-x: auto; }
+  .thumbs button { flex: 0 0 92px; }
+  .scorebar .nm { width: 130px; font-size: 14px; }
+  .box { padding: 18px; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">SUBTEXT</a>
+      <div class="nav-right">
+        <nav class="nav-menu">
+          <a href="/#how">How it works</a>
+          <a href="/app">App</a>
+          <a href="https://github.com/24f3003188/subtext" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="cta" href="/app#generator">Build a claim file <svg viewBox="0 0 22 21" fill="none"><path d="M4 10.5h13M12 5.5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"></button>
+    </div>
+  </header>
+
+  <section class="hero wt-hero">
+    <div class="hero-content">
+      <div class="hero-label">Walkthrough</div>
+      <div class="hero-copy">
+        <h1 class="h1">One full run, from seed to score. <span class="dim">Real data, step by step.</span></h1>
+        <p class="body">Claim family F02 from the showcase run (seed 20261206), on a clean scan, with the real answers GPT-4.1, GPT-4.1-mini and Claude Haiku 5.5 gave. Click through the nine steps. The switch on the right flips between the two twins: they share every printed word, and only the reviewer's pen marks differ.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bar"><div class="bar-inner" id="bar"></div></div>
+  <main id="main"></main>
+
+  <footer class="footer">
+    <div class="line"></div>
+    <div class="footer-row">
+      <a href="/">SUBTEXT</a>
+      <div class="footer-mid">
+        <div class="footer-menu">
+          <a href="/">Home</a>
+          <a href="https://github.com/24f3003188/subtext" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/24f3003188/subtext/blob/main/TECHNICAL.md" target="_blank" rel="noopener">Technical write-up</a>
+        </div>
+        <div class="footer-right">Team Ajeet: Atharv, Dev<br>All people, hospitals and insurers are invented.<br>For testing AI systems only.</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="/site.js?v=6"></script>
+<script src="/explainer/data.js?v=1"></script>
+<script>
+const D = window.RUN;
+const TW = {"F02-v1": "Twin A", "F02-v3": "Twin B"};
+const READERS = [
+  ["claude-haiku-5.5", "Claude Haiku 5.5"], ["gpt-4.1", "GPT-4.1"], ["gpt-4.1-mini", "GPT-4.1-mini"],
+  ["~printed-only", "Ink-blind reader"], ["~majority", "Common-answer guess"]];
+const RN = Object.fromEntries(READERS);
+const TPL = {
+  total_admissible: "Payable bill total", disallowed_lines: "Which bill lines are not paid",
+  cashless_eligible: "Can it go cashless?", cashless_failures: "Which cashless rules fail",
+  room_category: "Room type ticked", hospital_type: "Network hospital?", date_of_admission: "Admission date (handwritten)",
+  claimed_amount: "Claimed amount (handwritten)", claimed_matches_bill: "Claim matches bill total?",
+  summary_mismatch_head: "Which summary head is wrong", pharmacy_total: "Pharmacy total (handwritten)",
+  pharmacy_admissible: "Payable pharmacy amount"};
+const LVL = {R1: "read one thing", R2: "link marks to rows", R3: "read marks + add up", R4: "apply rules across pages", R5: "cross-check two pages"};
+const KIND = {strike: "Strike-through", stamp_nonpayable: "NON-PAYABLE stamp", nme: "NME note", valid_reinstate: "Struck, then 'valid'", underline: "Underline (trap)"};
+const EFFECT = {strike: "not paid", stamp_nonpayable: "not paid", nme: "not paid", valid_reinstate: "paid again", underline: "no effect"};
+const HEADS = ["Room & Nursing Charges","ICU Charges","OT Charges","Medicine & Consumables","Professional Fees","Investigation Charges","Ambulance Charges","Miscellaneous Charges","Package Charges"];
+const LABEL = {
+  ignored_all_marks: "Its answer is exactly what you get if you ignore every pen mark.",
+  arithmetic_error: "Its total does not follow from its own list of unpaid lines, so the adding-up also went wrong.",
+  consistent_with_own_list: "Its total does follow from its own list of unpaid lines: the sum was fine, it read the wrong lines.",
+  unexplained: "None of the planned mistakes reproduces this exact answer.",
+  mixed_line_errors: "It got bill lines wrong in more than one way (see the line-by-line list).",
+  missed_some_marks: "It missed some marks.", over_read_some_lines: "It treated some lines as unpaid that are paid.",
+  signature_misread: "Its answer matches what you get if you flip whether the insured signed.",
+  network_misread: "Its answer matches what you get if you flip the Network / Non Network tick.",
+  witness_counted_as_insured: "It accepted a witness signature in place of the insured's.",
+  skipped_fir_rule: "It skipped the accident needs police FIR rule.",
+  misread_tick: "It read the wrong tick box.", misread_handwriting: "It misread the handwriting.",
+  consistency_check_failed: "It missed the mismatch between the summary bill and the detailed bill.",
+  line_ambiguous: "Several different line mistakes give this same number, so no single line can be named."};
+const STEPS = ["1 Make the claim","2 Answers first","3 Draw the pages","4 Fairness checks","5 Ask the AI","6 Grade","7 Why wrong","8 Twins","9 Result"];
+let lastSel = "", twin = "F02-v1", step = 0, page = 4, showMarks = true, hi = [], reader = "gpt-4.1", sel = null, applied = false;
+const fmt = n => Number(n).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = () => D.twins[twin];
+const other = () => twin === "F02-v1" ? "F02-v3" : "F02-v1";
+function marksOf(t) { return Object.fromEntries(Object.entries(t.variant.bill_marks).map(([k, v]) => [+k, v])); }
+function lineEffect(ms) {
+  if (!ms || !ms.length) return "paid";
+  if (ms.includes("valid_reinstate")) return "paid";
+  if (ms.some(m => ["strike","stamp_nonpayable","nme"].includes(m))) return "out";
+  return "paid";
+}
+function pharmRows(t) {
+  const pm = Object.fromEntries(Object.entries(t.variant.pharmacy_marks).map(([k, v]) => [+k, v]));
+  return t.pharmacy.map((p, i) => ({sl: i + 1, ...p, amount: p.qty * p.rate, marks: pm[i + 1] || []}));
+}
+function cashless(t) {
+  const f = t.variant.form, fam = D.family;
+  const c1 = f.hosp_type.value === "Network";
+  const c2 = !!t.variant.insured_signed;
+  const rta = f.injury_cause.value === "Road Traffic Accident";
+  const c3 = !rta || f.fir.value === "Yes";
+  const c4 = fam.doa >= fam.policy_start && fam.doa <= fam.policy_end;
+  return [
+    [c1, "Part B marks the hospital as Network", `Ticked: ${f.hosp_type.value}`],
+    [c2, "The insured signed the declaration in Part A (a witness signature doesn't count)", t.variant.insured_signed ? "Insured signed" : (t.variant.witness_signed ? "Only a witness signed" : "Nobody signed")],
+    [c3, "If the cause is a Road Traffic Accident, 'Police FIR attached' is ticked Yes", rta ? `Road Traffic Accident, FIR ticked ${f.fir.value}` : `Cause: ${f.cause.value}, so this rule doesn't apply`],
+    [c4, "The admission date is inside the policy period", `${fam.doa} is inside ${fam.policy_start} to ${fam.policy_end}`]];
+}
+
+function renderBar() {
+  const b = document.getElementById("bar");
+  b.innerHTML = STEPS.map((s, i) => `<button class="step ${i === step ? "on" : ""}" data-s="${i}">${s}</button>`).join("") +
+    `<span class="sp"></span><div class="twin">${Object.keys(TW).map(k => `<button data-t="${k}" class="${k === twin ? "on" : ""}">${TW[k]} (${k})</button>`).join("")}</div>`;
+  b.querySelectorAll("[data-s]").forEach(x => x.onclick = () => go(+x.dataset.s));
+  const on = b.querySelector(".step.on"); if (on && b.scrollWidth > b.clientWidth) b.scrollLeft = on.offsetLeft - 20;
+  b.querySelectorAll("[data-t]").forEach(x => x.onclick = () => { twin = x.dataset.t; applied = false; sel = null; hi = []; render(); });
+}
+function go(i) { step = i; render(); const m = document.getElementById("main"); if (m.getBoundingClientRect().top < 0) window.scrollTo({top: m.offsetTop - 64}); }
+function nav() {
+  return `<div class="stepnav">${step > 0 ? `<button class="btn ghost" onclick="go(${step - 1})">&larr; ${STEPS[step - 1].slice(2)}</button>` : "<span></span>"}
+  ${step < STEPS.length - 1 ? `<button class="btn" onclick="go(${step + 1})">${STEPS[step + 1].slice(2)} &rarr;</button>` : ""}</div>`;
+}
+
+// ---------- step 1
+function s1() {
+  const f = D.family, t = T(), v = t.variant;
+  return `<h2>Step 1. Make the claim</h2>
+  <p class="lead">Everything starts from one number, the <b>seed</b>. From it, the sampler invents a patient, a hospital, a 48-line bill, and a reviewer's pen marks. Nothing comes from a real patient. The family (same printed claim) is shared by all its twins. Each twin then gets its own pen marks.</p>
+  <div class="flow"><div class="on">Seed</div><div>Claim details</div><div>Answer key</div><div>Pages</div><div>Photo effect</div><div>Checks</div><div>Ask AI</div><div>Grade</div></div>
+  <div class="grid2">
+   <div class="box"><h3>Printed part (same for both twins)</h3><table>
+    <tr><td>Family</td><td>${f.fid}, seed ${f.seed}</td></tr>
+    <tr><td>Insurer</td><td>${esc(f.insurer)}, policy ${f.policy_no}</td></tr>
+    <tr><td>Policy period</td><td>${f.policy_start} to ${f.policy_end}</td></tr>
+    <tr><td>Patient</td><td>${esc(f.patient.name)}, ${f.patient.sex}, ${f.patient.age}</td></tr>
+    <tr><td>Hospital</td><td>${esc(f.hospital.name)}, ${esc(f.hospital.city_line)}</td></tr>
+    <tr><td>Stay</td><td>${f.doa} to ${f.dod}</td></tr>
+    <tr><td>Bill</td><td>${t.lines.length} lines, total &#8377;${fmt(t.lines.reduce((a, l) => a + l.amount, 0))}</td></tr>
+    <tr><td>Rule book</td><td><b>${D.pack}</b> (standard): strike, NON-PAYABLE or NME = not paid; struck + "valid" = paid again; underline = no effect</td></tr>
+   </table></div>
+   <div class="box"><h3>Pen marks for ${TW[twin]} (${twin})</h3><table>
+    <tr><th>Bill line</th><th>Mark</th><th>Effect</th></tr>
+    ${Object.entries(marksOf(t)).sort((a, b) => a[0] - b[0]).map(([sl, ms]) => `<tr><td>${sl}. ${esc(t.lines[sl - 1].particulars)}</td><td>${ms.map(m => `<span class="pill k-${m}">${KIND[m]}</span>`).join(" ")}</td><td>${ms.map(m => EFFECT[m]).join(", ")}</td></tr>`).join("")}
+    </table>
+    <p class="note" style="margin-top:10px">Form ticks: cause <b>${v.form.cause.value}</b>${v.form.injury_cause.value ? ` (${v.form.injury_cause.value})` : ""}, FIR attached <b>${v.form.fir.value}</b>, hospital <b>${v.form.hosp_type.value}</b>, room <b>${v.form.room.value}</b>. Insured signature: <b>${v.insured_signed ? "yes" : "no"}</b>.</p>
+    <p class="note">Flip to ${TW[other()]} in the top bar: the patient and the bill stay the same, but the marks and ticks change.</p></div>
+  </div>${nav()}`;
+}
+
+// ---------- step 2
+function s2() {
+  const t = T(), mk = marksOf(t), rows = t.lines;
+  const paid = rows.filter(l => lineEffect(mk[l.sl]) === "paid").reduce((a, l) => a + l.amount, 0);
+  const tot = rows.reduce((a, l) => a + l.amount, 0);
+  const out = rows.filter(l => lineEffect(mk[l.sl]) === "out");
+  const ph = pharmRows(t), phPaid = ph.filter(p => lineEffect(p.marks) === "paid").reduce((a, p) => a + p.amount, 0);
+  const cl = cashless(t), ok = cl.every(c => c[0]);
+  const headSum = {}; rows.forEach(l => headSum[l.head] = (headSum[l.head] || 0) + l.amount);
+  const [mh, mv] = Object.entries(D.family.summary_misprint)[0];
+  const tk = t.tasks.find(x => x.template === "total_admissible");
+  return `<h2>Step 2. Work out the answers first, before drawing anything</h2>
+  <p class="lead">The solver applies the rule book to the claim details and saves the answer with a <b>trace</b>: the list of marks the answer depends on. No human labels anything, and no AI is involved. Click the button to apply the rules.</p>
+  <div class="box"><h3>Bill: what is payable?</h3>
+   <div class="tools"><button class="btn" onclick="applied=!applied;render()">${applied ? "Undo" : "Apply the rules"}</button>
+   <span>Bill total <b>&#8377;${fmt(tot)}</b></span>
+   ${applied ? `<span>minus ${out.length} unpaid lines <b>&#8377;${fmt(tot - paid)}</b></span><span>= payable <span class="big">&#8377;${fmt(paid)}</span></span>` : ""}</div>
+   <div style="max-height:380px;overflow:auto"><table><tr><th>Sl</th><th>Item</th><th class="num">Rate</th><th class="num">Nos</th><th class="num">Amount</th><th>Mark</th></tr>
+   ${rows.map(l => { const ms = mk[l.sl] || []; const o = applied && lineEffect(ms) === "out";
+     return `<tr class="${ms.length ? "marked" : ""} ${o ? "out" : ""}"><td>${l.sl}</td><td>${esc(l.particulars)}</td><td class="num">${fmt(l.rate)}</td><td class="num">${l.nos}</td><td class="num">${fmt(l.amount)}</td><td class="mk">${ms.map(m => `<span class="pill k-${m}">${KIND[m]}</span>`).join(" ")}</td></tr>`; }).join("")}
+   </table></div>
+   <p class="note">Answer key: payable <b>&#8377;${fmt(tk.answer)}</b>. Unpaid lines: <b>${out.map(l => l.sl).join(", ")}</b>. Trace: <code>${tk.trace.join("  ")}</code></p>
+  </div>
+  <div class="grid2">
+   <div class="box"><h3>Cashless: are all four rules met?</h3>
+    ${cl.map((c, i) => `<div class="cond"><b class="${c[0] ? "ok" : "bad"}">(${i + 1}) ${c[0] ? "Met" : "Fails"}</b><div>${c[1]}<div class="note">${c[2]}</div></div></div>`).join("")}
+    <p>Answer key: cashless <b class="${ok ? "ok" : "bad"}">${ok ? "Yes" : "No"}</b>; failing rules: <b>${cl.map((c, i) => c[0] ? null : i + 1).filter(Boolean).join(",") || "NONE"}</b></p></div>
+   <div class="box"><h3>Pharmacy memo and summary cross-check</h3>
+    <table><tr><th>#</th><th>Medicine</th><th class="num">Qty x Rate</th><th class="num">Amount</th><th>Mark</th></tr>
+    ${ph.map(p => `<tr class="${p.marks.length ? "marked" : ""} ${lineEffect(p.marks) === "out" ? "out" : ""}"><td>${p.sl}</td><td>${esc(p.name)}</td><td class="num">${p.qty} x ${p.rate}</td><td class="num">${p.amount}</td><td class="mk">${p.marks.map(m => `<span class="pill k-${m}">${KIND[m]}</span>`).join(" ")}</td></tr>`).join("")}</table>
+    <p class="note">Payable pharmacy amount: <b>&#8377;${phPaid}</b> of &#8377;${ph.reduce((a, p) => a + p.amount, 0)}.</p>
+    <p class="note">The summary bill prints <b>${HEADS[mh - 1]}</b> as &#8377;${fmt(mv)}, but its lines in the detailed bill add up to &#8377;${fmt(headSum[mh])}. That planted misprint is the answer to "which head is wrong".</p></div>
+  </div>${nav()}`;
+}
+
+// ---------- step 3
+const COL = {strike: "#c8352b", stamp_nonpayable: "#c8352b", nme: "#c8352b", valid_reinstate: "#13895b", underline: "#7d8696", tick: "#2f5bea", signature: "#7b3fc4"};
+function overlay(p) {
+  let s = "";
+  if (showMarks) p.marks.forEach(m => { const [a, b, c, d] = m.bbox, pad = 6;
+    s += `<rect x="${a - pad}" y="${b - pad}" width="${c - a + 2 * pad}" height="${d - b + 2 * pad}" fill="none" stroke="${COL[m.kind] || "#2f5bea"}" stroke-width="5" rx="6"/>`; });
+  hi.forEach(h => { const bb = p.targets[h.t]; if (!bb) return; const [a, b, c, d] = bb;
+    s += `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" fill="${h.c}" fill-opacity=".22" stroke="${h.c}" stroke-width="4"/>
+          <rect x="${c - 250}" y="${b - 44}" width="250" height="42" rx="6" fill="${h.c}"/>
+          <text x="${c - 125}" y="${b - 14}" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">${esc(h.l)}</text>`; });
+  return `<svg viewBox="0 0 1654 2339" preserveAspectRatio="none">${s}</svg>`;
+}
+function viewer() {
+  const t = T(), p = t.pages[page];
+  return `<div class="viewer"><div class="thumbs">${t.pages.map((x, i) => `<button class="${i === page ? "on" : ""}" onclick="page=${i};render()"><img src="/explainer/${x.img}" loading="lazy" alt="">${i + 1}. ${x.name}</button>`).join("")}</div>
+  <div><div class="tools"><label><input type="checkbox" ${showMarks ? "checked" : ""} onchange="showMarks=this.checked;render()"> Outline the pen marks (the AI never sees these outlines)</label>
+   <span class="legend"><span><i style="background:#ff5a4f"></i>not paid</span><span><i style="background:#13895b"></i>paid again</span><span><i style="background:#7d8696"></i>trap</span><span><i style="background:#2f5bea"></i>tick</span><span><i style="background:#7b3fc4"></i>signature</span></span></div>
+  <div class="stage"><div class="wrap"><img src="/explainer/${p.img}" alt="${esc(p.name)}">${overlay(p)}</div></div></div></div>`;
+}
+function s3() {
+  return `<h2>Step 3. Draw the pages in layers</h2>
+  <p class="lead">The renderer draws 7 A4 pages in three layers: the printed form, the family's ink (shared by all twins, e.g. the hospital's signature), and the twin's own reviewer ink. Every mark is drawn into the exact box the answer key expects. This file uses the <b>clean</b> capture, so no photo effect was added. The same pages also exist as scan, fax-like, phone photo, folded, dim and cropped versions.</p>
+  <div class="box">${viewer()}</div>
+  <p class="note">Try page 2 on ${TW["F02-v1"]}: the insured's signature box is empty. That's why cashless rule 2 fails. Then flip to ${TW["F02-v3"]}, where it is signed.</p>${nav()}`;
+}
+
+// ---------- step 4
+function s4() {
+  const t = T(), g = t.tasks[0].gates;
+  const allOk = k => t.tasks.every(x => x.gates[k] && x.gates[k].ok);
+  return `<h2>Step 4. Fairness checks before any AI sees it</h2>
+  <p class="lead">Every question must pass these checks. A question that fails is fixed or thrown out. For this file, all ${t.tasks.length} questions passed.</p>
+  <div class="box"><table class="gates">
+  <tr><th>Check</th><th>What it does</th><th>This file</th></tr>
+  <tr><td>G1</td><td>Solve the answers twice from scratch: both runs must match exactly.</td><td class="${allOk("G1") ? "ok" : "bad"}">${allOk("G1") ? "Passed" : "Failed"}</td></tr>
+  <tr><td>G2</td><td>Each mark the answer depends on sits inside the right bill row or tick box, and nothing spills into a neighbour.</td><td class="${allOk("G2") ? "ok" : "bad"}">${allOk("G2") ? "Passed" : "Failed"}</td></tr>
+  <tr><td>G3</td><td>Twins: the printed and family layers are pixel-identical between ${TW["F02-v1"]} and ${TW["F02-v3"]}. Only the reviewer ink differs.</td><td class="${allOk("G3") ? "ok" : "bad"}">${allOk("G3") ? "Passed" : "Failed"}</td></tr>
+  <tr><td>G4</td><td>Every mark the answer needs is still visible after the photo effect. If not, the answer becomes "cannot determine".</td><td class="${allOk("G4") ? "ok" : "bad"}">${allOk("G4") ? "Passed (clean scan, nothing lost)" : "Failed"}</td></tr>
+  <tr><td>G5</td><td>Two blind yardsticks answer too: an ink-blind reader (all printed text, no pen marks) and "always pick the most common answer". They appear in the grading table.</td><td class="ok">Run</td></tr>
+  <tr><td>G6</td><td>A person answers a sample from the images alone.</td><td class="bad">Built, never run</td></tr>
+  <tr><td>G7</td><td>The question file the AI gets holds only id, pages, question, answer type and options. No answers, no traces.</td><td class="ok">Passed</td></tr>
+  </table></div>${nav()}`;
+}
+
+// ---------- step 5
+const SYSTEM = `You are reviewing a scanned or photographed multi-page health-insurance claim file. Use only what is visible on the pages. Answer every question. Reply with JSON only, no prose: {"answers": [{"id": "<question id>", "answer": "<answer>", "confidence": <0.0-1.0>}]}. Answer formats: number = digits only, no commas or currency; set = comma-separated values or NONE; bool = Yes or No; enum = one of the listed options, copied exactly; date = DD/MM/YY. If the pages genuinely do not let you determine an answer, answer CANNOT_DETERMINE.`;
+function userPrompt(t) {
+  return [`The document has ${t.pages.length} pages, attached in order.`, "Questions:",
+    ...t.tasks.map(q => `[${q.id}] (${q.answer_type}${q.options && q.options.length ? ": " + q.options.join(" | ") : ""}) ${q.question}`)].join("\n");
+}
+function s5() {
+  const t = T();
+  const reply = {answers: t.tasks.map(q => ({id: q.id, answer: q.readers[reader].pred, ...(q.readers[reader].conf != null ? {confidence: q.readers[reader].conf} : {})}))};
+  const real = !reader.startsWith("~");
+  return `<h2>Step 5. Ask the AI: one request per claim file</h2>
+  <p class="lead">The model gets the ${t.pages.length} page images and all ${t.tasks.length} questions in one request. The rule text inside the questions comes from the same rule file the solver used. The answer key stays on our side. The request asks for temperature 0 (least random), and each reply is saved by a fingerprint of the request, so re-scoring later costs nothing.</p>
+  <div class="grid2"><div class="box"><h3>What is sent</h3>
+   <p class="note"><b>Instructions (system prompt):</b></p><pre>${esc(SYSTEM)}</pre>
+   <p class="note"><b>Message:</b> 7 page images, then:</p><pre style="max-height:330px">${esc(userPrompt(t))}</pre></div>
+  <div class="box"><h3>What comes back</h3>
+   <div class="mtabs">${READERS.map(([k, n]) => `<button class="${k === reader ? "on" : ""}" onclick="reader='${k}';render()">${n}</button>`).join("")}</div>
+   ${real ? "" : `<p class="note">This is a yardstick, not an AI: it doesn't read the images, so it's never sent anything.</p>`}
+   <pre style="max-height:470px">${esc(JSON.stringify(reply, null, 1))}</pre>
+   <p class="note">Rebuilt from the saved answers for this file. The saved raw reply is stored cut short, so the spacing differs slightly.</p></div></div>${nav()}`;
+}
+
+// ---------- step 6
+const CHECK = {number: "Number: strip &#8377;, commas and spaces, read 'nil'/'zero' as 0, then compare exactly.",
+  set: "List: split on commas, ignore order and spaces, must match exactly. Overlap (Jaccard) is reported but doesn't count.",
+  bool: "Yes/No: normalised, then compared.", enum: "Option: must match one listed option.", date: "Date: normalised to DD/MM/YY, then compared."};
+function s6() {
+  const t = T();
+  const q = sel ? t.tasks.find(x => x.id === sel.id) : null;
+  let det = `<p class="note">Click any cell to see how that answer was checked.</p>`;
+  if (q) { const r = q.readers[sel.r];
+    det = `<h3>${TPL[q.template]}: ${RN[sel.r]}</h3>
+    <p class="note">${esc(q.question)}</p>
+    <table><tr><td>Answer key</td><td><b>${esc(q.answer)}</b></td></tr><tr><td>${RN[sel.r]} said</td><td><b>${esc(r.pred) || "(blank)"}</b>${r.conf != null ? ` <span class="note">confidence ${r.conf}</span>` : ""}</td></tr>
+    <tr><td>Check</td><td>${CHECK[q.answer_type]}</td></tr>
+    <tr><td>Result</td><td class="${r.correct ? "ok" : "bad"}">${r.correct ? "Correct" : "Wrong"}${r.jaccard != null ? ` <span class="note">(overlap ${r.jaccard})</span>` : ""}</td></tr></table>
+    ${!r.correct ? `<p style="margin-top:10px"><button class="btn" onclick="go(6)">See why it's wrong &rarr;</button></p>` : ""}`; }
+  return `<h2>Step 6. Grade every answer with plain code</h2>
+  <p class="lead">No AI judges the answers. Each answer type has a fixed checker. "Cannot determine" counts as right only when the answer key says so too.</p>
+  <div class="grid2"><div class="box" style="overflow:auto"><table class="gt"><tr><th>Question</th><th>Level</th>${READERS.map(([, n]) => `<th style="text-align:center;font-size:12px">${n}</th>`).join("")}</tr>
+  ${t.tasks.map(x => `<tr><td class="q">${TPL[x.template]}</td><td class="q" title="${LVL[x.reasoning]}">${x.reasoning}</td>${READERS.map(([k]) => { const r = x.readers[k];
+    return `<td class="cell ${sel && sel.id === x.id && sel.r === k ? "sel" : ""}" onclick="sel={id:'${x.id}',r:'${k}'};render()">${r.correct ? `<span class="ok">&#10003;</span>` : `<span class="bad">&#10007;</span>`}</td>`; }).join("")}</tr>`).join("")}
+  <tr><th>Score</th><th></th>${READERS.map(([k]) => `<th style="text-align:center">${t.tasks.filter(x => x.readers[k].correct).length}/${t.tasks.length}</th>`).join("")}</tr></table>
+  <p class="note">R1 read one thing, R2 link marks to rows, R3 read marks and add up, R4 apply rules across pages, R5 cross-check two pages.</p></div>
+  <div class="box detail">${det}</div></div>${nav()}`;
+}
+
+// ---------- step 7
+function lineErr(le) {
+  const m = le.match(/^(missed|over_read|neighbour_row|phantom)(?::([a-z_+]+))?@(\d+)$/);
+  if (!m) return null; const [, k, kind, sl] = m;
+  const txt = {missed: `Missed the ${KIND[kind] || kind} on line ${sl}`, over_read: `Treated line ${sl} as unpaid, but its mark doesn't make it unpaid`,
+    neighbour_row: `Marked line ${sl}, right next to a mark it missed: read one row off`, phantom: `Marked line ${sl}, which has no mark at all`}[k];
+  const c = {missed: "#c8352b", over_read: "#b7791f", neighbour_row: "#7b3fc4", phantom: "#b7791f"}[k];
+  return {sl: +sl, txt, c, k};
+}
+function s7() {
+  const t = T();
+  const wrong = []; t.tasks.forEach(q => ["gpt-4.1", "gpt-4.1-mini", "claude-haiku-5.5"].forEach(k => { if (!q.readers[k].correct) wrong.push([q, k]); }));
+  if (!sel || t.tasks.find(x => x.id === sel.id)?.readers[sel.r]?.correct !== false) sel = wrong.length ? {id: wrong[0][0].id, r: wrong[0][1]} : null;
+  const q = sel && t.tasks.find(x => x.id === sel.id), r = q && q.readers[sel.r];
+  const les = r ? r.line_errors.map(lineErr).filter(Boolean) : [];
+  hi = les.map(e => ({t: "bill:" + e.sl, c: e.c, l: e.k === "missed" ? "missed" : e.k === "neighbour_row" ? "one row off" : "no mark"}));
+  const sk = twin + (sel ? sel.id + sel.r : "");
+  if (les.length && sk !== lastSel) { const pi = t.pages.findIndex(p => p.targets["bill:" + les[0].sl]); if (pi >= 0) page = pi; }
+  lastSel = sk;
+  const pagesHit = [...new Set(les.map(e => t.pages.findIndex(p => p.targets["bill:" + e.sl]) + 1))].filter(x => x > 0);
+  let own = "";
+  if (q && q.template === "total_admissible") {
+    const s = t.tasks.find(x => x.template === "disallowed_lines").readers[sel.r].pred;
+    const dis = new Set(String(s).split(",").map(x => +x.trim()).filter(Boolean));
+    const imp = t.lines.filter(l => !dis.has(l.sl)).reduce((a, l) => a + l.amount, 0);
+    own = `<div class="lab">Own-list check: it listed lines <b>${[...dis].sort((a, b) => a - b).join(", ")}</b> as unpaid. Those would give &#8377;${fmt(imp)}. It answered &#8377;${fmt(String(r.pred).replace(/,/g, ""))}, ${String(imp) === String(r.pred).replace(/,/g, "") ? "so its sum matches its own list." : "so it didn't even add up its own list."}</div>`;
+  }
+  return `<h2>Step 7. Work out why each wrong answer is wrong</h2>
+  <p class="lead">For each wrong answer, the scorer re-runs the answer key with deliberate mistakes: ignore all marks, ignore stamps, read one row off, flip a tick, accept a witness signature. If a mistake reproduces the model's exact answer, it becomes the label. For bill answers, it searches for the smallest set of lines that, flipped, reproduce the model's number.</p>
+  <div class="box"><div class="mtabs">${wrong.map(([x, k]) => `<button class="${sel && sel.id === x.id && sel.r === k ? "on" : ""}" onclick="sel={id:'${x.id}',r:'${k}'};render()">${RN[k]}: ${TPL[x.template]}</button>`).join("") || "No wrong answers on this twin."}</div>
+  ${q ? `<p>Answer key <b>${esc(q.answer)}</b>, ${RN[sel.r]} said <b class="bad">${esc(r.pred)}</b>.</p>
+   ${r.attribution.filter(a => a !== "mixed_line_errors" || !les.length).map(a => `<div class="lab"><code>${a}</code> ${LABEL[a] || ""}</div>`).join("")}
+   ${!r.attribution.length && !les.length ? `<div class="lab">This question type has no planned mistakes to test, so it gets no label.</div>` : ""}
+   ${les.map(e => `<div class="lab" style="border-left:4px solid ${e.c}">${e.txt}</div>`).join("")}${own}` : ""}</div>
+  ${les.length ? `<div class="box"><h3>The same lines on the page</h3><p class="note">Filled boxes are this answer's mistakes${pagesHit.length > 1 ? `, on pages ${pagesHit.join(" and ")}: switch pages on the left` : ""}.</p>${viewer()}</div>` : ""}${nav()}`;
+}
+
+// ---------- step 8
+function s8() {
+  const A = D.twins["F02-v1"], B = D.twins["F02-v3"];
+  const ms = ["claude-haiku-5.5", "gpt-4.1", "gpt-4.1-mini", "~printed-only", "~majority"];
+  const rows = A.tasks.map((qa, i) => ({tpl: qa.template, a: qa, b: B.tasks[i]}));
+  return `<h2>Step 8. Score the twins together</h2>
+  <p class="lead">The twins share every printed word, so a reader that gets one twin right and the other wrong wasn't reading the ink. It was guessing, or reading the print. <b>Worst-case scoring</b> counts a question type only if it's right on every twin. In the full run that means all 4 twins of a family, for each capture type. Here we show the 2 twins Haiku also answered.</p>
+  <div class="box" style="overflow:auto"><table><tr><th>Question</th><th>Key A</th><th>Key B</th>${ms.map(m => `<th style="text-align:center;font-size:12px">${RN[m]}<br>A / B / both</th>`).join("")}</tr>
+  ${rows.map(x => `<tr><td>${TPL[x.tpl]}</td><td>${esc(x.a.answer)}</td><td>${esc(x.b.answer)}</td>${ms.map(m => { const a = x.a.readers[m].correct, b = x.b.readers[m].correct;
+    const f = v => v ? `<span class="ok">&#10003;</span>` : `<span class="bad">&#10007;</span>`; return `<td style="text-align:center">${f(a)} ${f(b)} <b>${f(a && b)}</b></td>`; }).join("")}</tr>`).join("")}
+  <tr><th colspan="3">Both twins right</th>${ms.map(m => `<th style="text-align:center">${rows.filter(x => x.a.readers[m].correct && x.b.readers[m].correct).length}/${rows.length}</th>`).join("")}</tr></table>
+  <p class="note">Look at "Can it go cashless?": the key flips from No to Yes between twins because only the ticks and the signature changed. The common-answer guess and the ink-blind reader can't follow that flip.</p></div>${nav()}`;
+}
+
+// ---------- step 9
+function s9() {
+  const both = ["F02-v1", "F02-v3"].flatMap(k => D.twins[k].tasks);
+  const bars = (list, n) => READERS.map(([k, nm]) => { const c = list.filter(x => x.readers[k].correct).length;
+    return `<div class="scorebar"><span class="nm">${nm}</span><span class="tr"><span class="fl ${k.startsWith("~") ? "base" : ""}" style="width:${100 * c / n}%;display:block"></span></span><span class="v">${c}/${n}</span></div>`; }).join("");
+  return `<h2>Step 9. The result</h2>
+  <p class="lead">One file is a tiny sample. The real numbers come from repeating the same steps on 320 claim files (16 families x 4 twins x 5 captures), 3,840 questions in all, with 95% confidence ranges.</p>
+  <div class="grid2"><div class="box"><h3>This example (2 twins, clean scan, ${both.length} questions)</h3>${bars(both, both.length)}
+   <p class="note">Grey bars are the yardsticks. A model has to clear them to show it reads the ink.</p></div>
+  <div class="box"><h3>Full showcase run (same 1,560 questions for every reader)</h3>
+   ${[["Claude Haiku 5.5", 83.3], ["GPT-4.1", 60.5], ["GPT-4.1-mini", 59.6], ["Ink-blind reader", 46.0], ["Common-answer guess", 29.7]].map(([n, v], i) =>
+     `<div class="scorebar"><span class="nm">${n}</span><span class="tr"><span class="fl ${i > 2 ? "base" : ""}" style="width:${v}%;display:block"></span></span><span class="v">${v}%</span></div>`).join("")}
+   <p class="note">Worst case across twins: Haiku 73.0%, both GPT models 44.6%. Both GPT models scored 0% on bill totals across the whole run.</p></div></div>
+  <div class="box"><h3>What this example shows</h3><ul>
+   <li><b>Haiku</b> got every question right on both twins. That matches its near-perfect clean-scan score in the full run (99.0%); it drops on phone photos and dim pages.</li>
+   <li><b>Both GPT models</b> missed NME notes and read one row off on the bill, so both totals were wrong. They also misjudged the empty signature box on ${TW["F02-v1"]}.</li>
+   <li><b>The ink-blind reader</b> gets the handwriting questions right (the handwritten values are in the text it is given) but fails anything that needs a pen mark.</li>
+  </ul><p class="note">Limits: each question was asked once. No person has answered these questions (G6). The pages are cleaner than real hospital bills.</p></div>${nav()}`;
+}
+
+function render() {
+  renderBar();
+  const enter = render.last !== step; render.last = step;
+  document.getElementById("main").innerHTML = `<section class="on${enter ? " enter" : ""}">${[s1, s2, s3, s4, s5, s6, s7, s8, s9][step]()}</section>`;
+  if (step !== 6) hi = [];
+}
+render();
+</script>
+</body>
+</html>

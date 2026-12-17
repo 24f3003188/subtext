@@ -293,6 +293,12 @@ def app_page() -> FileResponse:
     return FileResponse(SITE / "app.html")
 
 
+@api.get("/explainer")
+def explainer_page() -> FileResponse:
+    # Unlisted walkthrough of one showcase run: linked from nowhere on the site, and marked noindex.
+    return FileResponse(SITE / "explainer.html", headers={"X-Robots-Tag": "noindex, nofollow"})
+
+
 api.mount("/files", StaticFiles(directory=CACHE), name="files")
 api.mount("/", StaticFiles(directory=SITE, html=True), name="site")
 
